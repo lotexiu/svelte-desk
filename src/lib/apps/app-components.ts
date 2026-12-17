@@ -1,26 +1,29 @@
-import type { Component } from 'svelte'
-import Ajuda from './ajuda/Ajuda.svelte'
-import Busca from './busca/Busca.svelte'
-import Calendario from './calendario/Calendario.svelte'
-import Concorrencia from './concorrencia/Concorrencia.svelte'
-import Configuracoes from './configuracoes/Configuracoes.svelte'
-import Controles from './controles/Controles.svelte'
-import Dinheiro from './dinheiro/Dinheiro.svelte'
-import Formulario from './formulario/Formulario.svelte'
-import Historico from './historico/Historico.svelte'
-import Janelas from './janelas/Janelas.svelte'
-import Mascaras from './mascaras/Mascaras.svelte'
-import Relogio from './relogio/Relogio.svelte'
-import Temas from './temas/Temas.svelte'
-import Vitrine from './vitrine/Vitrine.svelte'
-import Feedback from './feedback/Feedback.svelte'
-import Virtual from './virtual/Virtual.svelte'
-import PapelDeParede from './papel-de-parede/PapelDeParede.svelte'
-import Graficos from './graficos/Graficos.svelte'
-import Vida from './vida/Vida.svelte'
-import Visualizador from './visualizador/Visualizador.svelte'
+import type { Component } from 'svelte';
+import Ajuda from './ajuda/Ajuda.svelte';
+import Busca from './busca/Busca.svelte';
+import Calendario from './calendario/Calendario.svelte';
+import Concorrencia from './concorrencia/Concorrencia.svelte';
+import Configuracoes from './configuracoes/Configuracoes.svelte';
+import Controles from './controles/Controles.svelte';
+import Dinheiro from './dinheiro/Dinheiro.svelte';
+import Formulario from './formulario/Formulario.svelte';
+import Historico from './historico/Historico.svelte';
+import Janelas from './janelas/Janelas.svelte';
+import Mascaras from './mascaras/Mascaras.svelte';
+import Monitor from './monitor/Monitor.svelte';
+import Navegador from './navegador/Navegador.svelte';
+import Criador from './criador/Criador.svelte';
+import Relogio from './relogio/Relogio.svelte';
+import Temas from './temas/Temas.svelte';
+import Vitrine from './vitrine/Vitrine.svelte';
+import Feedback from './feedback/Feedback.svelte';
+import Virtual from './virtual/Virtual.svelte';
+import PapelDeParede from './papel-de-parede/PapelDeParede.svelte';
+import Graficos from './graficos/Graficos.svelte';
+import Vida from './vida/Vida.svelte';
+import Visualizador from './visualizador/Visualizador.svelte';
 
-export const APP_COMPONENTS = new Map<string, Component>([
+export const APP_COMPONENTS = new Map<string, Component<any>>([
 	['vitrine', Vitrine],
 	['controles', Controles],
 	['formulario', Formulario],
@@ -35,10 +38,13 @@ export const APP_COMPONENTS = new Map<string, Component>([
 	['configuracoes', Configuracoes],
 	['calendario', Calendario],
 	['relogio', Relogio],
+	['monitor', Monitor],
+	['navegador', Navegador],
+	['criador', Criador],
 	['feedback', Feedback],
 	['lista-virtual', Virtual],
 	['papel-de-parede', PapelDeParede],
 	['graficos', Graficos],
 	['vida', Vida],
-	['visualizador', Visualizador],
-])
+	['visualizador', Visualizador]
+]);
