@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { contextMenu } from '$atlas/core/context-menu';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import OpenContextMenu from './OpenContextMenu.svelte';
 
-	const openMenu = reactive(contextMenu);
+	const openMenu = fromReactive(contextMenu);
 </script>
 
 {#if openMenu.current !== undefined}

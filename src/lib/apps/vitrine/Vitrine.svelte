@@ -6,7 +6,7 @@
 	import { CATEGORY_LABELS } from '$atlas/core/types';
 	import type { TAppCategory, TAppDefinition } from '$atlas/core/types';
 	import { generatedArtMarkup } from '$atlas/ui/generated-art';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	const ALL = 'todos';
@@ -19,7 +19,7 @@
 
 	let query = $state('');
 	let category = $state<string>(ALL);
-	const apps = reactive(appList);
+	const apps = fromReactive(appList);
 	const entries = $derived([ALL, ...new Set(apps.current.map((app) => app.category))]);
 	const visible = $derived(apps.current.filter((app) => app.id !== 'vitrine' && (category === ALL || app.category === category) && matches(app, query)));
 </script>

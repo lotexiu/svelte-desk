@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { track } from '$lib/reactive.svelte';
+	import { track } from '@lotexiu/svelte';
 
 	let { title, value, parts }: { title: string; value: () => unknown; parts: Readonly<Record<string, () => unknown>> } = $props();
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Combobox, Listbox, Select } from '@lotexiu/typescript';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import ComboboxView from '$lib/ui/Combobox.svelte';
 	import ListboxView from '$lib/ui/Listbox.svelte';
 	import PartsInspector from '$lib/ui/PartsInspector.svelte';
@@ -13,9 +13,9 @@
 	const size = new Select<unknown, string>({ items: [{ value: 'small', label: 'Pequeno' }, { value: 'medium', label: 'Médio' }, { value: 'large', label: 'Grande' }] });
 	const country = new Combobox<unknown, string>({ items: COUNTRIES.map((name) => ({ value: name, label: name })) });
 	const toppings = new Listbox<unknown, string>({ items: TOPPINGS.map((name) => ({ value: name, label: name })), selectionMode: 'multiple' });
-	const sizeValue = reactive(size.value);
-	const countryValue = reactive(country.value);
-	const toppingsValue = reactive(toppings.value);
+	const sizeValue = fromReactive(size.value);
+	const countryValue = fromReactive(country.value);
+	const toppingsValue = fromReactive(toppings.value);
 </script>
 
 <div class="grid">

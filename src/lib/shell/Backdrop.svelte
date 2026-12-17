@@ -2,11 +2,11 @@
 	import { backdropOf, followParallax } from '$atlas/themes/backdrops';
 	import { deskTheme } from '$atlas/themes/engine';
 	import type { TStyleInfo } from '$atlas/themes/types';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import CanvasLayer from './CanvasLayer.svelte';
 
-	const info = reactive(deskTheme.components);
-	const mode = reactive(deskTheme.mode);
+	const info = fromReactive(deskTheme.components);
+	const mode = fromReactive(deskTheme.mode);
 	const backdrop = $derived(backdropOf((info.current as TStyleInfo).backdrop, mode.current));
 	let markupHost: HTMLElement | null = $state(null);
 

@@ -9,7 +9,7 @@
 	import { CATEGORY_LABELS } from '$atlas/core/types';
 	import type { TAppDefinition } from '$atlas/core/types';
 	import { deskArea } from '$atlas/core/viewport';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Popup from '$lib/ui/Popover.svelte';
 
@@ -20,7 +20,7 @@
 	let { position }: { position: TPanelPosition } = $props();
 
 	let query = $state('');
-	const apps = reactive(appList);
+	const apps = fromReactive(appList);
 	const control = $derived(new Popover({ placement: PLACEMENTS[position], offset: 10 }));
 	const visible = $derived(
 		apps.current.filter((app) => normalize(query).split(' ').every((word) => normalize(`${app.title} ${app.summary} ${CATEGORY_LABELS[app.category]}`).includes(word)))

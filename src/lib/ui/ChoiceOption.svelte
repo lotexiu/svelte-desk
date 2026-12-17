@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Combobox, Listbox, Select } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 	import Icon from './Icon.svelte';
 
 	type TChoiceControl = Select<unknown, string> | Combobox<unknown, string> | Listbox<unknown, string>;

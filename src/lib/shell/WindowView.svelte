@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { GestureUtils } from '@lotexiu/dom';
 	import type { TManagedWindow, TResizeDirection } from '@lotexiu/typescript';
 	import { openHelpTopic } from '$atlas/apps/help/state';
 	import { currentWorkspace, desk, workspaceOf } from '$atlas/core/desk';
@@ -12,7 +11,7 @@
 	import { APP_COMPONENTS } from '$lib/apps/app-components';
 	import PendingApp from '$lib/apps/PendingApp.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
-	import { track, part, reactive } from '$lib/reactive.svelte';
+	import { track, part, fromReactive, windowFrame } from '@lotexiu/svelte';
 	import GlassRim from './GlassRim.svelte';
 	import WindowInfo from './WindowInfo.svelte';
 
@@ -20,7 +19,6 @@
 
 	let { managed }: { managed: TManagedWindow<TAppWindowData> } = $props();
 
-	let section: HTMLElement | null = $state(null);
 	let showInfo = $state(false);
 
 	const app = $derived(managed.data.app);
@@ -38,23 +36,16 @@
 		)
 	);
 	const away = $derived(track(() => workspaceOf(managed.id) !== currentWorkspace()));
-	const liveLimit = reactive(liveBlurLimit);
-	const info = reactive(deskTheme.components);
-	const adjustments = reactive(deskTheme.activeAdjustments);
-	const styleName = reactive(deskTheme.style);
+	const liveLimit = fromReactive(liveBlurLimit);
+	const info = fromReactive(deskTheme.components);
+	const adjustments = fromReactive(deskTheme.activeAdjustments);
+	const styleName = fromReactive(deskTheme.style);
 
 	const maximized = $derived(windowState.current === 'maximized');
 	const live = $derived(windowsAbove.current < liveLimit.current);
 	const frameIdentifier = $derived((info.current as TStyleInfo).frame);
 	const frameHtml = $derived(frameIdentifier === undefined ? undefined : frameMarkup(frameIdentifier, rectangle.current.width, rectangle.current.height, managed.id));
 	const refracting = $derived(glassRefracts && styleName.current.name === 'glass' && adjustments.current.refraction !== false && windowState.current === 'normal' && live && !away.current);
-
-	$effect(() => {
-		if (section === null) return;
-		const frame = managed.frame;
-		const element = section;
-		return GestureUtils.windowFrame(element, frame);
-	});
 
 	function focusWindow() {
 		if (!active.current) desk.focus(managed.id);
@@ -69,7 +60,6 @@
 	<GlassRim windowId={managed.id} x={rectangle.current.x} y={rectangle.current.y} width={rectangle.current.width} height={rectangle.current.height} layer={layer.current} />
 {/if}
 <section
-	bind:this={section}
 	class="window"
 	data-active={active.current ? '' : undefined}
 	data-away={away.current ? '' : undefined}
@@ -81,6 +71,7 @@
 	style:z-index={layer.current + 1}
 	onpointerdown={focusWindow}
 	{@attach part(managed.frame, 'root')}
+	{@attach windowFrame(managed.frame)}
 >
 	{#if frameHtml !== undefined}
 		<div style="display: contents">{@html frameHtml}</div>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Checkbox } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 
 	let { control, label }: { control: Checkbox; label: string } = $props();
 

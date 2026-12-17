@@ -2,7 +2,7 @@
 	import { Popover, Switch } from '@lotexiu/typescript';
 	import { clearNotifications, doNotDisturb, notificationHistory } from '$atlas/core/notifications';
 	import type { TPanelPosition } from '$atlas/core/panel';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Popup from '$lib/ui/Popover.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
@@ -13,8 +13,8 @@
 
 	let { position }: { position: TPanelPosition } = $props();
 
-	const history = reactive(notificationHistory);
-	const silent = reactive(doNotDisturb);
+	const history = fromReactive(notificationHistory);
+	const silent = fromReactive(doNotDisturb);
 	const silence = new Switch({ value: doNotDisturb });
 	const control = $derived(new Popover({ placement: PLACEMENTS[position], offset: 10 }));
 </script>

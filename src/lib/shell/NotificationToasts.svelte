@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { dismissToast, toasts } from '$atlas/core/notifications';
 	import { panelPosition } from '$atlas/core/panel';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
-	const shown = reactive(toasts);
-	const position = reactive(panelPosition);
+	const shown = fromReactive(toasts);
+	const position = fromReactive(panelPosition);
 </script>
 
 <div class="toasts" data-corner={position.current === 'top' ? 'bottom' : 'top'} data-side={position.current === 'right' ? 'left' : 'right'} role="status" aria-live="polite">

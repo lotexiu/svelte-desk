@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Pagination } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 
 	let { control, page }: { control: Pagination; page: number } = $props();
 

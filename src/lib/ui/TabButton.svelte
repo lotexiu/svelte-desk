@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Tabs } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 
 	let { control, tabKey, label }: { control: Tabs<unknown, string>; tabKey: string; label: string } = $props();
 

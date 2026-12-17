@@ -2,7 +2,7 @@
 	import { Menu } from '@lotexiu/typescript';
 	import { closeContextMenu, contextMenu } from '$atlas/core/context-menu';
 	import type { TContextMenuState } from '$atlas/core/context-menu';
-	import { bindLayer, track, outsidePointer, part } from '$lib/reactive.svelte';
+	import { layer, track, outsidePointer, part } from '@lotexiu/svelte';
 	import MenuEntry from '$lib/ui/MenuEntry.svelte';
 
 	const EDGE_GAP = 8;
@@ -38,12 +38,9 @@
 		};
 		root.focus();
 	});
-
-	outsidePointer(() => [root], () => control.interactOutside(), () => true);
-	bindLayer(() => control, () => open.current);
 </script>
 
-<div bind:this={root} class="popup" tabindex="-1" role="menu" style:left="{position.x}px" style:top="{position.y}px" onkeydown={control.keydown} oncontextmenu={(event) => event.preventDefault()} {@attach part(control, 'menu')}>
+<div bind:this={root} class="popup" tabindex="-1" role="menu" style:left="{position.x}px" style:top="{position.y}px" onkeydown={control.keydown} oncontextmenu={(event) => event.preventDefault()} {@attach outsidePointer(() => control.interactOutside())} {@attach layer(control, control.value)} {@attach part(control, 'menu')}>
 	{#each entries.current as entry (entry.key)}
 		<MenuEntry {control} itemKey={entry.key} label={entry.label} />
 	{/each}

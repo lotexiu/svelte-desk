@@ -7,7 +7,7 @@
 	import { arrangeShortcuts, ICON_CELL, placedShortcuts, removeShortcuts, restoreDefaultShortcuts, selectedShortcuts } from '$atlas/core/shortcuts';
 	import type { TShortcut } from '$atlas/core/shortcuts';
 	import { deskArea } from '$atlas/core/viewport';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import DesktopIcon from './DesktopIcon.svelte';
 
 	type TSelectionBox = { readonly startX: number; readonly startY: number; readonly endX: number; readonly endY: number };
@@ -25,9 +25,9 @@
 		if (app !== undefined) openApp(app);
 	}
 
-	const list = reactive(placedShortcuts);
-	const area = reactive(deskArea);
-	const selection = reactive(selectedShortcuts);
+	const list = fromReactive(placedShortcuts);
+	const area = fromReactive(deskArea);
+	const selection = fromReactive(selectedShortcuts);
 	let box: TSelectionBox | undefined = $state();
 	let kept: readonly string[] = [];
 

@@ -32,7 +32,7 @@ export const HELP_TOPICS: readonly THelpTopic[] = [
 		related: ['headless', 'monitor'],
 		sections: [
 			{ paragraphs: ['Um signal guarda um valor e avisa quem o leu quando muda. Um computed deriva valores de outros signals e só recalcula quando preciso. Nada disso conhece Svelte.'] },
-			{ heading: 'Exemplo', paragraphs: ['Em componentes, leia com reactive(signal).current: o Svelte inscreve quem lê e cancela sozinho quando ninguém mais lê.'], code: `const count = signal(1)\nconst double = computed(() => count() * 2)\ndouble()        // 2\ncount.set(5)\ndouble()        // 10\n\n// no Svelte\nconst value = reactive(double)\nvalue.current` },
+			{ heading: 'Exemplo', paragraphs: ['Em componentes, leia com fromReactive(signal).current: o Svelte inscreve quem lê e cancela sozinho quando ninguém mais lê.'], code: `const count = signal(1)\nconst double = computed(() => count() * 2)\ndouble()        // 2\ncount.set(5)\ndouble()        // 10\n\n// no Svelte\nconst value = fromReactive(double)\nvalue.current` },
 			{ heading: 'Como a ponte funciona', paragraphs: ['A ponte usa createSubscriber, do próprio Svelte: ao ler .current dentro de um efeito ou do template, o Svelte assina o signal da lib e cancela a inscrição quando ninguém mais depende dele.'] },
 		],
 	},

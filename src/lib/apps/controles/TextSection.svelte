@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cpf } from '@lotexiu/br';
 	import { TextField } from '@lotexiu/typescript';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import PartsInspector from '$lib/ui/PartsInspector.svelte';
 	import Showcase from '$lib/ui/Showcase.svelte';
 	import TextFieldView from '$lib/ui/TextField.svelte';
@@ -9,8 +9,8 @@
 	const phone = new TextField({ mask: '(00) 00000-0000', required: true });
 	const documentField = new TextField({ mask: '000.000.000-00', validators: [(text) => (cpf.check(text).ok ? undefined : 'CPF inválido')] });
 	const nickname = new TextField({ maxLength: 12 });
-	const phoneValue = reactive(phone.value);
-	const documentValue = reactive(documentField.value);
+	const phoneValue = fromReactive(phone.value);
+	const documentValue = fromReactive(documentField.value);
 </script>
 
 <div class="grid">

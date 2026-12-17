@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Switch } from '@lotexiu/typescript';
-	import { part } from '$lib/reactive.svelte';
+	import { part } from '@lotexiu/svelte';
 
 	let { control, label }: { control: Switch; label: string } = $props();
 </script>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { desk, openApp } from '$atlas/core/desk';
 	import type { TAppDefinition } from '$atlas/core/types';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import { APP_COMPONENTS } from '../app-components';
 	import SampleWindow from './SampleWindow.svelte';
 	import WindowRow from './WindowRow.svelte';
@@ -14,7 +14,7 @@ frame.maximize()                          // state() === 'maximized'
 frame.startGesture('se', { x, y })        // redimensiona pelo canto
 desk.toggle('notas')                      // botão da barra de tarefas`;
 
-	const windows = reactive(desk.windows);
+	const windows = fromReactive(desk.windows);
 	const orderedWindows = $derived([...windows.current].sort((left, right) => left.id.localeCompare(right.id)));
 	let counter = 0;
 

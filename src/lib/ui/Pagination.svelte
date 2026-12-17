@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Pagination } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 	import Icon from './Icon.svelte';
 	import PageButton from './PageButton.svelte';
 

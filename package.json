@@ -34,6 +34,7 @@
 	"dependencies": {
 		"@lotexiu/br": "workspace:*",
 		"@lotexiu/dom": "workspace:*",
+		"@lotexiu/svelte": "workspace:*",
 		"@lotexiu/typescript": "workspace:*",
 		"lucide": "^1.94.0"
 	}

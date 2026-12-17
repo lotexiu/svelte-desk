@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Menu } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 
 	let { control, itemKey, label }: { control: Menu<unknown, string>; itemKey: string; label: string } = $props();
 

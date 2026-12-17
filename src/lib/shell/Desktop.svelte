@@ -3,7 +3,7 @@
 	import { cursorChoice } from '$atlas/core/panel';
 	import { installSounds } from '$atlas/core/sounds';
 	import { wallpaper, wallpaperEnabled } from '$atlas/core/wallpaper';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Backdrop from './Backdrop.svelte';
 	import ContextMenuHost from './ContextMenuHost.svelte';
 	import DesktopIcons from './DesktopIcons.svelte';
@@ -19,10 +19,10 @@
 	const SHEEN_REACH = 300;
 	const SHEEN_STYLE = 'glass';
 
-	const windows = reactive(desk.windows);
-	const cursor = reactive(cursorChoice);
-	const wallpaperOn = reactive(wallpaperEnabled);
-	const currentWallpaper = reactive(wallpaper);
+	const windows = fromReactive(desk.windows);
+	const cursor = fromReactive(cursorChoice);
+	const wallpaperOn = fromReactive(wallpaperEnabled);
+	const currentWallpaper = fromReactive(wallpaper);
 
 	const showWallpaper = $derived(wallpaperOn.current && currentWallpaper.current !== undefined);
 	const orderedWindows = $derived([...windows.current].sort((left, right) => left.id.localeCompare(right.id)));

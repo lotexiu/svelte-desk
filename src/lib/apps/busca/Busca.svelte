@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { AhoCorasick, StringUtils, Switch } from '@lotexiu/typescript';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
 
@@ -13,7 +13,7 @@
 
 	let rawTerms = $state(DEFAULT_TERMS);
 	const accentSwitch = new Switch({ value: true });
-	const ignoreAccents = reactive(accentSwitch.value);
+	const ignoreAccents = fromReactive(accentSwitch.value);
 
 	const terms = $derived(rawTerms.split(',').map((term) => term.trim()).filter((term) => term.length > 0));
 	const result = $derived.by(() => {

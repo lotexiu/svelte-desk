@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { Tabs } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 	import TabButton from './TabButton.svelte';
 
 	let { control, label, children }: { control: Tabs<unknown, string>; label: string; children?: Snippet<[string]> } = $props();

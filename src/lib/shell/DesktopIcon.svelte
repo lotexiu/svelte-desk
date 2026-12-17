@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { PointerUtils } from '@lotexiu/dom';
 	import { Drag, writable } from '@lotexiu/typescript';
 	import { APP_BY_ID } from '$atlas/apps/registry';
 	import { openContextMenu } from '$atlas/core/context-menu';
@@ -7,14 +6,12 @@
 	import { ICON_CELL, moveShortcuts, placedShortcuts, removeShortcuts, selectedShortcuts, settleShortcuts } from '$atlas/core/shortcuts';
 	import type { TShortcut } from '$atlas/core/shortcuts';
 	import { deskArea } from '$atlas/core/viewport';
-	import { part } from '$lib/reactive.svelte';
+	import { part, drag as dragAttachment } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	const ICON_GAP = 6;
 
 	let { shortcut, selection }: { shortcut: TShortcut; selection: ReadonlySet<string> } = $props();
-
-	let button: HTMLElement | null = $state(null);
 
 	const selected = $derived(selection.has(shortcut.id));
 	const iconName = $derived((shortcut.appId === undefined ? undefined : APP_BY_ID.get(shortcut.appId)?.icon) ?? 'ExternalLink');
@@ -33,11 +30,6 @@
 			}
 		);
 		return new Drag({ value: position });
-	});
-
-	$effect(() => {
-		if (button === null) return;
-		return PointerUtils.drag(button, drag, {});
 	});
 
 	function open() {
@@ -68,7 +60,6 @@
 </script>
 
 <button
-	bind:this={button}
 	type="button"
 	class="desk-icon"
 	data-selected={selected ? '' : undefined}
@@ -83,6 +74,7 @@
 	ondblclick={open}
 	onclick={(event) => event.detail === 0 && open()}
 	oncontextmenu={openMenu}
+	{@attach dragAttachment(drag)}
 	{@attach part(drag, 'root')}
 >
 	<Icon name={iconName} size={30} />

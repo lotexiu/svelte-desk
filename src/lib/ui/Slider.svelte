@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { PointerUtils } from '@lotexiu/dom';
 	import type { Slider } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 
 	let { control, label }: { control: Slider; label: string } = $props();
 

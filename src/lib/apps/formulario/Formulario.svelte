@@ -2,7 +2,7 @@
 	import { Form } from '@lotexiu/typescript';
 	import type { TControlDefinitions } from '@lotexiu/typescript';
 	import { notify } from '$atlas/core/notifications';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import FormControl from '$lib/ui/FormControl.svelte';
 
 	const REGISTRATION_DEFINITIONS = {
@@ -19,9 +19,9 @@
 	const EXAMPLE_VALUES = { name: 'Maria Souza', phone: '11987654321', postalCode: '01310100', age: 41, plan: 'pro', contact: 'phone', newsletter: true, notifications: false } as const;
 
 	const form = new Form({ id: 'registration', definitions: REGISTRATION_DEFINITIONS });
-	const values = reactive(form.values);
-	const invalid = reactive(form.invalid);
-	const dirty = reactive(form.dirty);
+	const values = fromReactive(form.values);
+	const invalid = fromReactive(form.invalid);
+	const dirty = fromReactive(form.dirty);
 	let saved: string | null = $state(null);
 	const valuesText = $derived(JSON.stringify(values.current, null, 1));
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Dialog, Popover } from '@lotexiu/typescript';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import DialogView from '$lib/ui/Dialog.svelte';
 	import PartsInspector from '$lib/ui/PartsInspector.svelte';
 	import PopoverView from '$lib/ui/Popover.svelte';
@@ -9,7 +9,7 @@
 	const confirmation = new Dialog({ role: 'alertdialog' });
 	const note = new Dialog({});
 	const details = new Popover({ placement: 'bottom-start', offset: 8 });
-	const reason = reactive(confirmation.lastDismiss);
+	const reason = fromReactive(confirmation.lastDismiss);
 </script>
 
 <div class="grid">

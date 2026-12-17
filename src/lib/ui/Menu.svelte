@@ -1,25 +1,21 @@
 <script lang="ts">
 	import type { Menu } from '@lotexiu/typescript';
-	import { bindLayer, track, outsidePointer, part } from '$lib/reactive.svelte';
+	import { layer, track, outsidePointer, part } from '@lotexiu/svelte';
 	import Icon from './Icon.svelte';
 	import MenuEntry from './MenuEntry.svelte';
 
 	let { control, label }: { control: Menu<unknown, string>; label: string } = $props();
 
-	let root: HTMLDivElement | null = $state(null);
 	let list: HTMLDivElement | null = $state(null);
 	const entries = $derived(track(() => control.collection.entries()));
 	const open = $derived(track(() => control.value()));
-
-	outsidePointer(() => [root], () => control.interactOutside(), () => open.current);
-	bindLayer(() => control, () => open.current);
 
 	function pressKey(event: KeyboardEvent) {
 		if (control.keydown(event)) list?.focus();
 	}
 </script>
 
-<div bind:this={root} style="position: relative; display: inline-block">
+<div style="position: relative; display: inline-block" {@attach outsidePointer(() => control.interactOutside())} {@attach layer(control, control.value)}>
 	<button
 		type="button"
 		class="btn"

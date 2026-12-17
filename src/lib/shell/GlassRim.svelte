@@ -2,7 +2,7 @@
 	import { createRimTiles } from '$atlas/themes/glass/rim-tiles';
 	import type { TRimTiles } from '$atlas/themes/glass/rim-tiles';
 	import { deskTheme } from '$atlas/themes/engine';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 
 	const THICKNESS_LIMIT = 28;
 	const MINIMUM_SIDES = 4;
@@ -25,7 +25,7 @@
 
 	let { windowId, x, y, width, height, layer }: { windowId: string; x: number; y: number; width: number; height: number; layer: number } = $props();
 
-	const tokens = reactive(deskTheme.tokens);
+	const tokens = fromReactive(deskTheme.tokens);
 	const radius = $derived(Number.parseFloat(String((tokens.current as Record<string, string>)['glass-radius'] ?? '0')));
 	const tiles = $derived(radius >= MINIMUM_SIDES ? createRimTiles(radius, THICKNESS_LIMIT) : undefined);
 

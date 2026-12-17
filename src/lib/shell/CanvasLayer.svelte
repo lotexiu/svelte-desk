@@ -4,7 +4,7 @@
 	import { reportRender } from '$atlas/core/threads';
 	import { PROGRAMS } from '$atlas/render/programs/registry';
 	import { deskTheme } from '$atlas/themes/engine';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 
 	let {
 		program,
@@ -16,7 +16,7 @@
 
 	let container: HTMLDivElement | null = $state(null);
 	let renderer: TCanvasMount | undefined;
-	const adjustments = reactive(deskTheme.activeAdjustments);
+	const adjustments = fromReactive(deskTheme.activeAdjustments);
 
 	$effect(() => {
 		const element = container;

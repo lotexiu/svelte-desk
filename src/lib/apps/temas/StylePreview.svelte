@@ -2,12 +2,12 @@
 	import { Theme } from '@lotexiu/typescript';
 	import type { ThemeStyle } from '@lotexiu/typescript';
 	import { deskTheme } from '$atlas/themes/engine';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	let { themeStyle }: { themeStyle: ThemeStyle } = $props();
 
-	const mode = reactive(deskTheme.mode);
+	const mode = fromReactive(deskTheme.mode);
 	const tokens = $derived(new Theme<ThemeStyle>({ style: themeStyle, mode: mode.current }).tokens() as Record<string, string>);
 	const containerStyle = $derived.by(() => {
 		const variables = Object.entries(tokens).map(([name, value]) => `--${name}: ${value}`).join('; ');

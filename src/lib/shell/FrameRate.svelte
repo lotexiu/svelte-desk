@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { framesPerSecond } from '$atlas/core/metrics';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 
-	const latest = reactive(framesPerSecond.latest);
+	const latest = fromReactive(framesPerSecond.latest);
 </script>
 
 <span title="Quadros por segundo">{latest.current === undefined ? '—' : Math.round(latest.current)} fps</span>

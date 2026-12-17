@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { wallpaper, wallpaperBlur, wallpaperDim, wallpaperFit } from '$atlas/core/wallpaper';
 	import { deskTheme } from '$atlas/themes/engine';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 
-	const current = reactive(wallpaper);
-	const dim = reactive(wallpaperDim);
-	const blur = reactive(wallpaperBlur);
-	const fit = reactive(wallpaperFit);
-	const adjustments = reactive(deskTheme.activeAdjustments);
+	const current = fromReactive(wallpaper);
+	const dim = fromReactive(wallpaperDim);
+	const blur = fromReactive(wallpaperBlur);
+	const fit = fromReactive(wallpaperFit);
+	const adjustments = fromReactive(deskTheme.activeAdjustments);
 	let video: HTMLVideoElement | null = $state(null);
 
 	const mediaStyle = $derived(

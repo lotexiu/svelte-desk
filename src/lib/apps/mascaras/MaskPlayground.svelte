@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { TextField } from '@lotexiu/typescript';
 	import type { TMaskSpec } from '$atlas/apps/mascaras/specs';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import TextFieldView from '$lib/ui/TextField.svelte';
 
 	let { spec }: { spec: TMaskSpec } = $props();
 
 	const field = new TextField<unknown>({ mask: spec.mask, validators: spec.validators });
-	const text = reactive(field.value);
-	const unmasked = reactive(field.unmasked);
-	const typed = reactive(field.typed);
-	const error = reactive(field.error);
+	const text = fromReactive(field.value);
+	const unmasked = fromReactive(field.unmasked);
+	const typed = fromReactive(field.typed);
+	const error = fromReactive(field.error);
 	const typedText = $derived(typed.current === undefined || typed.current === '' ? '—' : String(typed.current));
 </script>
 

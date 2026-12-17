@@ -4,7 +4,7 @@
 	import { now } from '$atlas/core/clock';
 	import { openApp } from '$atlas/core/desk';
 	import type { TPanelPosition } from '$atlas/core/panel';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import MonthGrid from '$lib/ui/MonthGrid.svelte';
 	import Popup from '$lib/ui/Popover.svelte';
 
@@ -20,7 +20,7 @@
 	const today = PlainDate.today();
 	let visible = $state(today.with({ day: 1 }));
 	let selected = $state(today);
-	const time = reactive(now);
+	const time = fromReactive(now);
 	const control = $derived(new Popover({ placement: PLACEMENTS[position], offset: 10 }));
 	const compact = $derived(position === 'left' || position === 'right');
 	const label = $derived((compact ? shortTimeFormat : timeFormat).format(time.current));

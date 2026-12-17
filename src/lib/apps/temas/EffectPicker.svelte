@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { chooseEffect, EFFECT_CHOICES, mouseEffect, NO_EFFECT } from '$atlas/effects/registry';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 
 	const choices: readonly { id: string; label: string; description: string; libraries: readonly string[] }[] = [{ id: NO_EFFECT, label: 'Nenhum', description: 'Sem física no fundo.', libraries: [] }, ...EFFECT_CHOICES];
 
-	const current = reactive(mouseEffect);
+	const current = fromReactive(mouseEffect);
 	const selected = $derived(choices.find((choice) => choice.id === current.current) ?? choices[0]);
 </script>
 

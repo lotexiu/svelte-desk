@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { signal, StopWatch, ticker } from '@lotexiu/typescript';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	const REFRESH_MILLISECONDS = 33;
@@ -17,10 +17,10 @@
 	const stopwatch = new StopWatch();
 	const state = signal<'idle' | 'running' | 'paused'>('idle');
 	const refresh = ticker(REFRESH_MILLISECONDS);
-	const status = reactive(state);
-	const laps = reactive(stopwatch.laps);
-	const average = reactive(stopwatch.average);
-	const tick = reactive(refresh.count);
+	const status = fromReactive(state);
+	const laps = fromReactive(stopwatch.laps);
+	const average = fromReactive(stopwatch.average);
+	const tick = fromReactive(refresh.count);
 
 	const current = $derived.by(() => {
 		void tick.current;

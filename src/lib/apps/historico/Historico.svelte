@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { PathBuilder, Random, ValueHistory } from '@lotexiu/typescript';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
 
@@ -16,11 +16,11 @@
 	const random = new Random(21);
 	let kind = $state<TShapeKind>('circle');
 	let nextIdentifier = 1;
-	const current = reactive(history.current);
-	const canUndo = reactive(history.canUndo);
-	const canRedo = reactive(history.canRedo);
-	const index = reactive(history.index);
-	const length = reactive(history.length);
+	const current = fromReactive(history.current);
+	const canUndo = fromReactive(history.canUndo);
+	const canRedo = fromReactive(history.canRedo);
+	const index = fromReactive(history.index);
+	const length = fromReactive(history.length);
 	const shapes = $derived<readonly TShape[]>(current.current?.value ?? []);
 
 	const squarePath = (shape: TShape) => PathBuilder.roundedRect(shape.x - shape.size, shape.y - shape.size, shape.size * 2, shape.size * 2, 6);

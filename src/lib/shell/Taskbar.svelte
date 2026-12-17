@@ -7,7 +7,7 @@
 	import type { TPanelPosition } from '$atlas/core/panel';
 	import { cycleEffect, EFFECT_CHOICE_BY_ID, mouseEffect } from '$atlas/effects/registry';
 	import { deskTheme } from '$atlas/themes/engine';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import RadioGroupView from '$lib/ui/RadioGroup.svelte';
 	import ClockPopup from './ClockPopup.svelte';
@@ -30,20 +30,20 @@
 		}
 	}
 
-	const windows = reactive(desk.windows);
-	const active = reactive(desk.active);
-	const mode = reactive(deskTheme.mode);
-	const effect = reactive(mouseEffect);
-	const rawPosition = reactive(panelPosition);
-	const size = reactive(panelSize);
-	const floating = reactive(panelFloating);
-	const fitContent = reactive(panelFitContent);
-	const autoHide = reactive(panelAutoHide);
-	const alignment = reactive(panelAlignment);
-	const labels = reactive(panelLabels);
-	const showFrameRate = reactive(panelFrameRate);
-	const workspace = reactive(currentWorkspace);
-	const assignments = reactive(windowWorkspaces);
+	const windows = fromReactive(desk.windows);
+	const active = fromReactive(desk.active);
+	const mode = fromReactive(deskTheme.mode);
+	const effect = fromReactive(mouseEffect);
+	const rawPosition = fromReactive(panelPosition);
+	const size = fromReactive(panelSize);
+	const floating = fromReactive(panelFloating);
+	const fitContent = fromReactive(panelFitContent);
+	const autoHide = fromReactive(panelAutoHide);
+	const alignment = fromReactive(panelAlignment);
+	const labels = fromReactive(panelLabels);
+	const showFrameRate = fromReactive(panelFrameRate);
+	const workspace = fromReactive(currentWorkspace);
+	const assignments = fromReactive(windowWorkspaces);
 	const pager = new RadioGroup<string, string>({ items: WORKSPACES, label: (key) => key, value: currentWorkspace });
 
 	const position = $derived(rawPosition.current as TPanelPosition);

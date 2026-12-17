@@ -2,7 +2,7 @@
 	import { Random, Slider, ticker } from '@lotexiu/typescript';
 	import { PRIORITY_LABELS, Scheduler } from '$atlas/apps/concorrencia/scheduler';
 	import type { TTaskPriority } from '$atlas/apps/concorrencia/scheduler';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import TaskChip from './TaskChip.svelte';
@@ -11,12 +11,12 @@
 	const CODE = 'const semaforo = new Semaphore(2)\nconst fila = new PriorityQueue((a, b) => a.prioridade - b.prioridade)\nconst liberar = semaforo.tryAcquire()\nif (liberar) executar(fila.pop()).finally(liberar)';
 
 	const permitsSlider = new Slider({ min: 1, max: 5, step: 1, value: 2 });
-	const permits = reactive(permitsSlider.value);
+	const permits = fromReactive(permitsSlider.value);
 	const scheduler = new Scheduler(2);
 	const random = new Random(8);
-	const tasks = reactive(scheduler.tasks);
+	const tasks = fromReactive(scheduler.tasks);
 	const refresh = ticker(50);
-	const tick = reactive(refresh.count);
+	const tick = fromReactive(refresh.count);
 
 	const now = $derived.by(() => {
 		void tick.current;

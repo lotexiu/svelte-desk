@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Listbox } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 	import ChoiceOption from './ChoiceOption.svelte';
 
 	let { control, label }: { control: Listbox<unknown, string>; label: string } = $props();

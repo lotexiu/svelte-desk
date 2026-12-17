@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { EFFECT_BY_ID, mouseEffect } from '$atlas/effects/registry';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import CanvasLayer from './CanvasLayer.svelte';
 
-	const effectIdentifier = reactive(mouseEffect);
+	const effectIdentifier = fromReactive(mouseEffect);
 	const program = $derived(EFFECT_BY_ID.has(effectIdentifier.current) ? `effect:${effectIdentifier.current}` : undefined);
 </script>
 

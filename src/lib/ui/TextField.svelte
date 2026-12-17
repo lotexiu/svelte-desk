@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { TextField } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 
 	const ERROR_MESSAGES: Readonly<Record<string, string>> = {
 		required: 'Obrigatório',

@@ -5,7 +5,7 @@
 	import { openApp } from '$atlas/core/desk';
 	import { deskTheme, selectStyle, styleInfos } from '$atlas/themes/engine';
 	import { DESK_STYLES } from '$atlas/themes/styles/definitions';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
 	import AccentPicker from './AccentPicker.svelte';
@@ -15,8 +15,8 @@
 
 	const styleFor = (identifier: string) => (DESK_STYLES.find((entry) => entry.style.name === identifier) ?? DESK_STYLES[0]).style as ThemeStyle;
 
-	const style = reactive(deskTheme.style);
-	const checks = reactive(deskTheme.checks);
+	const style = fromReactive(deskTheme.style);
+	const checks = fromReactive(deskTheme.checks);
 	const darkMode = new Switch({ value: writable(() => deskTheme.mode() === 'dark', (dark) => deskTheme.mode.set(dark ? 'dark' : 'light')) });
 	const contrast = new Slider({ min: -1, max: 1, step: 0.25, value: deskTheme.contrast, format: (value) => value.toFixed(2) });
 	const summary = $derived.by(() => {

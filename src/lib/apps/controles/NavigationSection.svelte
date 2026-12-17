@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Menu, Pagination, Tabs } from '@lotexiu/typescript';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import MenuView from '$lib/ui/Menu.svelte';
 	import PaginationView from '$lib/ui/Pagination.svelte';
 	import PartsInspector from '$lib/ui/PartsInspector.svelte';
@@ -17,8 +17,8 @@
 		onAction: (action) => (lastAction = action)
 	});
 	const pages = new Pagination({ total: TOTAL_ITEMS, pageSize: PAGE_SIZE, siblings: 1, boundaries: 1 });
-	const page = reactive(pages.value);
-	const selected = reactive(sections.selected);
+	const page = fromReactive(pages.value);
+	const selected = fromReactive(sections.selected);
 	const range = $derived.by(() => {
 		void page.current;
 		return `${pages.start() + 1} a ${Math.min(pages.end(), TOTAL_ITEMS)}`;

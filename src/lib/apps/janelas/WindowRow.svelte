@@ -2,7 +2,7 @@
 	import type { TManagedWindow } from '@lotexiu/typescript';
 	import { desk } from '$atlas/core/desk';
 	import type { TAppWindowData } from '$atlas/core/types';
-	import { track } from '$lib/reactive.svelte';
+	import { track } from '@lotexiu/svelte';
 
 	let { managed }: { managed: TManagedWindow<TAppWindowData> } = $props();
 

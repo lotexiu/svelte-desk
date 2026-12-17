@@ -4,10 +4,10 @@
 	import { HELP_BY_ID, HELP_TOPICS } from '$atlas/apps/help/topics';
 	import { APP_BY_ID } from '$atlas/apps/registry';
 	import { openApp } from '$atlas/core/desk';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
-	const topicIdentifier = reactive(currentHelpTopic);
+	const topicIdentifier = fromReactive(currentHelpTopic);
 	let query = $state('');
 	let history = $state<readonly string[]>([]);
 

@@ -2,11 +2,11 @@
 	import { ColorUtils } from '@lotexiu/typescript';
 	import type { TColor } from '@lotexiu/typescript';
 	import { chooseAccent, deskTheme } from '$atlas/themes/engine';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 
 	const SWATCHES = ['#7c5cff', '#3b82f6', '#1fb5d6', '#27d65a', '#9bbc0f', '#f5b82e', '#ff5a36', '#f06292', '#ff2bd6', '#a1a1aa'];
 
-	const roles = reactive(deskTheme.roles);
+	const roles = fromReactive(deskTheme.roles);
 	const current = $derived(ColorUtils.toHex((roles.current as Record<string, TColor>)['accent']));
 
 	const isCurrent = (swatch: string) => swatch.toLowerCase() === current.toLowerCase();

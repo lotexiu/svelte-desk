@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Checkbox, RadioGroup, Slider, Switch } from '@lotexiu/typescript';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import CheckboxView from '$lib/ui/Checkbox.svelte';
 	import PartsInspector from '$lib/ui/PartsInspector.svelte';
 	import RadioGroupView from '$lib/ui/RadioGroup.svelte';
@@ -14,9 +14,9 @@
 	const terms = new Checkbox({ required: true });
 	const plan = new RadioGroup<string, string>({ items: ['basic', 'plus', 'pro'], label: (key) => PLAN_LABELS[key], value: 'plus' });
 	const volume = new Slider({ min: 0, max: 100, step: 5, largeStep: 20, value: 40, format: (value) => `${value}%` });
-	const notificationsValue = reactive(notifications.value);
-	const termsValue = reactive(terms.value);
-	const planValue = reactive(plan.value);
+	const notificationsValue = fromReactive(notifications.value);
+	const termsValue = fromReactive(terms.value);
+	const planValue = fromReactive(plan.value);
 </script>
 
 <div class="grid">

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { RadioGroup } from '@lotexiu/typescript';
-	import { track, part } from '$lib/reactive.svelte';
+	import { track, part } from '@lotexiu/svelte';
 
 	let { control, choice }: { control: RadioGroup<string, string>; choice: string } = $props();
 

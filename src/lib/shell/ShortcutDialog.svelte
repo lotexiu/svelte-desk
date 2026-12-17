@@ -4,7 +4,7 @@
 	import { shortcutDialog } from '$atlas/core/shortcut-dialog';
 	import { addShortcut } from '$atlas/core/shortcuts';
 	import { deskArea } from '$atlas/core/viewport';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 	import Dialog from '$lib/ui/Dialog.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 	import TextFieldView from '$lib/ui/TextField.svelte';
@@ -20,13 +20,13 @@
 	}
 
 	const target = signal<string | undefined>(LINK_TARGET);
-	const apps = reactive(appList);
+	const apps = fromReactive(appList);
 	const select = $derived(new Select<unknown, string>({ items: [{ value: LINK_TARGET, label: 'Um endereço da web' }, ...apps.current.map((app) => ({ value: app.id, label: app.title }))], value: target }));
 	const address = new TextField<unknown>({ validators: [(text) => (text === '' || isWebAddress(text) ? undefined : 'Use um endereço http ou https')] });
 	const name = new TextField<unknown>({ maxLength: 28 });
-	const chosen = reactive(target);
-	const addressText = reactive(address.value);
-	const nameText = reactive(name.value);
+	const chosen = fromReactive(target);
+	const addressText = fromReactive(address.value);
+	const nameText = fromReactive(name.value);
 	const isLink = $derived(chosen.current === LINK_TARGET);
 	const ready = $derived(isLink ? isWebAddress(addressText.current) : chosen.current !== undefined);
 

@@ -3,7 +3,7 @@
 	import { openContextMenu } from '$atlas/core/context-menu';
 	import { desk, moveToWorkspace, workspaceOf, WORKSPACES } from '$atlas/core/desk';
 	import type { TAppWindowData } from '$atlas/core/types';
-	import { track } from '$lib/reactive.svelte';
+	import { track } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	let { managed, active, showLabel }: { managed: TManagedWindow<TAppWindowData>; active: boolean; showLabel: boolean } = $props();

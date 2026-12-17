@@ -2,11 +2,11 @@
 	import { describeLibrary } from '$atlas/core/library-info';
 	import { profileSnapshot } from '$atlas/core/profiles';
 	import type { TAppDefinition } from '$atlas/core/types';
-	import { reactive } from '$lib/reactive.svelte';
+	import { fromReactive } from '@lotexiu/svelte';
 
 	let { app }: { app: TAppDefinition } = $props();
 
-	const snapshot = reactive(profileSnapshot);
+	const snapshot = fromReactive(profileSnapshot);
 	const profile = $derived(snapshot.current.get(app.id));
 	const average = $derived(profile === undefined || profile.renders === 0 ? undefined : profile.totalMilliseconds / profile.renders);
 	const libraries = $derived(app.libraries.map((name) => ({ name, info: describeLibrary(name) })));
