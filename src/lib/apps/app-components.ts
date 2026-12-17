@@ -6,6 +6,7 @@ import Concorrencia from './concorrencia/Concorrencia.svelte';
 import Configuracoes from './configuracoes/Configuracoes.svelte';
 import Controles from './controles/Controles.svelte';
 import Dinheiro from './dinheiro/Dinheiro.svelte';
+import Equalizador from './equalizador/Equalizador.svelte';
 import Formulario from './formulario/Formulario.svelte';
 import Historico from './historico/Historico.svelte';
 import Janelas from './janelas/Janelas.svelte';
@@ -41,6 +42,7 @@ export const APP_COMPONENTS = new Map<string, Component<any>>([
 	['monitor', Monitor],
 	['navegador', Navegador],
 	['criador', Criador],
+	['equalizador', Equalizador],
 	['feedback', Feedback],
 	['lista-virtual', Virtual],
 	['papel-de-parede', PapelDeParede],
