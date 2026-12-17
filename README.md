@@ -13,8 +13,7 @@ O app consome as bibliotecas do monorepo (`workspace:*`):
 - `@lotexiu/typescript` — controles headless, janelas, tema, escalas, máscaras, tempo.
 - `@lotexiu/dom` — ponteiro, foco, flutuantes, canvas em worker, variáveis CSS.
 - `@lotexiu/br` — CPF, CNPJ, CEP.
-
-Não existe um pacote `@lotexiu/svelte`: a ligação entre os signals da lib e o Svelte mora no próprio app, em `src/lib/reactive.svelte.ts` (`reactive`, `track`, e os anexos `part` e `portal`). Ela usa `createSubscriber` e anexos `{@attach}` do Svelte 5.
+- `@lotexiu/svelte` — o adaptador: `fromReactive` e `track` transformam signals em valores que o Svelte 5 acompanha, e os anexos `part`, `portal`, `focusTrap`, `layer`, `outsidePointer`, `floating`, `drag`, `panZoom`, `windowFrame` e `virtualizer` ligam as partes headless ao DOM com `{@attach}`.
 
 ## Como está organizado
 
@@ -23,7 +22,7 @@ Não existe um pacote `@lotexiu/svelte`: a ligação entre os signals da lib e o
 - `src/lib/ui/` — os controles visuais em cima dos controles headless.
 - `src/lib/apps/` — um componente por exemplo, ligados ao catálogo em `app-components.ts`.
 
-Exemplos que ainda não foram portados para o Svelte mostram um aviso na janela; a vitrine React já tem todos.
+Os 24 exemplos da vitrine React estão portados, inclusive o efeito de lente do mouse.
 
 ## Comandos
 
