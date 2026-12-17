@@ -1,8 +1,8 @@
-export type TLibraryInfo = { readonly package: '@lotexiu/typescript' | '@lotexiu/dom' | 'app (svelte-desk)' | '@lotexiu/br'; readonly summary: string }
+export type TLibraryInfo = { readonly package: '@lotexiu/typescript' | '@lotexiu/dom' | '@lotexiu/svelte' | '@lotexiu/br'; readonly summary: string }
 
 const TYPESCRIPT = '@lotexiu/typescript'
 const DOM = '@lotexiu/dom'
-const ADAPTER = 'app (svelte-desk)'
+const ADAPTER = '@lotexiu/svelte'
 const BRAZIL = '@lotexiu/br'
 
 export const LIBRARY_INFO: Readonly<Record<string, TLibraryInfo>> = {
@@ -58,7 +58,7 @@ export const LIBRARY_INFO: Readonly<Record<string, TLibraryInfo>> = {
 	cnpj: { package: BRAZIL, summary: 'Validação e formatação de CNPJ.' },
 	cep: { package: BRAZIL, summary: 'Validação e formatação de CEP.' },
 	phone: { package: BRAZIL, summary: 'Validação e formatação de telefone brasileiro.' },
-	reactiveState: { package: ADAPTER, summary: 'Ponte do app que expõe um signal da lib como estado do Svelte.' },
+	fromReactive: { package: ADAPTER, summary: 'Transforma um signal da lib em valor reativo do Svelte, lido com .current.' },
 }
 
 export function describeLibrary(name: string): TLibraryInfo | undefined {

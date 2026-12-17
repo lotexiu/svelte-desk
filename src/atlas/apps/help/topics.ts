@@ -21,7 +21,7 @@ export const HELP_TOPICS: readonly THelpTopic[] = [
 		sections: [
 			{ paragraphs: ['O Atlas é um desktop feito inteiramente com as bibliotecas @lotexiu: cada janela, controle, gráfico e animação que você vê usa um pedaço delas. Serve como vitrine e como teste de estresse: se algo faltava, virou módulo novo.'] },
 			{ heading: 'Como explorar', paragraphs: ['Abra a Vitrine para ver todos os exemplos em cartões. Cada janela tem um botão “?” na barra de título que abre a ajuda do assunto dela. Troque o visual a qualquer momento em Temas: a estrutura é a mesma, só o estilo muda.'] },
-			{ heading: 'O que cada camada faz', paragraphs: ['@lotexiu/typescript: lógica sem DOM (signals, controles headless, janelas, tema, escalas). @lotexiu/dom: ponteiro, foco, rolagem e variáveis CSS. Uma ponte pequena do próprio app (src/lib/reactive.svelte.ts) liga os signals ao Svelte; ainda não existe um pacote @lotexiu/svelte. Aqui só existe a aparência.'] },
+			{ heading: 'O que cada camada faz', paragraphs: ['@lotexiu/typescript: lógica sem DOM (signals, controles headless, janelas, tema, escalas). @lotexiu/dom: ponteiro, foco, rolagem e variáveis CSS. @lotexiu/svelte: fromReactive, track e anexos ({@attach}) como part, portal, focusTrap e windowFrame, que ligam tudo ao Svelte. Aqui só existe a aparência.'] },
 		],
 	},
 	{
@@ -33,7 +33,7 @@ export const HELP_TOPICS: readonly THelpTopic[] = [
 		sections: [
 			{ paragraphs: ['Um signal guarda um valor e avisa quem o leu quando muda. Um computed deriva valores de outros signals e só recalcula quando preciso. Nada disso conhece Svelte.'] },
 			{ heading: 'Exemplo', paragraphs: ['Em componentes, leia com fromReactive(signal).current: o Svelte inscreve quem lê e cancela sozinho quando ninguém mais lê.'], code: `const count = signal(1)\nconst double = computed(() => count() * 2)\ndouble()        // 2\ncount.set(5)\ndouble()        // 10\n\n// no Svelte\nconst value = fromReactive(double)\nvalue.current` },
-			{ heading: 'Como a ponte funciona', paragraphs: ['A ponte usa createSubscriber, do próprio Svelte: ao ler .current dentro de um efeito ou do template, o Svelte assina o signal da lib e cancela a inscrição quando ninguém mais depende dele.'] },
+			{ heading: 'Como a ponte funciona', paragraphs: ['fromReactive usa createSubscriber, do próprio Svelte: ao ler .current dentro de um efeito ou do template, o Svelte assina o signal da lib e cancela a inscrição quando ninguém mais depende dele.'] },
 		],
 	},
 	{
@@ -45,7 +45,7 @@ export const HELP_TOPICS: readonly THelpTopic[] = [
 		demo: 'janelas',
 		sections: [
 			{ paragraphs: ['WindowFrame guarda a geometria de uma janela: onde está, o tamanho mínimo, o estado (normal, maximizada, minimizada) e o gesto em andamento. Ele recebe posições do ponteiro e decide o resultado, sempre dentro dos limites.'] },
-			{ heading: 'Do ponteiro à tela', paragraphs: ['GestureUtils.windowFrame (@lotexiu/dom) liga a barra de título e as oito alças aos métodos do frame, capturando o ponteiro e limitando a uma atualização por quadro. No Svelte, o anexo part aplica os atributos de cada parte e o componente chama GestureUtils.windowFrame ao ser montado.'], code: `const frame = new WindowFrame({ value: { x: 80, y: 60, width: 420, height: 300 }, bounds })\nconst parar = GestureUtils.windowFrame(raiz, frame)\n<header {@attach part(frame, 'titlebar')}>…</header>` },
+			{ heading: 'Do ponteiro à tela', paragraphs: ['GestureUtils.windowFrame (@lotexiu/dom) liga a barra de título e as oito alças aos métodos do frame, capturando o ponteiro e limitando a uma atualização por quadro. No Svelte, o anexo windowFrame faz isso e o anexo part aplica os atributos de cada parte.'], code: `const frame = new WindowFrame({ value: { x: 80, y: 60, width: 420, height: 300 }, bounds })\n<section {@attach windowFrame(frame)}>\n  <header {@attach part(frame, 'titlebar')}>…</header>\n</section>` },
 			{ heading: 'Várias janelas', paragraphs: ['WindowManager mantém a lista em ordem de empilhamento, o foco, onde abre a próxima (em cascata) e o comportamento da barra de tarefas: clicar na janela ativa a minimiza, clicar em outra a traz para frente.'] },
 		],
 	},
@@ -82,7 +82,7 @@ export const HELP_TOPICS: readonly THelpTopic[] = [
 		demo: 'lista-virtual',
 		sections: [
 			{ paragraphs: ['Um milhão de linhas não cabem no DOM, mas só umas vinte aparecem. O Virtualizer recebe a quantidade, o tamanho de cada item e a posição de rolagem, e diz quais índices renderizar e onde posicioná-los.'] },
-			{ paragraphs: ['ScrollUtils.virtualize mantém o Virtualizer em dia com o contêiner de rolagem (posição e tamanho visível). Itens de alturas diferentes funcionam passando uma função de tamanho.'], code: `const rows = new Virtualizer({ count: 1_000_000, itemSize: 32 })\nconst parar = ScrollUtils.virtualize(rows, elementoDeRolagem)` },
+			{ paragraphs: ['ScrollUtils.virtualize mantém o Virtualizer em dia com o contêiner de rolagem (posição e tamanho visível). Itens de alturas diferentes funcionam passando uma função de tamanho.'], code: `const rows = new Virtualizer({ count: 1_000_000, itemSize: 32 })\n<div {@attach virtualizer(rows)}>…</div>` },
 		],
 	},
 	{
@@ -129,7 +129,7 @@ export const HELP_TOPICS: readonly THelpTopic[] = [
 		demo: 'visualizador',
 		sections: [
 			{ paragraphs: ['PanZoom guarda onde o conteúdo está e quanto foi ampliado. A roda do mouse amplia mantendo fixo o ponto sob o cursor; arrastar move; as teclas + − 0 1 e as setas fazem o mesmo.'] },
-			{ heading: 'Divisão de responsabilidades', paragraphs: ['A conta mora em @lotexiu/typescript, a escuta de roda e ponteiro em GestureUtils.panZoom (@lotexiu/dom) e o componente só chama essa função ao ser montado. O minimapa só lê a mesma posição e escala.'], code: `const view = new PanZoom({ minimumScale: 0.2, maximumScale: 8 })\nconst parar = GestureUtils.panZoom(elementoDaVista, view)\nview.fit(tamanhoDoConteudo, tamanhoDaJanela)` },
+			{ heading: 'Divisão de responsabilidades', paragraphs: ['A conta mora em @lotexiu/typescript, a escuta de roda e ponteiro em GestureUtils.panZoom (@lotexiu/dom) e o anexo panZoom liga tudo ao elemento. O minimapa só lê a mesma posição e escala.'], code: `const view = new PanZoom({ minimumScale: 0.2, maximumScale: 8 })\n<div {@attach panZoom(view)} {@attach part(view, 'root')}>…</div>\nview.fit(tamanhoDoConteudo, tamanhoDaJanela)` },
 		],
 	},
 	{

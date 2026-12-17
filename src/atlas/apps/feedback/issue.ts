@@ -8,7 +8,7 @@ export const FEEDBACK_TARGETS = [
 	{ value: 'svelte-desk', label: 'A vitrine (svelte-desk)' },
 	{ value: 'typescript', label: 'Biblioteca @lotexiu/typescript' },
 	{ value: 'dom', label: 'Biblioteca @lotexiu/dom' },
-	{ value: 'react', label: 'Biblioteca @lotexiu/svelte' },
+	{ value: 'svelte', label: 'Biblioteca @lotexiu/svelte' },
 	{ value: 'br', label: 'Biblioteca @lotexiu/br' },
 ] as const
 

@@ -13,6 +13,12 @@ import Mascaras from './mascaras/Mascaras.svelte'
 import Relogio from './relogio/Relogio.svelte'
 import Temas from './temas/Temas.svelte'
 import Vitrine from './vitrine/Vitrine.svelte'
+import Feedback from './feedback/Feedback.svelte'
+import Virtual from './virtual/Virtual.svelte'
+import PapelDeParede from './papel-de-parede/PapelDeParede.svelte'
+import Graficos from './graficos/Graficos.svelte'
+import Vida from './vida/Vida.svelte'
+import Visualizador from './visualizador/Visualizador.svelte'
 
 export const APP_COMPONENTS = new Map<string, Component>([
 	['vitrine', Vitrine],
@@ -29,4 +35,10 @@ export const APP_COMPONENTS = new Map<string, Component>([
 	['configuracoes', Configuracoes],
 	['calendario', Calendario],
 	['relogio', Relogio],
+	['feedback', Feedback],
+	['lista-virtual', Virtual],
+	['papel-de-parede', PapelDeParede],
+	['graficos', Graficos],
+	['vida', Vida],
+	['visualizador', Visualizador],
 ])
