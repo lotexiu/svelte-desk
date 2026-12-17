@@ -4,6 +4,7 @@
 	import { openHelpTopic } from '$atlas/apps/help/state';
 	import { currentWorkspace, desk, workspaceOf } from '$atlas/core/desk';
 	import { liveBlurLimit } from '$atlas/core/quality';
+	import { observeWindowUpdates } from '$atlas/core/window-updates';
 	import type { TAppWindowData } from '$atlas/core/types';
 	import { glassRefracts } from '$atlas/themes/glass/support';
 	import { frameMarkup } from '$atlas/themes/backdrops';
@@ -152,7 +153,7 @@
 			>
 		</span>
 	</header>
-	<div class="window-body">
+	<div class="window-body" {@attach (element) => observeWindowUpdates(element, app.id)}>
 		<Content appId={app.id} />
 	</div>
 	{#if showInfo}

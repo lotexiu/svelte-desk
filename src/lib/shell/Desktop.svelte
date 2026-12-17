@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { desk } from '$atlas/core/desk';
 	import { cursorChoice } from '$atlas/core/panel';
+	import { startMetrics } from '$atlas/core/metrics';
 	import { installSounds } from '$atlas/core/sounds';
+	import { followViewport } from '$atlas/core/viewport';
 	import { wallpaper, wallpaperEnabled } from '$atlas/core/wallpaper';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Backdrop from './Backdrop.svelte';
@@ -32,6 +34,11 @@
 	});
 
 	$effect(() => installSounds());
+
+	$effect(() => {
+		const stops = [startMetrics(), followViewport()];
+		return () => stops.forEach((stop) => stop());
+	});
 
 	$effect(() => {
 		let frame = 0;
