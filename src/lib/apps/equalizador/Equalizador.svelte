@@ -2,7 +2,7 @@
 	import { signal, Tabs } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { EqualizerEngine } from '$atlas/apps/equalizador/engine';
-	import { filtersFor } from '$atlas/apps/equalizador/filters';
+	import { activeBands } from '$atlas/apps/equalizador/filters';
 	import { SPECTRUM_RATES } from '$atlas/apps/equalizador/limits';
 	import {
 		applyBands,
@@ -60,7 +60,7 @@
 				? comparison.current
 				: { bands: bands.current, preamp: preamp.current };
 		engine.apply({
-			filters: enabled.current ? filtersFor(heard.bands) : [],
+			bands: enabled.current ? activeBands(heard.bands) : [],
 			preamp: enabled.current ? heard.preamp : 0,
 			volume: volume.current
 		});

@@ -1,7 +1,8 @@
 <script lang="ts">
-	import { BIQUAD_GAIN_TYPES, computed, Select, Slider } from '@lotexiu/typescript';
+	import { computed, Select, Slider } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { regionOf, TYPE_GUIDE } from '$atlas/apps/equalizador/guide-texts';
+	import { BAND_KIND_KEYS, BAND_KINDS, hasSlope, usesControl } from '$atlas/apps/equalizador/kinds';
 	import { LIMITS } from '$atlas/apps/equalizador/limits';
 	import {
 		addBand,
@@ -18,6 +19,7 @@
 		selectedQuality,
 		selectedSlope,
 		selectedType,
+		selectedWidth,
 		updateBand
 	} from '$atlas/apps/equalizador/state';
 	import Icon from '$lib/ui/Icon.svelte';
@@ -37,7 +39,7 @@
 		value: selectedKey
 	});
 	const type = new Select<unknown, string>({
-		items: Object.entries(TYPE_GUIDE).map(([value, { label }]) => ({ value, label })),
+		items: BAND_KIND_KEYS.map((value) => ({ value, label: BAND_KINDS[value].label })),
 		value: selectedType
 	});
 	const slope = new Select<unknown, string>({
@@ -58,9 +60,16 @@
 		value: selectedGain,
 		format: (value) => `${value} dB`
 	});
+	const width = new Slider({
+		min: LIMITS.width.minimum,
+		max: LIMITS.width.maximum,
+		step: 0.1,
+		value: selectedWidth,
+		format: (value) => `${value} oit.`
+	});
 	const quality = new Slider({
-		min: LIMITS.quality.minimum,
-		max: LIMITS.quality.maximum,
+		min: LIMITS.sliderQuality.minimum,
+		max: LIMITS.sliderQuality.maximum,
 		step: 0.1,
 		value: selectedQuality,
 		format: (value) => value.toFixed(2)
@@ -95,9 +104,20 @@
 		title="{guide.label}. {guide.does} Lembra: {guide.reminds} Bom para: {guide.goodFor}"
 	>
 		<div class="grow"><SelectView control={type} label="Tipo de filtro" /></div>
-		<div class="equalizer-short"><SelectView control={slope} label="Slope" /></div>
+		<div
+			class="equalizer-short"
+			data-off={hasSlope(band.type) ? undefined : ''}
+			inert={!hasSlope(band.type)}
+		>
+			<SelectView control={slope} label="Slope" />
+		</div>
 	</div>
-	<div class="row equalizer-line" data-typed>
+	<div
+		class="row equalizer-line"
+		data-typed
+		data-off={usesControl(band.type, 'frequency') ? undefined : ''}
+		inert={!usesControl(band.type, 'frequency')}
+	>
 		<span class="small equalizer-label">Freq.</span>
 		<div class="grow"><SliderView control={frequency} label="Frequência" /></div>
 		<NumberField
@@ -106,24 +126,46 @@
 			onCommit={(value) => updateBand(selected.current, { frequency: value })}
 		/>
 	</div>
-	{#if BIQUAD_GAIN_TYPES.includes(band.type)}
-		<div class="row equalizer-line" data-typed>
-			<span class="small equalizer-label">Ganho</span>
-			<div class="grow"><SliderView control={gain} label="Ganho" /></div>
-			<NumberField
-				label="Ganho em dB"
-				value={band.gain}
-				onCommit={(value) => updateBand(selected.current, { gain: value })}
-			/>
-		</div>
-	{/if}
-	<div class="row equalizer-line" data-typed>
+	<div
+		class="row equalizer-line"
+		data-typed
+		data-off={usesControl(band.type, 'gain') ? undefined : ''}
+		inert={!usesControl(band.type, 'gain')}
+	>
+		<span class="small equalizer-label">Ganho</span>
+		<div class="grow"><SliderView control={gain} label="Ganho" /></div>
+		<NumberField
+			label="Ganho em dB"
+			value={band.gain}
+			onCommit={(value) => updateBand(selected.current, { gain: value })}
+		/>
+	</div>
+	<div
+		class="row equalizer-line"
+		data-typed
+		data-off={usesControl(band.type, 'quality') ? undefined : ''}
+		inert={!usesControl(band.type, 'quality')}
+	>
 		<span class="small equalizer-label">Q</span>
 		<div class="grow"><SliderView control={quality} label="Q" /></div>
 		<NumberField
 			label="Valor do Q"
 			value={band.quality}
 			onCommit={(value) => updateBand(selected.current, { quality: value })}
+		/>
+	</div>
+	<div
+		class="row equalizer-line"
+		data-typed
+		data-off={usesControl(band.type, 'width') ? undefined : ''}
+		inert={!usesControl(band.type, 'width')}
+	>
+		<span class="small equalizer-label">Width</span>
+		<div class="grow"><SliderView control={width} label="Width em oitavas" /></div>
+		<NumberField
+			label="Width em oitavas"
+			value={band.width}
+			onCommit={(value) => updateBand(selected.current, { width: value })}
 		/>
 	</div>
 	<div class="row">

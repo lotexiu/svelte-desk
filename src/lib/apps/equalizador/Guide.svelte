@@ -1,13 +1,13 @@
 <script lang="ts">
-	import type { TBiquadType } from '@lotexiu/typescript';
 	import { CONTROL_GUIDE, REGIONS, TYPE_GUIDE } from '$atlas/apps/equalizador/guide-texts';
+	import { BAND_KIND_KEYS } from '$atlas/apps/equalizador/kinds';
 	import { RECIPES } from '$atlas/apps/equalizador/presets';
 	import type { TRecipe } from '$atlas/apps/equalizador/presets';
 	import FilterShape from './FilterShape.svelte';
 
 	let { onApply }: { onApply: (recipe: TRecipe) => void } = $props();
 
-	const types = Object.keys(TYPE_GUIDE) as TBiquadType[];
+	const types = BAND_KIND_KEYS;
 </script>
 
 <div style="display: grid; gap: var(--gap)">
@@ -16,8 +16,8 @@
 		tipo diz o formato, o ganho diz quanto aumenta ou reduz e o Q diz quão estreito ele é.
 	</p>
 	<p class="muted small">
-		A curva é calculada pelo BiquadUtils com as fórmulas do Web Audio, então o desenho é o que se
-		ouve. Puxe a linha para criar uma banda, role para mudar o Q e use Delete para remover.
+		A curva é calculada com os mesmos filtros analógicos (RLC BT) que processam o som, então o
+		desenho é o que se ouve. Puxe a linha para criar uma banda, role para mudar o Q e use Delete para remover.
 	</p>
 	<h3>Tipos de filtro</h3>
 	<div class="grid equalizer-cards">

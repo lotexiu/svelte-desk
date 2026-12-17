@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { BIQUAD_GAIN_TYPES, Select } from '@lotexiu/typescript';
+	import { AnalogBandUtils, Select } from '@lotexiu/typescript';
 	import { FileUtils } from '@lotexiu/dom';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { activeBands } from '$atlas/apps/equalizador/filters';
@@ -9,6 +9,8 @@
 		writeEqualizerApo
 	} from '$atlas/apps/equalizador/formats';
 	import { regionOf, TYPE_GUIDE } from '$atlas/apps/equalizador/guide-texts';
+	import { hasGain } from '$atlas/apps/equalizador/kinds';
+	import { LIMITS } from '$atlas/apps/equalizador/limits';
 	import { PRESETS } from '$atlas/apps/equalizador/presets';
 	import {
 		applySetting,
@@ -34,7 +36,7 @@
 	const FILE_NAMES = { output: 'headset', input: 'microfone' } as const;
 
 	const summaryOf = (band: TBand) =>
-		BIQUAD_GAIN_TYPES.includes(band.type)
+		hasGain(band.type)
 			? `${band.gain > 0 ? '+' : ''}${band.gain} dB`
 			: TYPE_GUIDE[band.type].label;
 
@@ -58,9 +60,9 @@
 			const loaded = readEasyEffects(await file.text());
 			applySetting(loaded);
 			const warning =
-				loaded.approximated === 0
+				loaded.otherMode === 0
 					? ''
-					: ` ${loaded.approximated} banda(s) usam um tipo ou modo que não existe aqui e foram aproximadas.`;
+					: ` Há ${loaded.otherMode} banda(s) em outro modo; aqui elas são tratadas como RLC (BT).`;
 			report(`Preset ${file.name} carregado.${warning}`);
 		} catch {
 			report(
@@ -78,10 +80,42 @@
 		);
 	}
 
+	function savePresetBiquad() {
+		const profile = equalizerProfile();
+		const name = `${FILE_NAMES[profile]}-biquad.json`;
+		FileUtils.download(
+			name,
+			writeEasyEffects(currentSetting(), profile, 'biquad'),
+			'application/json'
+		);
+		report(
+			`${name} baixado no modo APO (DR) do Easy Effects, só com filtros biquad. Importe nos presets de ${profile === 'input' ? 'entrada' : 'saída'}.`
+		);
+	}
+
+	function convertToBiquad() {
+		const { bands: converted, approximated } = AnalogBandUtils.toBiquad(bands.current);
+		applySetting({ bands: converted, preamp: currentSetting().preamp });
+		const warning =
+			approximated === 0
+				? ' A curva continua a mesma.'
+				: ` ${approximated} banda(s) não têm equivalente exato em biquad (Bandpass, ou bordas além de 22 kHz) e ficaram aproximadas.`;
+		report(`Convertido para filtros biquad: ${converted.length} banda(s).${warning}`);
+	}
+
 	function saveApo() {
 		const name = `${FILE_NAMES[equalizerProfile()]}-apo.txt`;
-		FileUtils.download(name, writeEqualizerApo(currentSetting()));
-		report(`${name} baixado. No Easy Effects, abra o Equalizador e use “Import APO”.`);
+		const { text, filters, skipped } = writeEqualizerApo(currentSetting());
+		FileUtils.download(name, text);
+		const skippedWarning =
+			skipped === 0
+				? ''
+				: ` Ficaram de fora ${skipped} banda(s) de um tipo que não é convertido para APO; para elas use o .json.`;
+		const limitWarning =
+			filters > LIMITS.bands ? ' Passou de 32 filtros, o limite do equalizador.' : '';
+		report(
+			`${name} baixado. No Easy Effects, abra o Equalizador e use “Import APO”.${skippedWarning}${limitWarning}`
+		);
 	}
 
 	function copy() {
@@ -135,6 +169,20 @@
 			data-size="small"
 			title="Baixar preset para o Easy Effects"
 			onclick={savePreset}><Icon name="Download" size={14} /> .json</button
+		>
+		<button
+			type="button"
+			class="btn"
+			data-size="small"
+			title="Reescreve as bandas só com filtros biquad (Bell, shelves, pass, notch); Ladder-pass vira dois shelves e a curva continua a mesma"
+			onclick={convertToBiquad}><Icon name="Shuffle" size={14} /> Converter</button
+		>
+		<button
+			type="button"
+			class="btn"
+			data-size="small"
+			title="Baixar o preset no modo APO (DR) do Easy Effects, só com filtros biquad"
+			onclick={savePresetBiquad}><Icon name="Download" size={14} /> Biquad</button
 		>
 		<button
 			type="button"

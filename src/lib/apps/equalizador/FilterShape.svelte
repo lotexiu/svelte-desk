@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { BIQUAD_GAIN_TYPES, LinearScale, LogScale, PathBuilder } from '@lotexiu/typescript';
-	import type { TBiquadType } from '@lotexiu/typescript';
+	import { LinearScale, LogScale, PathBuilder } from '@lotexiu/typescript';
 	import { frequencyRange, responseOf } from '$atlas/apps/equalizador/filters';
 	import { TYPE_GUIDE } from '$atlas/apps/equalizador/guide-texts';
+	import type { TBandKind } from '$atlas/apps/equalizador/kinds';
 	import { LIMITS } from '$atlas/apps/equalizador/limits';
+	import { FILTER_EXAMPLES } from '$atlas/apps/equalizador/presets';
 
 	const SHAPE = { width: 260, height: 70, samples: 80 };
 	const FREQUENCIES = frequencyRange(SHAPE.samples);
@@ -13,24 +14,10 @@
 	);
 	const gainAxis = new LinearScale([-24, 12], [SHAPE.height, 0], { clamp: true });
 
-	let { type }: { type: TBiquadType } = $props();
+	let { type }: { type: TBandKind } = $props();
 
 	const path = $derived.by(() => {
-		const narrow = type === 'peaking' || type === 'notch';
-		const response = responseOf(
-			[
-				{
-					type,
-					frequency: 1000,
-					gain: BIQUAD_GAIN_TYPES.includes(type) ? 9 : 0,
-					quality: narrow ? 1.5 : 0.7,
-					slope: 1,
-					solo: false,
-					mute: false
-				}
-			],
-			FREQUENCIES
-		);
+		const response = responseOf([FILTER_EXAMPLES[type]], FREQUENCIES);
 		return PathBuilder.polygon(
 			response.map((value, index) => ({
 				x: frequencyAxis.map(FREQUENCIES[index]),

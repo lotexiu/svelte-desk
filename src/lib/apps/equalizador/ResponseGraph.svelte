@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { BIQUAD_GAIN_TYPES, LinearScale, LogScale, PathBuilder } from '@lotexiu/typescript';
+	import { LinearScale, LogScale, PathBuilder } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { activeBands, frequencyRange, responseOf } from '$atlas/apps/equalizador/filters';
 	import { levelAt } from '$atlas/apps/equalizador/formats';
+	import { bandColor, heatColors } from '$atlas/apps/equalizador/heat';
+	import { hasGain, usesControl } from '$atlas/apps/equalizador/kinds';
 	import { LIMITS } from '$atlas/apps/equalizador/limits';
 	import {
 		addBand,
@@ -29,8 +31,12 @@
 	const COMPACT_GAIN_TICKS = [-24, -12, 0, 12, 24];
 	const LINE_REACH = 14;
 	const FREQUENCIES = frequencyRange(SAMPLES);
+	const QUALITY_WHEEL_STEP = 1.12;
+	const QUALITY_OFFSET = 0.05;
+	const MINIMUM_WHEEL_CEILING = 20;
+	const heatIdentifier = `equalizer-heat-${Math.random().toString(36).slice(2)}`;
 
-	const heightOf = (band: TBand) => (BIQUAD_GAIN_TYPES.includes(band.type) ? band.gain : 0);
+	const heightOf = (band: TBand) => (hasGain(band.type) ? band.gain : 0);
 
 	let width = $state(720);
 	let height = $state(230);
@@ -87,6 +93,8 @@
 			? undefined
 			: FREQUENCIES.map((frequency) => levelAt(target.current, frequency) + preamp.current)
 	);
+	const activeList = $derived(activeBands(bands.current));
+	const heat = $derived(heatColors(bands.current, FREQUENCIES));
 	const gainTicks = $derived(height < COMPACT_HEIGHT ? COMPACT_GAIN_TICKS : GAIN_TICKS);
 
 	const curve = (values: readonly number[]) =>
@@ -130,8 +138,14 @@
 		const narrow = (event: WheelEvent) => {
 			event.preventDefault();
 			const index = equalizerSelected();
+			const band = equalizerBands()[index];
+			if (!usesControl(band.type, 'quality')) return;
+			const stepped =
+				(band.quality + QUALITY_OFFSET) *
+					(event.deltaY < 0 ? QUALITY_WHEEL_STEP : 1 / QUALITY_WHEEL_STEP) -
+				QUALITY_OFFSET;
 			updateBand(index, {
-				quality: equalizerBands()[index].quality * (event.deltaY < 0 ? 1.15 : 1 / 1.15)
+				quality: Math.min(Math.max(stepped, 0), Math.max(MINIMUM_WHEEL_CEILING, band.quality))
 			});
 		};
 		surface.addEventListener('wheel', narrow, { passive: false });
@@ -150,7 +164,7 @@
 		const dragged = equalizerBands()[draggedIndex];
 		updateBand(
 			draggedIndex,
-			BIQUAD_GAIN_TYPES.includes(dragged.type)
+			hasGain(dragged.type)
 				? { frequency, gain: gain - preamp.current - levelAt(measurement.current, frequency) }
 				: { frequency }
 		);
@@ -281,10 +295,24 @@
 				stroke-dasharray="6 4"
 			/>
 		{/if}
+		<defs>
+			<linearGradient
+				id={heatIdentifier}
+				gradientUnits="userSpaceOnUse"
+				x1={MARGIN.left}
+				x2={width - MARGIN.right}
+				y1="0"
+				y2="0"
+			>
+				{#each heat as color, index (index)}
+					<stop offset={index / (heat.length - 1)} stop-color={color} />
+				{/each}
+			</linearGradient>
+		</defs>
 		<path
 			d={curve(total)}
 			fill="none"
-			stroke="var(--accent)"
+			stroke="url(#{heatIdentifier})"
 			stroke-width="3"
 			stroke-linejoin="round"
 			opacity={enabled.current ? 1 : 0.35}
@@ -296,8 +324,8 @@
 					heightOf(band) + preamp.current + levelAt(measurement.current, band.frequency)
 				)}
 				r={index === selected.current ? 9 : 7}
-				fill={index === selected.current ? 'var(--accent)' : 'var(--raised)'}
-				stroke="var(--accent)"
+				fill={index === selected.current ? bandColor(bands.current, band) : 'var(--raised)'}
+				stroke={activeList.includes(band) ? bandColor(bands.current, band) : 'var(--muted)'}
 				stroke-width="2"
 				tabindex="0"
 				role="button"
