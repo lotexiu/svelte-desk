@@ -1,0 +1,79 @@
+<script lang="ts">
+	import { desk } from '$atlas/core/desk';
+	import { cursorChoice } from '$atlas/core/panel';
+	import { installSounds } from '$atlas/core/sounds';
+	import { wallpaper, wallpaperEnabled } from '$atlas/core/wallpaper';
+	import { reactive } from '$lib/reactive.svelte';
+	import Backdrop from './Backdrop.svelte';
+	import ContextMenuHost from './ContextMenuHost.svelte';
+	import DesktopIcons from './DesktopIcons.svelte';
+	import LockScreen from './LockScreen.svelte';
+	import NotificationToasts from './NotificationToasts.svelte';
+	import PhysicsLayer from './PhysicsLayer.svelte';
+	import ShortcutDialog from './ShortcutDialog.svelte';
+	import Taskbar from './Taskbar.svelte';
+	import WallpaperLayer from './WallpaperLayer.svelte';
+	import WindowView from './WindowView.svelte';
+
+	const SHEEN_SELECTOR = '.window-sheen';
+	const SHEEN_REACH = 300;
+	const SHEEN_STYLE = 'glass';
+
+	const windows = reactive(desk.windows);
+	const cursor = reactive(cursorChoice);
+	const wallpaperOn = reactive(wallpaperEnabled);
+	const currentWallpaper = reactive(wallpaper);
+
+	const showWallpaper = $derived(wallpaperOn.current && currentWallpaper.current !== undefined);
+	const orderedWindows = $derived([...windows.current].sort((left, right) => left.id.localeCompare(right.id)));
+
+	$effect(() => {
+		document.documentElement.dataset['cursor'] = cursor.current ?? 'default';
+	});
+
+	$effect(() => installSounds());
+
+	$effect(() => {
+		let frame = 0;
+		const follow = (event: PointerEvent) => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(() => {
+				if (document.documentElement.dataset['style'] !== SHEEN_STYLE) return;
+				for (const sheen of document.querySelectorAll<HTMLElement>(SHEEN_SELECTOR)) {
+					const bounds = (sheen.parentElement ?? sheen).getBoundingClientRect();
+					const offsetX = event.clientX - bounds.left;
+					const offsetY = event.clientY - bounds.top;
+					const reachable = offsetX > -SHEEN_REACH && offsetY > -SHEEN_REACH && offsetX < bounds.width + SHEEN_REACH && offsetY < bounds.height + SHEEN_REACH;
+					if (!reachable) continue;
+					sheen.style.setProperty('--sheen-x', `${offsetX}px`);
+					sheen.style.setProperty('--sheen-y', `${offsetY}px`);
+				}
+			});
+		};
+		window.addEventListener('pointermove', follow, { passive: true });
+		return () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener('pointermove', follow);
+		};
+	});
+</script>
+
+<div class="desk">
+	<div class="desk-background">
+		{#if showWallpaper}
+			<WallpaperLayer />
+		{:else}
+			<Backdrop />
+		{/if}
+	</div>
+	<DesktopIcons />
+	{#each orderedWindows as managed (managed.id)}
+		<WindowView {managed} />
+	{/each}
+	<PhysicsLayer />
+	<Taskbar />
+	<ShortcutDialog />
+	<ContextMenuHost />
+	<NotificationToasts />
+	<LockScreen />
+</div>

@@ -1,0 +1,21 @@
+<script lang="ts">
+	import { dismissToast, toasts } from '$atlas/core/notifications';
+	import { panelPosition } from '$atlas/core/panel';
+	import { reactive } from '$lib/reactive.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
+
+	const shown = reactive(toasts);
+	const position = reactive(panelPosition);
+</script>
+
+<div class="toasts" data-corner={position.current === 'top' ? 'bottom' : 'top'} data-side={position.current === 'right' ? 'left' : 'right'} role="status" aria-live="polite">
+	{#each shown.current as toast (toast.id)}
+		<div class="popup toast">
+			<div class="row" style="flex-wrap: nowrap">
+				<strong class="grow small">{toast.title}</strong>
+				<button type="button" class="window-button" aria-label="Dispensar notificação" onclick={() => dismissToast(toast.id)}><Icon name="X" size={14} /></button>
+			</div>
+			<p class="small muted">{toast.body}</p>
+		</div>
+	{/each}
+</div>

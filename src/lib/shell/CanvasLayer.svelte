@@ -1,0 +1,53 @@
+<script lang="ts">
+	import { CanvasUtils } from '@lotexiu/dom';
+	import type { TCanvasMount } from '@lotexiu/dom';
+	import { reportRender } from '$atlas/core/threads';
+	import { PROGRAMS } from '$atlas/render/programs/registry';
+	import { deskTheme } from '$atlas/themes/engine';
+	import { reactive } from '$lib/reactive.svelte';
+
+	let {
+		program,
+		layer,
+		className = 'canvas-layer',
+		interactive = false,
+		opacity
+	}: { program: string; layer: 'background' | 'effect'; className?: string; interactive?: boolean; opacity?: number } = $props();
+
+	let container: HTMLDivElement | null = $state(null);
+	let renderer: TCanvasMount | undefined;
+	const adjustments = reactive(deskTheme.activeAdjustments);
+
+	$effect(() => {
+		const element = container;
+		const currentProgram = program;
+		const currentLayer = layer;
+		const isInteractive = interactive;
+		if (element === null) return;
+		const mount = CanvasUtils.mount({
+			container: element,
+			program: currentProgram,
+			createWorker: () => new Worker(new URL('../../atlas/render/worker.ts', import.meta.url), { type: 'module' }),
+			fallback: PROGRAMS.get(currentProgram),
+			interactive: isInteractive,
+			animated: adjustments.current.animated !== false,
+			onReport: (report) => reportRender.cost(currentLayer, report),
+			onThread: (mode) => {
+				element.dataset['render'] = mode;
+				reportRender.start(currentLayer, currentProgram, mode);
+			}
+		});
+		renderer = mount;
+		return () => {
+			mount.dispose();
+			renderer = undefined;
+			reportRender.stop(currentLayer);
+		};
+	});
+
+	$effect(() => {
+		renderer?.setAnimated(adjustments.current.animated !== false);
+	});
+</script>
+
+<div bind:this={container} class={className} style:opacity></div>
