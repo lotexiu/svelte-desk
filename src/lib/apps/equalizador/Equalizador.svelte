@@ -3,7 +3,7 @@
 	import { fromReactive } from '@lotexiu/svelte';
 	import { EqualizerEngine } from '$atlas/apps/equalizador/engine';
 	import { activeBands } from '$atlas/apps/equalizador/filters';
-	import { SPECTRUM_RATES } from '$atlas/apps/equalizador/limits';
+	import { DEFAULT_VOLUME, SPECTRUM_RATES } from '$atlas/apps/equalizador/limits';
 	import {
 		applyBands,
 		equalizerBands,
@@ -24,7 +24,7 @@
 	import Spectrum from './Spectrum.svelte';
 
 	const engine = new EqualizerEngine();
-	const volumeValue = signal(0.6);
+	const volumeValue = signal(DEFAULT_VOLUME);
 	const spectrumShown = signal(true);
 	const spectrumRate = signal<string | undefined>(String(SPECTRUM_RATES[1]));
 	const sections = new Tabs<unknown, string>({
