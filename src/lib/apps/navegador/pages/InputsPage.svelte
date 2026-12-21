@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { KeyboardState, MouseState } from '@lotexiu/typescript';
+	import { InputStateUtils } from '@lotexiu/dom';
 	import { track } from '@lotexiu/svelte';
 
-	const BUTTON_NAMES = ['esquerdo', 'meio', 'direito'];
-	const CODE = `const teclado = new KeyboardState()\nteclado.press(event.code)\nteclado.combo()   // ['ControlLeft', 'KeyK']`;
+	const BUTTON_NAMES = ['esquerdo', 'meio', 'direito', 'voltar', 'avançar'];
+	const CODE = `const teclado = new KeyboardState()\nconst mouse = new MouseState()\nInputStateUtils.bind(area, { keyboard: teclado, mouse })\nteclado.combo()   // ['ControlLeft', 'KeyK']\nmouse.combo()     // [0, 2]: esquerdo + direito`;
 
 	const keyboard = new KeyboardState<string>();
 	const mouse = new MouseState<number>();
@@ -16,35 +17,8 @@
 	);
 	const position = track(() => `${mouse.position().x}, ${mouse.position().y}`);
 
-	function move(event: PointerEvent) {
-		const area = event.currentTarget as HTMLElement;
-		const bounds = area.getBoundingClientRect();
-		mouse.move(Math.round(event.clientX - bounds.left), Math.round(event.clientY - bounds.top));
-	}
-
-	function pressKey(event: KeyboardEvent) {
-		if (event.code === 'Tab') return;
-		event.preventDefault();
-		event.stopPropagation();
-		keyboard.press(event.code);
-	}
-
-	function pressPointer(event: PointerEvent) {
-		const area = event.currentTarget as HTMLElement;
-		area.setPointerCapture(event.pointerId);
-		area.focus();
-		mouse.press(event.button);
-		move(event);
-	}
-
-	function resetInputs() {
-		keyboard.reset();
-		mouse.reset();
-	}
-
-	function blockContextMenu(event: MouseEvent) {
-		event.preventDefault();
-		event.stopPropagation();
+	function bindInputs(area: HTMLElement) {
+		return InputStateUtils.bind(area, { keyboard, mouse });
 	}
 </script>
 
@@ -57,13 +31,7 @@
 		aria-label="Área de teste de teclado e mouse"
 		tabindex="0"
 		style="min-height: 180px; place-content: center; justify-items: center; touch-action: none"
-		onkeydown={pressKey}
-		onkeyup={(event) => keyboard.release(event.code)}
-		onblur={resetInputs}
-		onpointermove={move}
-		onpointerdown={pressPointer}
-		onpointerup={(event) => mouse.release(event.button)}
-		oncontextmenu={blockContextMenu}
+		{@attach bindInputs}
 	>
 		<strong class="mono" style="font-size: 22px"
 			>{keys.current === '' ? 'nenhuma tecla' : keys.current}</strong

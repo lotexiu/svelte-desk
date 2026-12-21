@@ -26,7 +26,7 @@
 	const engine = new EqualizerEngine();
 	const volumeValue = signal(DEFAULT_VOLUME);
 	const spectrumShown = signal(true);
-	const spectrumRate = signal<string | undefined>(String(SPECTRUM_RATES[1]));
+	const spectrumRate = signal<string | undefined>(String(SPECTRUM_RATES[0]));
 	const sections = new Tabs<unknown, string>({
 		items: [
 			{ value: 'studio', label: 'Estúdio' },

@@ -1,9 +1,11 @@
 <script lang="ts">
-	import { RadioGroup, Slider, Switch } from '@lotexiu/typescript';
+	import { RadioGroup, Slider, Switch, writable } from '@lotexiu/typescript';
 	import { lockScreen } from '$atlas/core/lock';
 	import { doNotDisturb, notify } from '$atlas/core/notifications';
 	import { CURSOR_CHOICES, cursorChoice, PANEL_ALIGNMENTS, PANEL_POSITIONS, PANEL_SIZE, panelAlignment, panelAutoHide, panelFitContent, panelFloating, panelFrameRate, panelLabels, panelPosition, panelSize } from '$atlas/core/panel';
-	import { restoreDefaultShortcuts } from '$atlas/core/shortcuts';
+	import { alignShortcuts, ICON_FLOWS, ICON_SIZE_KEYS, restoreDefaultShortcuts, shortcutFlow, shortcutIconSize, shortcutSnap } from '$atlas/core/shortcuts';
+	import type { TIconFlow, TIconSize } from '$atlas/core/shortcuts';
+	import { deskArea } from '$atlas/core/viewport';
 	import { soundsEnabled } from '$atlas/core/sounds';
 	import Icon from '$lib/ui/Icon.svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
@@ -12,7 +14,7 @@
 	import SwitchView from '$lib/ui/Switch.svelte';
 	import Setting from './Setting.svelte';
 
-	const LABELS: Readonly<Record<string, string>> = { bottom: 'Embaixo', top: 'Em cima', left: 'Esquerda', right: 'Direita', start: 'Início', center: 'Centro', default: 'Do sistema', neon: 'Neon', pixel: 'Pixel', large: 'Grande' };
+	const LABELS: Readonly<Record<string, string>> = { bottom: 'Embaixo', top: 'Em cima', left: 'Esquerda', right: 'Direita', start: 'Início', center: 'Centro', default: 'Do sistema', neon: 'Neon', pixel: 'Pixel', large: 'Grande', small: 'Pequeno', medium: 'Médio', columns: 'Em colunas', rows: 'Em linhas' };
 
 	const labelOf = (key: string) => LABELS[key];
 
@@ -27,10 +29,14 @@
 	const frameRate = new Switch({ value: panelFrameRate });
 	const sounds = new Switch({ value: soundsEnabled });
 	const silence = new Switch({ value: doNotDisturb });
+	const iconSize = new RadioGroup<string, string>({ items: ICON_SIZE_KEYS, label: labelOf, value: writable<string | undefined>(() => shortcutIconSize(), (value) => shortcutIconSize.set(value as TIconSize)) });
+	const iconFlow = new RadioGroup<string, string>({ items: ICON_FLOWS, label: labelOf, value: writable<string | undefined>(() => shortcutFlow(), (value) => shortcutFlow.set(value as TIconFlow)) });
+	const snap = new Switch({ value: shortcutSnap });
 </script>
 
 <div class="page">
 	<PageHeader title="Configurações" summary="Cada opção é um signal guardado no navegador; os controles headless escrevem direto nele e a mesa reage." />
+	<div class="settings-columns">
 	<div class="card">
 		<h3>Painel</h3>
 		<Setting label="Posição"><RadioGroupView control={position} label="Posição do painel" /></Setting>
@@ -41,6 +47,14 @@
 		<Setting label="Ocultar automaticamente"><SwitchView control={autoHide} label="Ocultar automaticamente" /></Setting>
 		<Setting label="Nome nas tarefas"><SwitchView control={labels} label="Nome nas tarefas" /></Setting>
 		<Setting label="Mostrar fps"><SwitchView control={frameRate} label="Mostrar fps" /></Setting>
+	</div>
+	<div class="card">
+		<h3>Área de trabalho</h3>
+		<Setting label="Tamanho dos ícones"><RadioGroupView control={iconSize} label="Tamanho dos ícones" /></Setting>
+		<Setting label="Organizar"><RadioGroupView control={iconFlow} label="Organizar atalhos" /></Setting>
+		<Setting label="Alinhar à grade"><SwitchView control={snap} label="Alinhar à grade" /></Setting>
+		<p class="muted small">Nos atalhos: setas mudam a seleção (Shift soma), Enter abre, Delete remove, F2 renomeia, Ctrl+A seleciona todos e Esc limpa.</p>
+		<div class="row"><button type="button" class="btn" onclick={() => alignShortcuts(deskArea())}>Alinhar agora</button></div>
 	</div>
 	<div class="card">
 		<h3>Cursor</h3>
@@ -60,5 +74,6 @@
 			<button type="button" class="btn" onclick={lockScreen}><Icon name="Lock" /> Bloquear tela</button>
 			<button type="button" class="btn" onclick={restoreDefaultShortcuts}>Restaurar atalhos padrão</button>
 		</div>
+	</div>
 	</div>
 </div>

@@ -107,7 +107,8 @@
 		level === 'error' ? 'var(--danger)' : level === 'warn' ? 'var(--warning)' : undefined;
 </script>
 
-<div class="page">
+<div class="creator">
+<div class="creator-layout">
 	<div class="row">
 		<div style="width: 220px">
 			<TextFieldView control={name} label="Nome do app" placeholder="Nome do app" />
@@ -123,8 +124,8 @@
 			><Icon name="Pin" size={16} /> Criar atalho</button
 		>
 	</div>
-	<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr))">
-		<div class="card">
+	<div class="creator-workspace">
+		<div class="card creator-editor">
 			<TabsView control={tabs} label="Arquivos do app">
 				{#snippet children(selected)}
 					{@const field = selected as TField}
@@ -142,8 +143,8 @@
 					: `JavaScript: há um bloco aberto e não fechado (linha ${script.openLine}).`}
 			</p>
 		</div>
-		<div class="card">
-			<div style="height: 300px">
+		<div class="card creator-run">
+			<div class="creator-preview">
 				{#if running.source === null}
 					<p class="muted small">O código não roda sozinho. Clique em Executar para ver o app.</p>
 				{:else}
@@ -153,7 +154,7 @@
 				{/if}
 			</div>
 			<span class="small muted">Console</span>
-			<div class="code" style="height: 90px">
+			<div class="code creator-console">
 				{#if messages.length === 0}
 					<span class="muted">console.log aparece aqui</span>
 				{:else}
@@ -165,7 +166,7 @@
 		</div>
 	</div>
 	{#if saved.current.length > 0}
-		<div class="card">
+		<div class="card creator-saved">
 			<h3>Meus apps</h3>
 			{#each saved.current as app (app.id)}
 				<div class="row">
@@ -192,4 +193,5 @@
 			{/each}
 		</div>
 	{/if}
+</div>
 </div>

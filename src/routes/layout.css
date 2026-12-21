@@ -1,1 +1,17 @@
 @import '../atlas/index.css';
+
+.browser-omnibox > span:has(> svg),
+.browser-home-search > span:has(> svg) {
+	position: absolute;
+	left: 12px;
+	color: var(--muted);
+	pointer-events: none;
+}
+.browser-home-search > span:has(> svg) {
+	left: 16px;
+}
+.browser-omnibox > span:has(> .field),
+.browser-home-search > span:has(> .field) {
+	flex: 1;
+	min-width: 0;
+}

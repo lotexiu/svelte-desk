@@ -13,6 +13,7 @@
 		removeBand,
 		resetBand,
 		selectBand,
+		selectedFrequency,
 		selectedGain,
 		selectedKey,
 		selectedPitch,
@@ -25,6 +26,7 @@
 	import Icon from '$lib/ui/Icon.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
+	import { linearSteps, semitoneSteps } from '$atlas/apps/equalizador/steps';
 	import NumberField from './NumberField.svelte';
 
 	const bands = fromReactive(equalizerBands);
@@ -122,8 +124,7 @@
 		<div class="grow"><SliderView control={frequency} label="Frequência" /></div>
 		<NumberField
 			label="Frequência em Hz"
-			value={band.frequency}
-			onCommit={(value) => updateBand(selected.current, { frequency: value })}
+			options={{ value: selectedFrequency, min: LIMITS.storedFrequency.minimum, max: LIMITS.storedFrequency.maximum, stepper: semitoneSteps }}
 		/>
 	</div>
 	<div
@@ -136,8 +137,7 @@
 		<div class="grow"><SliderView control={gain} label="Ganho" /></div>
 		<NumberField
 			label="Ganho em dB"
-			value={band.gain}
-			onCommit={(value) => updateBand(selected.current, { gain: value })}
+			options={{ value: selectedGain, min: LIMITS.gain.minimum, max: LIMITS.gain.maximum, stepper: linearSteps(0.1, 1) }}
 		/>
 	</div>
 	<div
@@ -150,8 +150,7 @@
 		<div class="grow"><SliderView control={quality} label="Q" /></div>
 		<NumberField
 			label="Valor do Q"
-			value={band.quality}
-			onCommit={(value) => updateBand(selected.current, { quality: value })}
+			options={{ value: selectedQuality, min: LIMITS.quality.minimum, max: LIMITS.quality.maximum, stepper: linearSteps(0.01, 0.1) }}
 		/>
 	</div>
 	<div
@@ -164,8 +163,7 @@
 		<div class="grow"><SliderView control={width} label="Width em oitavas" /></div>
 		<NumberField
 			label="Width em oitavas"
-			value={band.width}
-			onCommit={(value) => updateBand(selected.current, { width: value })}
+			options={{ value: selectedWidth, min: LIMITS.width.minimum, max: LIMITS.width.maximum, stepper: linearSteps(0.1, 1) }}
 		/>
 	</div>
 	<div class="row">

@@ -5,6 +5,7 @@
 	import { currentWorkspace, desk, openApp, windowWorkspaces, windowsHere, WORKSPACES } from '$atlas/core/desk';
 	import { PANEL_FLOAT_MARGIN, panelAlignment, panelAutoHide, panelFitContent, panelFloating, panelFrameRate, panelLabels, panelPosition, panelSize, panelThickness } from '$atlas/core/panel';
 	import type { TPanelPosition } from '$atlas/core/panel';
+	import { liveBlurLimit } from '$atlas/core/quality';
 	import { cycleEffect, EFFECT_CHOICE_BY_ID, mouseEffect } from '$atlas/effects/registry';
 	import { deskTheme } from '$atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
@@ -42,6 +43,7 @@
 	const alignment = fromReactive(panelAlignment);
 	const labels = fromReactive(panelLabels);
 	const showFrameRate = fromReactive(panelFrameRate);
+	const liveLimit = fromReactive(liveBlurLimit);
 	const workspace = fromReactive(currentWorkspace);
 	const assignments = fromReactive(windowWorkspaces);
 	const pager = new RadioGroup<string, string>({ items: WORKSPACES, label: (key) => key, value: currentWorkspace });
@@ -74,6 +76,7 @@
 	data-fit={fitContent.current ? '' : undefined}
 	data-autohide={autoHide.current ? '' : undefined}
 	data-align={alignment.current}
+	data-lod={liveLimit.current > 0 ? 'live' : 'flat'}
 	style:width={vertical ? `${thickness}px` : undefined}
 	style:height={vertical ? undefined : `${thickness}px`}
 	style:--panel-margin="{floating.current ? PANEL_FLOAT_MARGIN : 0}px"

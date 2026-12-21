@@ -5,6 +5,7 @@
 	import { PROGRAMS } from '$atlas/render/programs/registry';
 	import { deskTheme } from '$atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
+	import { untrack } from 'svelte';
 
 	let {
 		program,
@@ -17,6 +18,7 @@
 	let container: HTMLDivElement | null = $state(null);
 	let renderer: TCanvasMount | undefined;
 	const adjustments = fromReactive(deskTheme.activeAdjustments);
+	const mode = fromReactive(deskTheme.mode);
 
 	$effect(() => {
 		const element = container;
@@ -31,6 +33,7 @@
 			fallback: PROGRAMS.get(currentProgram),
 			interactive: isInteractive,
 			animated: adjustments.current.animated !== false,
+			settings: { mode: untrack(() => mode.current) },
 			onReport: (report) => reportRender.cost(currentLayer, report),
 			onThread: (mode) => {
 				element.dataset['render'] = mode;
@@ -47,6 +50,11 @@
 
 	$effect(() => {
 		renderer?.setAnimated(adjustments.current.animated !== false);
+	});
+
+	$effect(() => {
+		const current = mode.current;
+		untrack(() => renderer?.setSettings({ mode: current }));
 	});
 </script>
 

@@ -14,6 +14,7 @@
 	import { PRESETS } from '$atlas/apps/equalizador/presets';
 	import {
 		applySetting,
+		bandCount,
 		currentSetting,
 		distributeBands,
 		equalizerBands,
@@ -25,7 +26,6 @@
 		removeBand,
 		selectBand,
 		selectedPreset,
-		setBandCount,
 		undoSetting
 	} from '$atlas/apps/equalizador/state';
 	import type { TBand } from '$atlas/apps/equalizador/types';
@@ -131,7 +131,11 @@
 		event.stopPropagation();
 		removeBand(equalizerSelected());
 		requestAnimationFrame(() =>
-			strip?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus()
+			requestAnimationFrame(() =>
+				strip
+					?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+					?.focus({ preventScroll: true })
+			)
 		);
 	}
 </script>
@@ -141,8 +145,7 @@
 		<span class="small">Bandas</span>
 		<NumberField
 			label="Quantidade de bandas"
-			value={bands.current.length}
-			onCommit={setBandCount}
+			options={{ value: bandCount, min: 1, max: LIMITS.bands, step: 1 }}
 		/>
 		<button
 			type="button"

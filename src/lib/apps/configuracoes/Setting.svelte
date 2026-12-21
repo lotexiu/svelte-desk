@@ -5,6 +5,6 @@
 </script>
 
 <div class="row">
-	<span class="small" style="width: 170px">{label}</span>
+	<span class="small settings-label">{label}</span>
 	<div class="grow">{@render children()}</div>
 </div>

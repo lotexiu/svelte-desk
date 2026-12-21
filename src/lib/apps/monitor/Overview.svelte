@@ -33,9 +33,9 @@
 </script>
 
 <div class="page">
-	<div class="card row" style="justify-content: space-between">
-		<span class="small muted">Taxa de atualização dos gráficos</span>
-		<div style="width: 240px">
+	<div class="row" style="justify-content: flex-end">
+		<span class="small muted">Gráficos atualizam a cada</span>
+		<div style="width: 220px">
 			<SelectView control={refreshControl} label="Taxa de atualização dos gráficos" />
 		</div>
 	</div>
@@ -59,6 +59,7 @@
 			<span class="muted small">Janelas</span><strong>{windows.current.length}</strong>
 		</div>
 	</div>
+	<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr))">
 	<div class="card">
 		<h3>Tempo de cada quadro (ms) — meta {FRAME_BUDGET} ms</h3>
 		<LineChart
@@ -84,5 +85,6 @@
 				Este navegador não expõe <span class="mono">performance.memory</span> (só o Chromium expõe).
 			</p>
 		{/if}
+	</div>
 	</div>
 </div>

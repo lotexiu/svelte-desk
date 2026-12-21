@@ -3,15 +3,19 @@
 	import { APP_BY_ID } from '$atlas/apps/registry';
 	import { openContextMenu } from '$atlas/core/context-menu';
 	import { openApp } from '$atlas/core/desk';
-	import { ICON_CELL, moveShortcuts, placedShortcuts, removeShortcuts, selectedShortcuts, settleShortcuts } from '$atlas/core/shortcuts';
-	import type { TShortcut } from '$atlas/core/shortcuts';
+	import { moveShortcuts, placedShortcuts, removeShortcuts, renameShortcut, selectedShortcuts, settleShortcuts } from '$atlas/core/shortcuts';
+	import type { TIconCell, TShortcut } from '$atlas/core/shortcuts';
 	import { deskArea } from '$atlas/core/viewport';
 	import { part, drag as dragAttachment } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	const ICON_GAP = 6;
 
-	let { shortcut, selection }: { shortcut: TShortcut; selection: ReadonlySet<string> } = $props();
+	let { shortcut, selection, cell, renaming = false, onrename }: { shortcut: TShortcut; selection: ReadonlySet<string>; cell: TIconCell; renaming?: boolean; onrename: (identifier: string | undefined) => void } = $props();
+
+	let button: HTMLButtonElement | null = $state(null);
+	let field: HTMLInputElement | null = $state(null);
+	let renameFinished = false;
 
 	const selected = $derived(selection.has(shortcut.id));
 	const iconName = $derived((shortcut.appId === undefined ? undefined : APP_BY_ID.get(shortcut.appId)?.icon) ?? 'ExternalLink');
@@ -32,6 +36,13 @@
 		return new Drag({ value: position });
 	});
 
+	$effect(() => {
+		if (field === null) return;
+		renameFinished = false;
+		field.focus();
+		field.select();
+	});
+
 	function open() {
 		if (shortcut.url !== undefined) {
 			window.open(shortcut.url, '_blank', 'noopener,noreferrer');
@@ -39,6 +50,10 @@
 		}
 		const app = shortcut.appId === undefined ? undefined : APP_BY_ID.get(shortcut.appId);
 		if (app !== undefined) openApp(app);
+	}
+
+	function takeFocus(event: FocusEvent) {
+		if ((event.currentTarget as HTMLElement).matches(':focus-visible') && !selectedShortcuts().has(shortcut.id)) selectedShortcuts.set(new Set([shortcut.id]));
 	}
 
 	function select(event: PointerEvent) {
@@ -50,33 +65,64 @@
 		settleShortcuts(selectedShortcuts().has(shortcut.id) ? selectedShortcuts() : new Set([shortcut.id]), deskArea());
 	}
 
+	function finishRename(keep: boolean, refocus = false) {
+		if (renameFinished) return;
+		renameFinished = true;
+		const typed = field?.value;
+		if (keep && typed !== undefined) renameShortcut(shortcut.id, typed);
+		if (refocus) button?.focus({ preventScroll: true });
+		onrename(undefined);
+	}
+
+	function renameKey(event: KeyboardEvent) {
+		event.stopPropagation();
+		if (event.key === 'Enter') finishRename(true, true);
+		if (event.key === 'Escape') finishRename(false, true);
+	}
+
 	function openMenu(event: MouseEvent) {
 		const targets = selected ? selection : new Set([shortcut.id]);
 		openContextMenu(event, [
 			{ label: 'Abrir', run: open },
+			{ label: 'Renomear', run: () => onrename(shortcut.id), disabled: targets.size > 1 },
 			{ label: targets.size > 1 ? `Remover ${targets.size} atalhos` : 'Remover atalho', run: () => removeShortcuts(targets) }
 		]);
 	}
 </script>
 
 <button
+	bind:this={button}
 	type="button"
 	class="desk-icon"
 	data-selected={selected ? '' : undefined}
+	data-shortcut-id={shortcut.id}
 	aria-pressed={selected}
 	style:translate="{shortcut.x}px {shortcut.y}px"
-	style:width="{ICON_CELL.width}px"
-	style:height="{ICON_CELL.height - ICON_GAP}px"
-	title="{shortcut.label} — duplo clique para abrir"
-	onkeydown={(event) => drag.keydown(event)}
+	style:width="{cell.width}px"
+	style:height="{cell.height - ICON_GAP}px"
+	title="{shortcut.label} — duplo clique ou Enter para abrir, F2 renomeia"
+	onfocus={takeFocus}
 	onpointerdown={select}
 	onpointerup={settle}
 	ondblclick={open}
-	onclick={(event) => event.detail === 0 && open()}
+	onclick={(event) => event.detail === 0 && !renaming && open()}
 	oncontextmenu={openMenu}
 	{@attach dragAttachment(drag)}
 	{@attach part(drag, 'root')}
 >
-	<Icon name={iconName} size={30} />
-	<span>{shortcut.label}</span>
+	<Icon name={iconName} size={cell.glyph} />
+	{#if renaming}
+		<input
+			bind:this={field}
+			class="desk-icon-rename"
+			aria-label="Novo nome do atalho"
+			value={shortcut.label}
+			onpointerdown={(event) => event.stopPropagation()}
+			onclick={(event) => event.stopPropagation()}
+			onkeydown={renameKey}
+			onblur={() => finishRename(true)}
+		/>
+	{:else}
+		<span>{shortcut.label}</span>
+	{/if}
 </button>

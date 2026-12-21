@@ -3,7 +3,8 @@
 	import type { TWritable } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { activeBands, headroomFor, peakOf } from '$atlas/apps/equalizador/filters';
-	import { clamp, LIMITS } from '$atlas/apps/equalizador/limits';
+	import { LIMITS } from '$atlas/apps/equalizador/limits';
+	import { linearSteps } from '$atlas/apps/equalizador/steps';
 	import { equalizerBands, equalizerPreamp } from '$atlas/apps/equalizador/state';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import NumberField from './NumberField.svelte';
@@ -43,8 +44,7 @@
 		<div class="grow"><SliderView control={preampSlider} label="Entrada" /></div>
 		<NumberField
 			label="Entrada em dB"
-			value={preamp.current}
-			onCommit={(value) => equalizerPreamp.set(clamp(value, LIMITS.preamp))}
+			options={{ value: equalizerPreamp, min: LIMITS.preamp.minimum, max: LIMITS.preamp.maximum, stepper: linearSteps(0.5, 1) }}
 		/>
 	</div>
 	<div class="row equalizer-line">

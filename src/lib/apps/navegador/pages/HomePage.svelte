@@ -44,23 +44,19 @@
 	}
 </script>
 
-<div class="grid">
-	<h2>Internet de mentira</h2>
-	<form class="row" style="flex-wrap: nowrap" onsubmit={submitSearch}>
+<div class="browser-home">
+	<h2 class="browser-home-title">Internet de mentira</h2>
+	<form class="browser-home-search" onsubmit={submitSearch}>
+		<Icon name="Search" size={16} />
 		<TextFieldView control={search} label="Buscar na mesa" placeholder="Buscar apps e ajuda…" />
-		<button type="submit" class="btn" data-kind="primary"
-			><Icon name="Search" size={16} /> Buscar</button
-		>
 	</form>
-	<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
+	<div class="browser-home-tiles">
 		{#each SITES as site (site.address)}
-			<div class="card">
-				<h3 class="row"><Icon name={site.icon} size={18} /> {site.title}</h3>
-				<p class="muted small">{site.summary}</p>
-				<button type="button" class="btn" data-size="small" onclick={() => go(site.address)}
-					>Visitar</button
-				>
-			</div>
+			<button type="button" class="card browser-home-tile" title={site.address} onclick={() => go(site.address)}>
+				<span class="browser-home-icon"><Icon name={site.icon} size={20} /></span>
+				<b>{site.title}</b>
+				<span class="muted small">{site.summary}</span>
+			</button>
 		{/each}
 	</div>
 </div>
