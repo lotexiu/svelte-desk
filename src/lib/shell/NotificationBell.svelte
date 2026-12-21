@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Popover, Switch } from '@lotexiu/typescript';
-	import { clearNotifications, doNotDisturb, notificationHistory } from '$atlas/core/notifications';
+	import { clearNotifications, doNotDisturb, markNotificationsRead, notificationHistory, unreadNotifications } from '$atlas/core/notifications';
 	import type { TPanelPosition } from '$atlas/core/panel';
-	import { fromReactive } from '@lotexiu/svelte';
+	import { fromReactive, track } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Popup from '$lib/ui/Popover.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
@@ -14,17 +14,23 @@
 	let { position }: { position: TPanelPosition } = $props();
 
 	const history = fromReactive(notificationHistory);
+	const unread = fromReactive(unreadNotifications);
 	const silent = fromReactive(doNotDisturb);
 	const silence = new Switch({ value: doNotDisturb });
 	const control = $derived(new Popover({ placement: PLACEMENTS[position], offset: 10 }));
+	const open = $derived(track(() => control.value()));
+
+	$effect(() => {
+		if (open.current && history.current.length > 0) markNotificationsRead();
+	});
 </script>
 
 <Popup {control} triggerName="Notificações" triggerClass="btn notification-bell">
 	{#snippet triggerLabel()}
 		<span style="display: inline-flex; align-items: center">
 			<Icon name={silent.current ? 'BellOff' : 'Bell'} />
-			{#if history.current.length > 0}
-				<span class="badge">{history.current.length}</span>
+			{#if unread.current > 0}
+				<span class="badge">{unread.current}</span>
 			{/if}
 		</span>
 	{/snippet}
