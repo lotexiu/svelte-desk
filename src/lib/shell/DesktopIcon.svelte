@@ -19,8 +19,9 @@
 
 	const selected = $derived(selection.has(shortcut.id));
 	const iconName = $derived((shortcut.appId === undefined ? undefined : APP_BY_ID.get(shortcut.appId)?.icon) ?? 'ExternalLink');
+	const shortcutIdentifier = $derived(shortcut.id);
 	const drag = $derived.by(() => {
-		const identifier = shortcut.id;
+		const identifier = shortcutIdentifier;
 		const position = writable(
 			() => {
 				const current = placedShortcuts().find((candidate) => candidate.id === identifier);
@@ -76,8 +77,9 @@
 
 	function renameKey(event: KeyboardEvent) {
 		event.stopPropagation();
-		if (event.key === 'Enter') finishRename(true, true);
-		if (event.key === 'Escape') finishRename(false, true);
+		if (event.key !== 'Enter' && event.key !== 'Escape') return;
+		event.preventDefault();
+		finishRename(event.key === 'Enter', true);
 	}
 
 	function openMenu(event: MouseEvent) {

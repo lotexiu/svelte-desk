@@ -48,6 +48,7 @@
 	let height = $state(230);
 	let graph: SVGSVGElement | null = $state(null);
 	let dragged: TDragged | null = null;
+	let bandAddedByPress: { index: number; pressesSince: number } | undefined = undefined;
 	let hover: { x: number; y: number; frequency: number } | null = $state(null);
 	let overDot = $state(false);
 	let dragging = $state(false);
@@ -231,6 +232,7 @@
 
 	function pull(event: PointerEvent) {
 		if (event.button !== 0) return;
+		if (bandAddedByPress !== undefined) bandAddedByPress.pressesSince += 1;
 		const { horizontal, vertical } = pointOf(event);
 		const near = dotNear(horizontal, vertical);
 		if (near !== undefined) {
@@ -244,6 +246,7 @@
 		}
 		const index = addBand(found.frequency, 0);
 		if (index === undefined) return;
+		bandAddedByPress = { index, pressesSince: 0 };
 		startDrag(event, index, 0);
 	}
 
@@ -270,7 +273,10 @@
 	function toggleAtPointer(event: MouseEvent) {
 		const { horizontal, vertical, frequency, gain } = pointOf(event);
 		const near = dotNear(horizontal, vertical);
+		const addedByThisDoubleClick = bandAddedByPress;
+		bandAddedByPress = undefined;
 		if (near !== undefined) {
+			if (addedByThisDoubleClick?.index === near && addedByThisDoubleClick.pressesSince === 1) return;
 			removeBand(near);
 			return;
 		}
