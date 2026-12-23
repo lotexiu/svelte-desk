@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { VisibilityUtils } from '@lotexiu/dom';
 	import { PanZoom, Random, Slider } from '@lotexiu/typescript';
 	import { fromReactive, panZoom, part } from '@lotexiu/svelte';
 	import { MAP_HEIGHT, MAP_WIDTH, drawTerrain } from '@lotexiu/atlas/apps/visualizador/terrain';
@@ -6,7 +7,6 @@
 	import SliderView from '$lib/ui/Slider.svelte';
 	import Minimap from './Minimap.svelte';
 	import { createTerrainRequester } from '@lotexiu/atlas/apps/visualizador/terrain-client';
-	import { whenElementFirstVisible } from '@lotexiu/atlas/ui/while-visible';
 
 	const PLACE_NAMES = ['Aurora', 'Brisa', 'Cânion', 'Delta', 'Eclipse', 'Faro', 'Geleira', 'Horizonte', 'Ilhota', 'Jardim', 'Karst', 'Lago', 'Mirante', 'Névoa', 'Oásis', 'Pico'];
 	const PLACE_COUNT = 16;
@@ -48,7 +48,7 @@
 	});
 
 	$effect(() => {
-		if (viewportElement !== null) return whenElementFirstVisible(viewportElement, fitMap);
+		if (viewportElement !== null) return VisibilityUtils.whenVisible(viewportElement, fitMap);
 	});
 
 	function zoomFromCenter(factor: number) {

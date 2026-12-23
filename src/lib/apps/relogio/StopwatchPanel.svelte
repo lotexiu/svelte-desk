@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { whileElementVisible } from '@lotexiu/atlas/ui/while-visible';
+	import { VisibilityUtils } from '@lotexiu/dom';
 	import { signal, StopWatch, ticker } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
@@ -33,7 +33,7 @@
 	const reversedLaps = $derived([...laps.current].reverse());
 
 	const refreshWhileVisible = (element: Element) =>
-		whileElementVisible(element, () => {
+		VisibilityUtils.whileVisible(element, () => {
 			refresh.start();
 			return refresh.stop;
 		});

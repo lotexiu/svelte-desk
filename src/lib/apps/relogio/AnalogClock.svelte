@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { whileElementVisible } from '@lotexiu/atlas/ui/while-visible';
+	import { VisibilityUtils } from '@lotexiu/dom';
 	import { FrameUtils, PathBuilder } from '@lotexiu/typescript';
 
 	const SIZE = 220;
@@ -32,7 +32,7 @@
 	const secondTip = $derived(PathBuilder.polar(CENTER, 88, seconds * DEGREES_PER_MINUTE));
 
 	const followTime = (element: Element) =>
-		whileElementVisible(element, () => {
+		VisibilityUtils.whileVisible(element, () => {
 			let cancel = () => {};
 			const frame = () => {
 				now = new Date();

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { whileElementVisible } from '@lotexiu/atlas/ui/while-visible';
+	import { VisibilityUtils } from '@lotexiu/dom';
 	import { Random, Slider, ticker } from '@lotexiu/typescript';
 	import { PRIORITY_LABELS, Scheduler } from '@lotexiu/atlas/apps/concorrencia/scheduler';
 	import type { TTaskPriority } from '@lotexiu/atlas/apps/concorrencia/scheduler';
@@ -28,7 +28,7 @@
 	const finished = $derived(tasks.current.filter((task) => task.state === 'done'));
 
 	const refreshWhileVisible = (element: Element) =>
-		whileElementVisible(element, () => {
+		VisibilityUtils.whileVisible(element, () => {
 			refresh.start();
 			return refresh.stop;
 		});

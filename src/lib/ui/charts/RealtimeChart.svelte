@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { VisibilityUtils } from '@lotexiu/dom';
 	import { Series, ValueNoise } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { whileElementVisible } from '@lotexiu/atlas/ui/while-visible';
 	import LineChart from './LineChart.svelte';
 
 	const SAMPLE_INTERVAL = 120;
@@ -17,7 +17,7 @@
 
 	function sampleWhileVisible(element: Element) {
 		if (!running) return;
-		return whileElementVisible(element, () => {
+		return VisibilityUtils.whileVisible(element, () => {
 			const handle = window.setInterval(() => {
 				step += 1;
 				series.push(40 + noise.fractal(step * 0.08, 0.5, { octaves: 3 }) * 50);
