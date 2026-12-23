@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { LinearScale, LogScale } from '@lotexiu/typescript';
 	import type { EqualizerEngine } from '@lotexiu/atlas/apps/equalizador/engine';
+	import { whileElementVisible } from '@lotexiu/atlas/ui/while-visible';
 	import { LIMITS } from '@lotexiu/atlas/apps/equalizador/limits';
 
 	const LEVELS: readonly [number, number] = [-100, -10];
@@ -77,8 +78,10 @@
 			draw(analysers.after, style.getPropertyValue('--accent'), true);
 			draw(analysers.before, style.getPropertyValue('--muted'), false);
 		};
-		frame = requestAnimationFrame(paint);
-		return () => cancelAnimationFrame(frame);
+		return whileElementVisible(surface, () => {
+			frame = requestAnimationFrame(paint);
+			return () => cancelAnimationFrame(frame);
+		});
 	});
 </script>
 

@@ -7,7 +7,7 @@
 </script>
 
 {#if openMenu.current !== undefined}
-	{#key `${openMenu.current.x}-${openMenu.current.y}-${openMenu.current.actions.length}`}
+	{#key openMenu.current}
 		<OpenContextMenu menuState={openMenu.current} />
 	{/key}
 {/if}

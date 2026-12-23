@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { Menu } from '@lotexiu/typescript';
 	import { closeContextMenu, contextMenu } from '@lotexiu/atlas/core/context-menu';
 	import type { TContextMenuState } from '@lotexiu/atlas/core/context-menu';
@@ -9,23 +10,22 @@
 
 	let { menuState }: { menuState: TContextMenuState } = $props();
 
+	const opened = untrack(() => menuState);
+
 	let root: HTMLElement | null = $state(null);
 	let position = $state({ x: 0, y: 0 });
 
-	const control = $derived(
-		new Menu<unknown, string>({
-			items: menuState.actions.map((action, index) => ({ value: String(index), label: action.label, disabled: action.disabled ?? false })),
-			onAction: (key) => menuState.actions[Number(key)]?.run()
-		})
-	);
+	const control = new Menu<unknown, string>({
+		items: opened.actions.map((action, index) => ({ value: String(index), label: action.label, disabled: action.disabled ?? false })),
+		onAction: (key) => opened.actions[Number(key)]?.run()
+	});
 	const entries = $derived(track(() => control.collection.entries()));
 	const open = $derived(track(() => control.value()));
 
 	$effect(() => {
-		const current = control;
-		current.show();
-		return current.value.subscribe((isOpen) => {
-			if (!isOpen && contextMenu() === menuState) closeContextMenu();
+		control.show();
+		return control.value.subscribe((isOpen) => {
+			if (!isOpen && contextMenu() === opened) closeContextMenu();
 		});
 	});
 
@@ -33,8 +33,8 @@
 		if (!open.current || root === null) return;
 		const bounds = root.getBoundingClientRect();
 		position = {
-			x: Math.max(EDGE_GAP, Math.min(menuState.x, window.innerWidth - bounds.width - EDGE_GAP)),
-			y: Math.max(EDGE_GAP, Math.min(menuState.y, window.innerHeight - bounds.height - EDGE_GAP))
+			x: Math.max(EDGE_GAP, Math.min(opened.x, window.innerWidth - bounds.width - EDGE_GAP)),
+			y: Math.max(EDGE_GAP, Math.min(opened.y, window.innerHeight - bounds.height - EDGE_GAP))
 		};
 		root.focus();
 	});

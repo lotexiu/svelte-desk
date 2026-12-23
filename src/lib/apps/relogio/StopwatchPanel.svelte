@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { whileElementVisible } from '@lotexiu/atlas/ui/while-visible';
 	import { signal, StopWatch, ticker } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
@@ -31,10 +32,11 @@
 	const bestText = $derived(laps.current.length === 0 ? '—' : formatDuration(Math.min(...laps.current)));
 	const reversedLaps = $derived([...laps.current].reverse());
 
-	$effect(() => {
-		refresh.start();
-		return () => refresh.stop();
-	});
+	const refreshWhileVisible = (element: Element) =>
+		whileElementVisible(element, () => {
+			refresh.start();
+			return refresh.stop;
+		});
 
 	function start() {
 		stopwatch.start();
@@ -58,7 +60,7 @@
 	}
 </script>
 
-<div class="card">
+<div class="card" {@attach refreshWhileVisible}>
 	<h3>Cronômetro</h3>
 	<strong class="mono" style="font-size: 34px">{formatDuration(total)}</strong>
 	<span class="small muted">volta atual {formatDuration(current)}</span>

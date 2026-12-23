@@ -6,6 +6,7 @@
 	import { alignShortcuts, ICON_FLOWS, ICON_SIZE_KEYS, restoreDefaultShortcuts, shortcutFlow, shortcutIconSize, shortcutSnap } from '@lotexiu/atlas/core/shortcuts';
 	import type { TIconFlow, TIconSize } from '@lotexiu/atlas/core/shortcuts';
 	import { deskArea } from '@lotexiu/atlas/core/viewport';
+	import { reopenWindows } from '@lotexiu/atlas/shell/session';
 	import { soundsEnabled } from '@lotexiu/atlas/core/sounds';
 	import Icon from '$lib/ui/Icon.svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
@@ -31,6 +32,7 @@
 	const silence = new Switch({ value: doNotDisturb });
 	const iconSize = new RadioGroup<string, string>({ items: ICON_SIZE_KEYS, label: labelOf, value: writable<string | undefined>(() => shortcutIconSize(), (value) => shortcutIconSize.set(value as TIconSize)) });
 	const iconFlow = new RadioGroup<string, string>({ items: ICON_FLOWS, label: labelOf, value: writable<string | undefined>(() => shortcutFlow(), (value) => shortcutFlow.set(value as TIconFlow)) });
+	const reopen = new Switch({ value: reopenWindows });
 	const snap = new Switch({ value: shortcutSnap });
 </script>
 
@@ -70,6 +72,8 @@
 	</div>
 	<div class="card">
 		<h3>Sessão</h3>
+		<Setting label="Reabrir janelas"><SwitchView control={reopen} label="Reabrir as janelas ao voltar" /></Setting>
+		<p class="muted small">Guarda posição, tamanho e área das janelas; o conteúdo delas não.</p>
 		<div class="row">
 			<button type="button" class="btn" onclick={lockScreen}><Icon name="Lock" /> Bloquear tela</button>
 			<button type="button" class="btn" onclick={restoreDefaultShortcuts}>Restaurar atalhos padrão</button>

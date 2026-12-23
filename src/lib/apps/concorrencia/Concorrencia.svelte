@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { whileElementVisible } from '@lotexiu/atlas/ui/while-visible';
 	import { Random, Slider, ticker } from '@lotexiu/typescript';
 	import { PRIORITY_LABELS, Scheduler } from '@lotexiu/atlas/apps/concorrencia/scheduler';
 	import type { TTaskPriority } from '@lotexiu/atlas/apps/concorrencia/scheduler';
@@ -26,12 +27,16 @@
 	const queued = $derived(tasks.current.filter((task) => task.state === 'queued').sort((left, right) => PRIORITIES.indexOf(left.priority) - PRIORITIES.indexOf(right.priority) || left.id - right.id));
 	const finished = $derived(tasks.current.filter((task) => task.state === 'done'));
 
+	const refreshWhileVisible = (element: Element) =>
+		whileElementVisible(element, () => {
+			refresh.start();
+			return refresh.stop;
+		});
+
 	$effect(() => scheduler.setPermits(permits.current));
 
 	$effect(() => {
-		refresh.start();
 		return () => {
-			refresh.stop();
 			scheduler.dispose();
 		};
 	});
@@ -45,7 +50,7 @@
 	}
 </script>
 
-<div class="page">
+<div class="page" {@attach refreshWhileVisible}>
 	<PageHeader title="Concorrência" summary="O Semaphore deixa no máximo N tarefas rodarem ao mesmo tempo; a PriorityQueue decide quem entra primeiro. Com 1 permissão é o comportamento de um Mutex." />
 	<div class="card">
 		<div class="row"><span class="small muted">Permissões (tarefas ao mesmo tempo)</span><div style="width: 200px"><SliderView control={permitsSlider} label="Permissões" /></div></div>

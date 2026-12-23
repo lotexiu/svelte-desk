@@ -2,7 +2,8 @@
 	import type { Component } from 'svelte';
 	import type { TManagedWindow, TResizeDirection } from '@lotexiu/typescript';
 	import { openHelpTopic } from '@lotexiu/atlas/apps/help/state';
-	import { currentWorkspace, desk, workspaceOf } from '@lotexiu/atlas/core/desk';
+	import { desk, windowDesk } from '@lotexiu/atlas/core/desk';
+	import { connectWindowElement } from '@lotexiu/atlas/shell/window-element';
 	import { liveBlurLimit } from '@lotexiu/atlas/core/quality';
 	import { observeWindowUpdates } from '@lotexiu/atlas/core/window-updates';
 	import type { TAppWindowData } from '@lotexiu/atlas/core/types';
@@ -30,23 +31,10 @@
 	);
 	const rectangle = $derived(track(() => managed.frame.frame()));
 	const windowState = $derived(track(() => managed.frame.state()));
-	const active = $derived(track(() => desk.active()?.id === managed.id));
+	const active = $derived(track(() => windowDesk.active()?.id === managed.id));
 	const layer = $derived(track(() => desk.layerOf(managed.id)));
-	const windowsAbove = $derived(
-		track(
-			() =>
-				desk
-					.windows()
-					.filter(
-						(other) =>
-							other.id !== managed.id &&
-							other.frame.state() !== 'minimized' &&
-							workspaceOf(other.id) === currentWorkspace() &&
-							desk.layerOf(other.id) > desk.layerOf(managed.id)
-					).length
-		)
-	);
-	const away = $derived(track(() => workspaceOf(managed.id) !== currentWorkspace()));
+	const windowsAbove = $derived(track(() => windowDesk.visibleHere().filter((other) => desk.layerOf(other.id) > desk.layerOf(managed.id)).length));
+	const away = $derived(track(() => windowDesk.workspaceOf(managed.id) !== windowDesk.workspace()));
 	const liveLimit = fromReactive(liveBlurLimit);
 	const info = fromReactive(deskTheme.components);
 	const adjustments = fromReactive(deskTheme.activeAdjustments);
@@ -101,6 +89,7 @@
 	onpointerdown={focusWindow}
 	{@attach part(managed.frame, 'root')}
 	{@attach windowFrame(managed.frame)}
+	{@attach (element) => connectWindowElement(element, managed)}
 >
 	{#if frameHtml !== undefined}
 		<div style="display: contents">{@html frameHtml}</div>

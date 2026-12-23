@@ -5,7 +5,8 @@
 	import Icon from '$lib/ui/Icon.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import Minimap from './Minimap.svelte';
-	import { generateTerrain } from '@lotexiu/atlas/apps/visualizador/terrain-client';
+	import { createTerrainRequester } from '@lotexiu/atlas/apps/visualizador/terrain-client';
+	import { whenElementFirstVisible } from '@lotexiu/atlas/ui/while-visible';
 
 	const PLACE_NAMES = ['Aurora', 'Brisa', 'Cânion', 'Delta', 'Eclipse', 'Faro', 'Geleira', 'Horizonte', 'Ilhota', 'Jardim', 'Karst', 'Lago', 'Mirante', 'Névoa', 'Oásis', 'Pico'];
 	const PLACE_COUNT = 16;
@@ -14,6 +15,7 @@
 
 	const view = new PanZoom({ minimumScale: 0.2, maximumScale: 8 });
 	const seed = new Slider({ min: 1, max: 30, step: 1, value: 5 });
+	const requestTerrain = createTerrainRequester();
 	const seedValue = fromReactive(seed.value);
 	const transform = fromReactive(view.value);
 	const viewport = fromReactive(view.viewportSize);
@@ -34,7 +36,7 @@
 		const currentSeed = seedValue.current;
 		let discarded = false;
 		const timer = setTimeout(async () => {
-			const pixels = await generateTerrain(currentSeed);
+			const pixels = await requestTerrain(currentSeed);
 			if (discarded || pixels === null || canvas === null) return;
 			drawTerrain(canvas, pixels);
 			source = canvas;
@@ -46,8 +48,7 @@
 	});
 
 	$effect(() => {
-		const handle = requestAnimationFrame(fitMap);
-		return () => cancelAnimationFrame(handle);
+		if (viewportElement !== null) return whenElementFirstVisible(viewportElement, fitMap);
 	});
 
 	function zoomFromCenter(factor: number) {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { whileElementVisible } from '@lotexiu/atlas/ui/while-visible';
 	import { FrameUtils, PathBuilder } from '@lotexiu/typescript';
 
 	const SIZE = 220;
@@ -30,18 +31,19 @@
 	const minuteTip = $derived(PathBuilder.polar(CENTER, 76, minutes * DEGREES_PER_MINUTE));
 	const secondTip = $derived(PathBuilder.polar(CENTER, 88, seconds * DEGREES_PER_MINUTE));
 
-	$effect(() => {
-		let cancel = () => {};
-		const frame = () => {
-			now = new Date();
+	const followTime = (element: Element) =>
+		whileElementVisible(element, () => {
+			let cancel = () => {};
+			const frame = () => {
+				now = new Date();
+				cancel = FrameUtils.schedule(frame);
+			};
 			cancel = FrameUtils.schedule(frame);
-		};
-		cancel = FrameUtils.schedule(frame);
-		return () => cancel();
-	});
+			return () => cancel();
+		});
 </script>
 
-<svg width={SIZE} height={SIZE} role="img" aria-label="Relógio analógico">
+<svg width={SIZE} height={SIZE} role="img" aria-label="Relógio analógico" {@attach followTime}>
 	<circle cx={CENTER.x} cy={CENTER.y} r={RADIUS + 8} fill="var(--raised)" stroke="var(--outline)" stroke-width="2" />
 	{#each MINUTE_MARKS as mark (mark.index)}
 		<line x1={mark.x1} y1={mark.y1} x2={mark.x2} y2={mark.y2} stroke="var(--muted)" stroke-width={mark.width} />

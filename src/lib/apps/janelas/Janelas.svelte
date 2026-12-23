@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { desk, openApp } from '@lotexiu/atlas/core/desk';
+	import { desk, openApp, windowDesk } from '@lotexiu/atlas/core/desk';
 	import type { TAppDefinition } from '@lotexiu/atlas/core/types';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { APP_COMPONENTS } from '../app-components';
@@ -38,12 +38,14 @@ desk.toggle('notas')                      // botão da barra de tarefas`;
 	<div class="row">
 		<button class="btn" data-kind="primary" onclick={openSample}>Abrir janela de exemplo</button>
 		<button class="btn" onclick={() => desk.minimizeAll()}>Minimizar todas</button>
+		<button class="btn" onclick={() => windowDesk.arrange('tile')}>Lado a lado</button>
+		<button class="btn" onclick={() => windowDesk.arrange('cascade')}>Em cascata</button>
 		<button class="btn" data-kind="danger" onclick={closeSamples}>Fechar exemplos</button>
 	</div>
 	<div class="card" style="overflow-x: auto">
 		<h3>Janelas abertas ({windows.current.length}) — ao vivo</h3>
 		<table style="width: 100%; border-collapse: collapse; text-align: left">
-			<thead class="muted small"><tr><th>id</th><th>estado</th><th>posição</th><th>tamanho</th><th>camada</th><th>gesto</th><th></th></tr></thead>
+			<thead class="muted small"><tr><th>id</th><th>estado</th><th>posição</th><th>tamanho</th><th>camada</th><th>gesto</th><th>encaixe</th><th>área</th><th></th></tr></thead>
 			<tbody>
 				{#each orderedWindows as managed (managed.id)}
 					<WindowRow {managed} />

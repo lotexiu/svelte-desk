@@ -4,6 +4,7 @@
 	import { startMetrics } from '@lotexiu/atlas/core/metrics';
 	import { installSounds } from '@lotexiu/atlas/core/sounds';
 	import { followViewport } from '@lotexiu/atlas/core/viewport';
+	import { installWindowKeys } from '@lotexiu/atlas/shell/window-keys';
 	import { wallpaper, wallpaperEnabled } from '@lotexiu/atlas/core/wallpaper';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Backdrop from './Backdrop.svelte';
@@ -13,8 +14,11 @@
 	import NotificationToasts from './NotificationToasts.svelte';
 	import PhysicsLayer from './PhysicsLayer.svelte';
 	import ShortcutDialog from './ShortcutDialog.svelte';
+	import SnapPreview from './SnapPreview.svelte';
 	import Taskbar from './Taskbar.svelte';
 	import WallpaperLayer from './WallpaperLayer.svelte';
+	import WindowOverview from './WindowOverview.svelte';
+	import WindowSwitcher from './WindowSwitcher.svelte';
 	import WindowView from './WindowView.svelte';
 
 	const SHEEN_SELECTOR = '.window-sheen';
@@ -34,6 +38,8 @@
 	});
 
 	$effect(() => installSounds());
+
+	$effect(() => installWindowKeys());
 
 	$effect(() => {
 		const stops = [startMetrics(), followViewport()];
@@ -77,9 +83,12 @@
 	{#each orderedWindows as managed (managed.id)}
 		<WindowView {managed} />
 	{/each}
+	<SnapPreview />
 	<PhysicsLayer />
 	<Taskbar />
 	<ShortcutDialog />
+	<WindowOverview />
+	<WindowSwitcher />
 	<ContextMenuHost />
 	<NotificationToasts />
 	<LockScreen />
