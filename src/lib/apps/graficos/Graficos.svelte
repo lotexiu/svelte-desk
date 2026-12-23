@@ -14,7 +14,7 @@
 	import RadioGroupView from '$lib/ui/RadioGroup.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
-	import { CHARTS } from './catalog';
+	import { CHARTS } from '@lotexiu/atlas/apps/graficos/catalog';
 
 	const GAUGE_LABELS: Readonly<Record<string, { offset: number; label: string }>> = { cpu: { offset: 11, label: 'Processador' }, memory: { offset: 47, label: 'Memória' }, disk: { offset: 83, label: 'Disco' } };
 

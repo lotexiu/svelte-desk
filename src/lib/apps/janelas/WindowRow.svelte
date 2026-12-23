@@ -6,7 +6,7 @@
 
 	let { managed }: { managed: TManagedWindow<TAppWindowData> } = $props();
 
-	const rectangle = $derived(track(() => managed.frame.value()));
+	const rectangle = $derived(track(() => managed.frame.frame()));
 	const windowState = $derived(track(() => managed.frame.state()));
 	const gesture = $derived(track(() => managed.frame.gesture()));
 	const layer = $derived(track(() => desk.layerOf(managed.id)));

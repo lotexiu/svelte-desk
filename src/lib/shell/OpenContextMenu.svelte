@@ -1,12 +1,10 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { Menu } from '@lotexiu/typescript';
-	import { closeContextMenu, contextMenu } from '@lotexiu/atlas/core/context-menu';
+	import { closeContextMenu, contextMenu, contextMenuPosition } from '@lotexiu/atlas/core/context-menu';
 	import type { TContextMenuState } from '@lotexiu/atlas/core/context-menu';
 	import { layer, track, outsidePointer, part } from '@lotexiu/svelte';
 	import MenuEntry from '$lib/ui/MenuEntry.svelte';
-
-	const EDGE_GAP = 8;
 
 	let { menuState }: { menuState: TContextMenuState } = $props();
 
@@ -31,11 +29,7 @@
 
 	$effect(() => {
 		if (!open.current || root === null) return;
-		const bounds = root.getBoundingClientRect();
-		position = {
-			x: Math.max(EDGE_GAP, Math.min(opened.x, window.innerWidth - bounds.width - EDGE_GAP)),
-			y: Math.max(EDGE_GAP, Math.min(opened.y, window.innerHeight - bounds.height - EDGE_GAP))
-		};
+		position = contextMenuPosition(opened, root.getBoundingClientRect());
 		root.focus();
 	});
 </script>
