@@ -18,7 +18,7 @@
 	import StartMenu from './StartMenu.svelte';
 	import TaskButton from './TaskButton.svelte';
 
-	const windows = fromReactive(windowDesk.here);
+	const windows = fromReactive(windowDesk.tasksHere);
 	const active = fromReactive(windowDesk.active);
 	const mode = fromReactive(deskTheme.mode);
 	const effect = fromReactive(mouseEffect);
@@ -36,7 +36,6 @@
 	const position = $derived(rawPosition.current as TPanelPosition);
 	const vertical = $derived(position === 'left' || position === 'right');
 	const thickness = $derived(panelThickness(position, size.current));
-	const visibleWindows = $derived([...windows.current].sort((left, right) => left.id.localeCompare(right.id)));
 	const effectTitle = $derived(`Efeito do mouse: ${EFFECT_CHOICE_BY_ID.get(effect.current)?.label ?? 'nenhum'}`);
 
 	function openPanelMenu(event: MouseEvent) {
@@ -63,7 +62,7 @@
 	<div class="taskbar-content">
 		<StartMenu {position} />
 		<div class="taskbar-tasks">
-			{#each visibleWindows as managed (managed.id)}
+			{#each windows.current as managed (managed.id)}
 				<TaskButton {managed} active={active.current?.id === managed.id} showLabel={labels.current && !vertical} />
 			{/each}
 		</div>
