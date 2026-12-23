@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TSegment } from '$atlas/apps/criador/highlight';
+	import type { TSegment } from '@lotexiu/atlas/apps/criador/highlight';
 
 	let {
 		label,

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { framesPerSecond } from '$atlas/core/metrics';
+	import { framesPerSecond } from '@lotexiu/atlas/core/metrics';
 	import { fromReactive } from '@lotexiu/svelte';
 
 	const latest = fromReactive(framesPerSecond.latest);

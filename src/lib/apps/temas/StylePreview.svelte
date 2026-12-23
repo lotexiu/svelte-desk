@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { Theme } from '@lotexiu/typescript';
 	import type { ThemeStyle } from '@lotexiu/typescript';
-	import { deskTheme } from '$atlas/themes/engine';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
+	import { PREVIEW_HEIGHT } from '@lotexiu/atlas/apps/temas/preview';
 
 	let { themeStyle }: { themeStyle: ThemeStyle } = $props();
 
@@ -11,7 +12,7 @@
 	const tokens = $derived(new Theme<ThemeStyle>({ style: themeStyle, mode: mode.current }).tokens() as Record<string, string>);
 	const containerStyle = $derived.by(() => {
 		const variables = Object.entries(tokens).map(([name, value]) => `--${name}: ${value}`).join('; ');
-		return `${variables}; position: relative; height: 120px; overflow: hidden; background: ${tokens['bg']}; border-radius: var(--radius); font-family: ${tokens['font']}; pointer-events: none`;
+		return `${variables}; position: relative; height: ${PREVIEW_HEIGHT}px; overflow: hidden; background: ${tokens['bg']}; border-radius: var(--radius); font-family: ${tokens['font']}; pointer-events: none`;
 	});
 </script>
 

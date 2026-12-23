@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { PlainDate, Popover } from '@lotexiu/typescript';
-	import { APP_BY_ID } from '$atlas/apps/registry';
-	import { now } from '$atlas/core/clock';
-	import { openApp } from '$atlas/core/desk';
-	import type { TPanelPosition } from '$atlas/core/panel';
+	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
+	import { now } from '@lotexiu/atlas/core/clock';
+	import { openApp } from '@lotexiu/atlas/core/desk';
+	import type { TPanelPosition } from '@lotexiu/atlas/core/panel';
 	import { fromReactive } from '@lotexiu/svelte';
 	import MonthGrid from '$lib/ui/MonthGrid.svelte';
 	import Popup from '$lib/ui/Popover.svelte';

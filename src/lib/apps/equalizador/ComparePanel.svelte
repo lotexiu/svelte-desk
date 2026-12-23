@@ -2,9 +2,9 @@
 	import { Disclosure, Select, signal, Switch, writable } from '@lotexiu/typescript';
 	import { FileUtils } from '@lotexiu/dom';
 	import { fromReactive, part } from '@lotexiu/svelte';
-	import { headroomFor } from '$atlas/apps/equalizador/filters';
-	import { readCurve, readEasyEffects } from '$atlas/apps/equalizador/formats';
-	import { PRESETS } from '$atlas/apps/equalizador/presets';
+	import { headroomFor } from '@lotexiu/atlas/apps/equalizador/filters';
+	import { readCurve, readEasyEffects } from '@lotexiu/atlas/apps/equalizador/formats';
+	import { PRESETS } from '@lotexiu/atlas/apps/equalizador/presets';
 	import {
 		currentSetting,
 		equalizerComparison,
@@ -13,8 +13,8 @@
 		originalShown,
 		selectedLineShown,
 		targetCurve
-	} from '$atlas/apps/equalizador/state';
-	import type { TComparison, TCurvePoint } from '$atlas/apps/equalizador/types';
+	} from '@lotexiu/atlas/apps/equalizador/state';
+	import type { TComparison, TCurvePoint } from '@lotexiu/atlas/apps/equalizador/types';
 	import Icon from '$lib/ui/Icon.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';

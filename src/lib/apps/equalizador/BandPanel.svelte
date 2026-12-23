@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { computed, Select, Slider } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { regionOf, TYPE_GUIDE } from '$atlas/apps/equalizador/guide-texts';
-	import { BAND_KIND_KEYS, BAND_KINDS, hasSlope, usesControl } from '$atlas/apps/equalizador/kinds';
-	import { LIMITS } from '$atlas/apps/equalizador/limits';
+	import { regionOf, TYPE_GUIDE } from '@lotexiu/atlas/apps/equalizador/guide-texts';
+	import { BAND_KIND_KEYS, BAND_KINDS, hasSlope, usesControl } from '@lotexiu/atlas/apps/equalizador/kinds';
+	import { LIMITS } from '@lotexiu/atlas/apps/equalizador/limits';
 	import {
 		addBand,
 		equalizerBands,
@@ -22,11 +22,11 @@
 		selectedType,
 		selectedWidth,
 		updateBand
-	} from '$atlas/apps/equalizador/state';
+	} from '@lotexiu/atlas/apps/equalizador/state';
 	import Icon from '$lib/ui/Icon.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
-	import { linearSteps, semitoneSteps } from '$atlas/apps/equalizador/steps';
+	import { linearSteps, semitoneSteps } from '@lotexiu/atlas/apps/equalizador/steps';
 	import NumberField from './NumberField.svelte';
 
 	const bands = fromReactive(equalizerBands);

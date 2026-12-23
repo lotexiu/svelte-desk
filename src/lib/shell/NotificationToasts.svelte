@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { dismissToast, toasts } from '$atlas/core/notifications';
-	import { panelPosition } from '$atlas/core/panel';
+	import { dismissToast, toasts } from '@lotexiu/atlas/core/notifications';
+	import { panelPosition } from '@lotexiu/atlas/core/panel';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 

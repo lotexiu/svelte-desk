@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Form } from '@lotexiu/typescript';
 	import type { TControlDefinitions } from '@lotexiu/typescript';
-	import { notify } from '$atlas/core/notifications';
+	import { notify } from '@lotexiu/atlas/core/notifications';
 	import { fromReactive } from '@lotexiu/svelte';
 	import FormControl from '$lib/ui/FormControl.svelte';
 

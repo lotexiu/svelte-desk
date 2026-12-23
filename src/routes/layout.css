@@ -1,4 +1,4 @@
-@import '../atlas/index.css';
+@import '@lotexiu/atlas/index.css';
 
 .browser-omnibox > span:has(> svg),
 .browser-home-search > span:has(> svg) {

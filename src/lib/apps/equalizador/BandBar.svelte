@@ -2,16 +2,16 @@
 	import { AnalogBandUtils, Select } from '@lotexiu/typescript';
 	import { FileUtils } from '@lotexiu/dom';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { activeBands } from '$atlas/apps/equalizador/filters';
+	import { activeBands } from '@lotexiu/atlas/apps/equalizador/filters';
 	import {
 		readEasyEffects,
 		writeEasyEffects,
 		writeEqualizerApo
-	} from '$atlas/apps/equalizador/formats';
-	import { regionOf, TYPE_GUIDE } from '$atlas/apps/equalizador/guide-texts';
-	import { hasGain } from '$atlas/apps/equalizador/kinds';
-	import { LIMITS } from '$atlas/apps/equalizador/limits';
-	import { PRESETS } from '$atlas/apps/equalizador/presets';
+	} from '@lotexiu/atlas/apps/equalizador/formats';
+	import { regionOf, TYPE_GUIDE } from '@lotexiu/atlas/apps/equalizador/guide-texts';
+	import { hasGain } from '@lotexiu/atlas/apps/equalizador/kinds';
+	import { LIMITS } from '@lotexiu/atlas/apps/equalizador/limits';
+	import { PRESETS } from '@lotexiu/atlas/apps/equalizador/presets';
 	import {
 		applySetting,
 		bandCount,
@@ -27,8 +27,8 @@
 		selectBand,
 		selectedPreset,
 		undoSetting
-	} from '$atlas/apps/equalizador/state';
-	import type { TBand } from '$atlas/apps/equalizador/types';
+	} from '@lotexiu/atlas/apps/equalizador/state';
+	import type { TBand } from '@lotexiu/atlas/apps/equalizador/types';
 	import Icon from '$lib/ui/Icon.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 	import NumberField from './NumberField.svelte';

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { describeLibrary } from '$atlas/core/library-info';
-	import { profileSnapshot } from '$atlas/core/profiles';
-	import type { TAppDefinition } from '$atlas/core/types';
+	import { describeLibrary } from '$lib/framework';
+	import { profileSnapshot } from '@lotexiu/atlas/core/profiles';
+	import type { TAppDefinition } from '@lotexiu/atlas/core/types';
 	import { fromReactive } from '@lotexiu/svelte';
 
 	let { app }: { app: TAppDefinition } = $props();

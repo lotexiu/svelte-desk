@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { TextField } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { searchAddress } from '$atlas/apps/navegador/address';
-	import type { TPageProps } from '$atlas/apps/navegador/pages/types';
+	import { searchAddress } from '@lotexiu/atlas/apps/navegador/address';
+	import type { TPageProps } from '@lotexiu/atlas/apps/navegador/pages/types';
 	import Icon from '$lib/ui/Icon.svelte';
 	import TextFieldView from '$lib/ui/TextField.svelte';
 

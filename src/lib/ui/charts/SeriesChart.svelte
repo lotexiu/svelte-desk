@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { LinearScale, PathBuilder, ScaleUtils } from '@lotexiu/typescript';
 	import type { TPoint } from '@lotexiu/typescript';
-	import type { TSeriesData } from '$atlas/ui/charts/datasets';
-	import { MONTH_LABELS, SERIES_COLORS } from '$atlas/ui/charts/palette';
+	import type { TSeriesData } from '@lotexiu/atlas/ui/charts/datasets';
+	import { MONTH_LABELS, SERIES_COLORS } from '@lotexiu/atlas/ui/charts/palette';
 	import ChartLegend from './ChartLegend.svelte';
 	import { createIntro } from './intro.svelte';
 	import Tooltip from './Tooltip.svelte';

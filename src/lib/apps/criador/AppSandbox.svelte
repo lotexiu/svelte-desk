@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { IdUtils } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { SANDBOX_CHANNEL, sandboxDocument } from '$atlas/apps/criador/sandbox-document';
-	import type { TAppSource } from '$atlas/apps/criador/templates';
-	import { deskTheme } from '$atlas/themes/engine';
+	import { SANDBOX_CHANNEL, sandboxDocument } from '@lotexiu/atlas/apps/criador/sandbox-document';
+	import type { TAppSource } from '@lotexiu/atlas/apps/criador/templates';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import type { TAppMessage } from './types';
 
 	let {

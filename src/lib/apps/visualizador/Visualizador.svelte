@@ -1,10 +1,11 @@
 <script lang="ts">
 	import { PanZoom, Random, Slider } from '@lotexiu/typescript';
 	import { fromReactive, panZoom, part } from '@lotexiu/svelte';
-	import { MAP_HEIGHT, MAP_WIDTH, paintTerrain } from '$atlas/apps/visualizador/terrain';
+	import { MAP_HEIGHT, MAP_WIDTH, drawTerrain } from '@lotexiu/atlas/apps/visualizador/terrain';
 	import Icon from '$lib/ui/Icon.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import Minimap from './Minimap.svelte';
+	import { generateTerrain } from '@lotexiu/atlas/apps/visualizador/terrain-client';
 
 	const PLACE_NAMES = ['Aurora', 'Brisa', 'Cânion', 'Delta', 'Eclipse', 'Faro', 'Geleira', 'Horizonte', 'Ilhota', 'Jardim', 'Karst', 'Lago', 'Mirante', 'Névoa', 'Oásis', 'Pico'];
 	const PLACE_COUNT = 16;
@@ -31,12 +32,17 @@
 
 	$effect(() => {
 		const currentSeed = seedValue.current;
-		const timer = setTimeout(() => {
-			if (canvas === null) return;
-			paintTerrain(canvas, currentSeed);
+		let discarded = false;
+		const timer = setTimeout(async () => {
+			const pixels = await generateTerrain(currentSeed);
+			if (discarded || pixels === null || canvas === null) return;
+			drawTerrain(canvas, pixels);
 			source = canvas;
 		}, REPAINT_DELAY);
-		return () => clearTimeout(timer);
+		return () => {
+			discarded = true;
+			clearTimeout(timer);
+		};
 	});
 
 	$effect(() => {

@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { IdUtils, Select, Tabs, TextField, writable } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { highlight } from '$atlas/apps/criador/highlight';
-	import { draft, userApps } from '$atlas/apps/criador/store';
-	import { TEMPLATES } from '$atlas/apps/criador/templates';
-	import type { TAppSource } from '$atlas/apps/criador/templates';
-	import { APP_BY_ID } from '$atlas/apps/registry';
-	import { openApp } from '$atlas/core/desk';
-	import { addShortcut } from '$atlas/core/shortcuts';
-	import { deskArea } from '$atlas/core/viewport';
+	import { highlight } from '@lotexiu/atlas/apps/criador/highlight';
+	import { draft, userApps } from '@lotexiu/atlas/apps/criador/store';
+	import { TEMPLATES } from '@lotexiu/atlas/apps/criador/templates';
+	import type { TAppSource } from '@lotexiu/atlas/apps/criador/templates';
+	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
+	import { openApp } from '@lotexiu/atlas/core/desk';
+	import { addShortcut } from '@lotexiu/atlas/core/shortcuts';
+	import { deskArea } from '@lotexiu/atlas/core/viewport';
 	import Icon from '$lib/ui/Icon.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 	import TabsView from '$lib/ui/Tabs.svelte';
@@ -16,7 +16,7 @@
 	import AppSandbox from './AppSandbox.svelte';
 	import CodeEditor from './CodeEditor.svelte';
 	import type { TAppMessage } from './types';
-	import { removeUserApp, saveUserApp } from './user-apps';
+	import { removeUserApp, saveUserApp } from '@lotexiu/atlas/apps/criador/user-apps';
 
 	type TField = keyof TAppSource;
 

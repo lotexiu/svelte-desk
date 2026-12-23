@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { TManagedWindow } from '@lotexiu/typescript';
-	import { desk } from '$atlas/core/desk';
-	import type { TAppWindowData } from '$atlas/core/types';
+	import { desk } from '@lotexiu/atlas/core/desk';
+	import type { TAppWindowData } from '@lotexiu/atlas/core/types';
 	import { track } from '@lotexiu/svelte';
 
 	let { managed }: { managed: TManagedWindow<TAppWindowData> } = $props();

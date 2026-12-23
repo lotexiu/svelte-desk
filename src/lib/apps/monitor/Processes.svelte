@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fromReactive } from '@lotexiu/svelte';
-	import { desk } from '$atlas/core/desk';
-	import { profileSnapshot } from '$atlas/core/profiles';
+	import { desk } from '@lotexiu/atlas/core/desk';
+	import { profileSnapshot } from '@lotexiu/atlas/core/profiles';
 
 	const windows = fromReactive(desk.windows);
 	const profiles = fromReactive(profileSnapshot);

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { contextMenu } from '$atlas/core/context-menu';
+	import { contextMenu } from '@lotexiu/atlas/core/context-menu';
 	import { fromReactive } from '@lotexiu/svelte';
 	import OpenContextMenu from './OpenContextMenu.svelte';
 

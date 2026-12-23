@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { desk } from '$atlas/core/desk';
-	import { cursorChoice } from '$atlas/core/panel';
-	import { startMetrics } from '$atlas/core/metrics';
-	import { installSounds } from '$atlas/core/sounds';
-	import { followViewport } from '$atlas/core/viewport';
-	import { wallpaper, wallpaperEnabled } from '$atlas/core/wallpaper';
+	import { desk } from '@lotexiu/atlas/core/desk';
+	import { cursorChoice } from '@lotexiu/atlas/core/panel';
+	import { startMetrics } from '@lotexiu/atlas/core/metrics';
+	import { installSounds } from '@lotexiu/atlas/core/sounds';
+	import { followViewport } from '@lotexiu/atlas/core/viewport';
+	import { wallpaper, wallpaperEnabled } from '@lotexiu/atlas/core/wallpaper';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Backdrop from './Backdrop.svelte';
 	import ContextMenuHost from './ContextMenuHost.svelte';

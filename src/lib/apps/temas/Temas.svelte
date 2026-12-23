@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Slider, Switch, writable } from '@lotexiu/typescript';
 	import type { ThemeStyle } from '@lotexiu/typescript';
-	import { APP_BY_ID } from '$atlas/apps/registry';
-	import { openApp } from '$atlas/core/desk';
-	import { deskTheme, selectStyle, styleInfos } from '$atlas/themes/engine';
-	import { DESK_STYLES } from '$atlas/themes/styles/definitions';
+	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
+	import { openApp } from '@lotexiu/atlas/core/desk';
+	import { deskTheme, selectStyle, styleInfos } from '@lotexiu/atlas/themes/engine';
+	import { DESK_STYLES } from '@lotexiu/atlas/themes/styles/definitions';
 	import { fromReactive } from '@lotexiu/svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
@@ -12,8 +12,14 @@
 	import AdjustmentsForm from './AdjustmentsForm.svelte';
 	import EffectPicker from './EffectPicker.svelte';
 	import StylePreview from './StylePreview.svelte';
+	import { INITIAL_PREVIEW_COUNT, PREVIEW_HEIGHT } from '@lotexiu/atlas/apps/temas/preview';
+	import { createProgressiveCount } from '@lotexiu/atlas/ui/progressive-count';
 
 	const styleFor = (identifier: string) => (DESK_STYLES.find((entry) => entry.style.name === identifier) ?? DESK_STYLES[0]).style as ThemeStyle;
+
+	const previews = createProgressiveCount(styleInfos.length, INITIAL_PREVIEW_COUNT);
+	const mountedPreviews = fromReactive(previews.count);
+	$effect(() => previews.start());
 
 	const style = fromReactive(deskTheme.style);
 	const checks = fromReactive(deskTheme.checks);
@@ -33,9 +39,9 @@
 <div class="page">
 	<div><h1>Temas</h1><p class="muted">Cada estilo é um <span class="mono">ThemeStyle</span>: paletas, papéis de cor com contraste exigido, ajustes e tokens. A lib gera as variáveis CSS; o resto é CSS comum.</p></div>
 	<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))">
-		{#each styleInfos as info (info.id)}
+		{#each styleInfos as info, position (info.id)}
 			<article class="card" style:border-color={info.id === style.current.name ? 'var(--accent)' : undefined}>
-				<StylePreview themeStyle={styleFor(info.id)} />
+				{#if position < mountedPreviews.current}<StylePreview themeStyle={styleFor(info.id)} />{:else}<div style:height="{PREVIEW_HEIGHT}px" aria-hidden="true"></div>{/if}
 				<div class="row"><h2 class="grow">{info.label}</h2>{#if info.id === style.current.name}<span class="badge" data-tone="success">em uso</span>{/if}</div>
 				<p class="muted small">{info.description}</p>
 				<p class="small"><span class="muted">Inspiração:</span> {info.inspiration}</p>

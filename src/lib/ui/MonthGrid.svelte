@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { CalendarUtils } from '@lotexiu/typescript';
 	import type { PlainDate, TIsoWeekday } from '@lotexiu/typescript';
-	import { WEEKDAY_NAMES } from '$atlas/ui/weekday-names';
+	import { WEEKDAY_NAMES } from '@lotexiu/atlas/ui/weekday-names';
 	import Icon from './Icon.svelte';
 
 	const MONTH_NAMES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];

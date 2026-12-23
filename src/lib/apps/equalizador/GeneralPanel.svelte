@@ -2,10 +2,10 @@
 	import { Slider } from '@lotexiu/typescript';
 	import type { TWritable } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { activeBands, headroomFor, peakOf } from '$atlas/apps/equalizador/filters';
-	import { LIMITS } from '$atlas/apps/equalizador/limits';
-	import { linearSteps } from '$atlas/apps/equalizador/steps';
-	import { equalizerBands, equalizerPreamp } from '$atlas/apps/equalizador/state';
+	import { activeBands, headroomFor, peakOf } from '@lotexiu/atlas/apps/equalizador/filters';
+	import { LIMITS } from '@lotexiu/atlas/apps/equalizador/limits';
+	import { linearSteps } from '@lotexiu/atlas/apps/equalizador/steps';
+	import { equalizerBands, equalizerPreamp } from '@lotexiu/atlas/apps/equalizador/state';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import NumberField from './NumberField.svelte';
 

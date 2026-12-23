@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { StringUtils } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { HELP_TOPICS } from '$atlas/apps/help/topics';
-	import type { TPageProps } from '$atlas/apps/navegador/pages/types';
-	import { appList } from '$atlas/apps/registry';
-	import { openApp } from '$atlas/core/desk';
+	import { HELP_TOPICS } from '$lib/framework';
+	import type { TPageProps } from '@lotexiu/atlas/apps/navegador/pages/types';
+	import { appList } from '@lotexiu/atlas/apps/registry';
+	import { openApp } from '@lotexiu/atlas/core/desk';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	let { query }: TPageProps = $props();

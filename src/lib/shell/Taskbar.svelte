@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { RadioGroup } from '@lotexiu/typescript';
-	import { APP_BY_ID } from '$atlas/apps/registry';
-	import { openContextMenu } from '$atlas/core/context-menu';
-	import { currentWorkspace, desk, openApp, windowWorkspaces, windowsHere, WORKSPACES } from '$atlas/core/desk';
-	import { PANEL_FLOAT_MARGIN, panelAlignment, panelAutoHide, panelFitContent, panelFloating, panelFrameRate, panelLabels, panelPosition, panelSize, panelThickness } from '$atlas/core/panel';
-	import type { TPanelPosition } from '$atlas/core/panel';
-	import { liveBlurLimit } from '$atlas/core/quality';
-	import { cycleEffect, EFFECT_CHOICE_BY_ID, mouseEffect } from '$atlas/effects/registry';
-	import { deskTheme } from '$atlas/themes/engine';
+	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
+	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
+	import { currentWorkspace, desk, openApp, windowWorkspaces, windowsHere, WORKSPACES } from '@lotexiu/atlas/core/desk';
+	import { PANEL_FLOAT_MARGIN, panelAlignment, panelAutoHide, panelFitContent, panelFloating, panelFrameRate, panelLabels, panelPosition, panelSize, panelThickness } from '@lotexiu/atlas/core/panel';
+	import type { TPanelPosition } from '@lotexiu/atlas/core/panel';
+	import { liveBlurLimit } from '@lotexiu/atlas/core/quality';
+	import { cycleEffect, EFFECT_CHOICE_BY_ID, mouseEffect } from '@lotexiu/atlas/effects/registry';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import RadioGroupView from '$lib/ui/RadioGroup.svelte';

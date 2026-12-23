@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { SERIES_COLORS } from '$atlas/ui/charts/palette';
+	import { SERIES_COLORS } from '@lotexiu/atlas/ui/charts/palette';
 
 	let { names, hidden, ontoggle }: { names: readonly string[]; hidden?: ReadonlySet<string>; ontoggle?: (name: string) => void } = $props();
 </script>

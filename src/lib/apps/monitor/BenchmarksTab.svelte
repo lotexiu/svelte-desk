@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { signal, Switch } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { BENCHMARKS, measureOperationsPerSecond } from '$atlas/apps/monitor/benchmarks';
-	import type { TBenchmarkMessage } from '$atlas/apps/monitor/benchmarks.worker';
-	import { reportRender } from '$atlas/core/threads';
+	import { BENCHMARKS, measureOperationsPerSecond } from '@lotexiu/atlas/apps/monitor/benchmarks';
+	import type { TBenchmarkMessage } from '@lotexiu/atlas/apps/monitor/benchmarks.worker';
+	import { reportRender } from '@lotexiu/atlas/core/threads';
 	import Icon from '$lib/ui/Icon.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
+	import { createBenchmarksWorker } from '@lotexiu/atlas/apps/monitor/create-benchmarks-worker';
 
 	const MILLION = 1e6;
 	const THOUSAND = 1e3;
@@ -34,10 +35,7 @@
 	}
 
 	function runInWorker() {
-		const worker = new Worker(
-			new URL('../../../atlas/apps/monitor/benchmarks.worker.ts', import.meta.url),
-			{ type: 'module' }
-		);
+		const worker = createBenchmarksWorker();
 		reportRender.start('benchmarks', 'benchmarks.worker.ts', 'worker');
 		worker.onmessage = (event: MessageEvent<TBenchmarkMessage>) => {
 			if (event.data.kind === 'result') {

@@ -1,11 +1,12 @@
 <script lang="ts">
 	import { CanvasUtils } from '@lotexiu/dom';
 	import type { TCanvasMount } from '@lotexiu/dom';
-	import { reportRender } from '$atlas/core/threads';
-	import { PROGRAMS } from '$atlas/render/programs/registry';
-	import { deskTheme } from '$atlas/themes/engine';
+	import { reportRender } from '@lotexiu/atlas/core/threads';
+	import { PROGRAMS } from '@lotexiu/atlas/render/programs/registry';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { untrack } from 'svelte';
+	import { createRenderWorker } from '@lotexiu/atlas/render/create-worker';
 
 	let {
 		program,
@@ -29,7 +30,7 @@
 		const mount = CanvasUtils.mount({
 			container: element,
 			program: currentProgram,
-			createWorker: () => new Worker(new URL('../../atlas/render/worker.ts', import.meta.url), { type: 'module' }),
+			createWorker: createRenderWorker,
 			fallback: PROGRAMS.get(currentProgram),
 			interactive: isInteractive,
 			animated: adjustments.current.animated !== false,

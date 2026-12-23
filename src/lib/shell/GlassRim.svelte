@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { createRimTiles } from '$atlas/themes/glass/rim-tiles';
-	import type { TRimTiles } from '$atlas/themes/glass/rim-tiles';
-	import { deskTheme } from '$atlas/themes/engine';
+	import { createRimTiles } from '@lotexiu/atlas/themes/glass/rim-tiles';
+	import type { TRimTiles } from '@lotexiu/atlas/themes/glass/rim-tiles';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
 
 	const THICKNESS_LIMIT = 28;

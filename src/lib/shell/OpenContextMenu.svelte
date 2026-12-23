@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Menu } from '@lotexiu/typescript';
-	import { closeContextMenu, contextMenu } from '$atlas/core/context-menu';
-	import type { TContextMenuState } from '$atlas/core/context-menu';
+	import { closeContextMenu, contextMenu } from '@lotexiu/atlas/core/context-menu';
+	import type { TContextMenuState } from '@lotexiu/atlas/core/context-menu';
 	import { layer, track, outsidePointer, part } from '@lotexiu/svelte';
 	import MenuEntry from '$lib/ui/MenuEntry.svelte';
 

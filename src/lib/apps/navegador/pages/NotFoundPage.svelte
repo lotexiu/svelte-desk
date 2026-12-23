@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { HOME_ADDRESS } from '$atlas/apps/navegador/address';
-	import type { TPageProps } from '$atlas/apps/navegador/pages/types';
+	import { HOME_ADDRESS } from '@lotexiu/atlas/apps/navegador/address';
+	import type { TPageProps } from '@lotexiu/atlas/apps/navegador/pages/types';
 
 	let { address, go }: TPageProps = $props();
 </script>

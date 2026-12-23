@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { CATALOG_ORDER, registerCatalog } from '$atlas/apps/catalog';
-	import { initWallpaper } from '$atlas/core/wallpaper';
-	import { initThemeEngine } from '$atlas/themes/engine';
-	import { registerUserApps } from '$lib/apps/criador/user-apps';
+	import { CATALOG_ORDER, registerCatalog } from '@lotexiu/atlas/apps/catalog';
+	import { initWallpaper } from '@lotexiu/atlas/core/wallpaper';
+	import { initThemeEngine } from '@lotexiu/atlas/themes/engine';
+	import { registerUserApps } from '@lotexiu/atlas/apps/criador/user-apps';
 	import Desktop from '$lib/shell/Desktop.svelte';
 
 	initThemeEngine();

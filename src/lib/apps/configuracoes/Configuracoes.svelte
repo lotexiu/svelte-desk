@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { RadioGroup, Slider, Switch, writable } from '@lotexiu/typescript';
-	import { lockScreen } from '$atlas/core/lock';
-	import { doNotDisturb, notify } from '$atlas/core/notifications';
-	import { CURSOR_CHOICES, cursorChoice, PANEL_ALIGNMENTS, PANEL_POSITIONS, PANEL_SIZE, panelAlignment, panelAutoHide, panelFitContent, panelFloating, panelFrameRate, panelLabels, panelPosition, panelSize } from '$atlas/core/panel';
-	import { alignShortcuts, ICON_FLOWS, ICON_SIZE_KEYS, restoreDefaultShortcuts, shortcutFlow, shortcutIconSize, shortcutSnap } from '$atlas/core/shortcuts';
-	import type { TIconFlow, TIconSize } from '$atlas/core/shortcuts';
-	import { deskArea } from '$atlas/core/viewport';
-	import { soundsEnabled } from '$atlas/core/sounds';
+	import { lockScreen } from '@lotexiu/atlas/core/lock';
+	import { doNotDisturb, notify } from '@lotexiu/atlas/core/notifications';
+	import { CURSOR_CHOICES, cursorChoice, PANEL_ALIGNMENTS, PANEL_POSITIONS, PANEL_SIZE, panelAlignment, panelAutoHide, panelFitContent, panelFloating, panelFrameRate, panelLabels, panelPosition, panelSize } from '@lotexiu/atlas/core/panel';
+	import { alignShortcuts, ICON_FLOWS, ICON_SIZE_KEYS, restoreDefaultShortcuts, shortcutFlow, shortcutIconSize, shortcutSnap } from '@lotexiu/atlas/core/shortcuts';
+	import type { TIconFlow, TIconSize } from '@lotexiu/atlas/core/shortcuts';
+	import { deskArea } from '@lotexiu/atlas/core/viewport';
+	import { soundsEnabled } from '@lotexiu/atlas/core/sounds';
 	import Icon from '$lib/ui/Icon.svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
 	import RadioGroupView from '$lib/ui/RadioGroup.svelte';

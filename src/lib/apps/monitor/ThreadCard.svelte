@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fromReactive } from '@lotexiu/svelte';
-	import { threadCostOf } from '$atlas/core/threads';
-	import type { TThreadInfo } from '$atlas/core/threads';
+	import { threadCostOf } from '@lotexiu/atlas/core/threads';
+	import type { TThreadInfo } from '@lotexiu/atlas/core/threads';
 	import LineChart from '$lib/ui/charts/LineChart.svelte';
 
 	const COST_BUDGET = 4;

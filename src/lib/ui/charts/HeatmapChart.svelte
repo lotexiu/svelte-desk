@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { PathBuilder } from '@lotexiu/typescript';
-	import { WEEKDAY_LABELS } from '$atlas/ui/charts/palette';
+	import { WEEKDAY_LABELS } from '@lotexiu/atlas/ui/charts/palette';
 	import { createIntro } from './intro.svelte';
 
 	const MARGIN = { top: 8, left: 36, bottom: 22 };

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Select, signal, TextField } from '@lotexiu/typescript';
-	import { APP_BY_ID, appList } from '$atlas/apps/registry';
-	import { shortcutDialog } from '$atlas/core/shortcut-dialog';
-	import { addShortcut } from '$atlas/core/shortcuts';
-	import { deskArea } from '$atlas/core/viewport';
+	import { APP_BY_ID, appList } from '@lotexiu/atlas/apps/registry';
+	import { shortcutDialog } from '@lotexiu/atlas/core/shortcut-dialog';
+	import { addShortcut } from '@lotexiu/atlas/core/shortcuts';
+	import { deskArea } from '@lotexiu/atlas/core/viewport';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Dialog from '$lib/ui/Dialog.svelte';
 	import SelectView from '$lib/ui/Select.svelte';

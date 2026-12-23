@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { PathBuilder } from '@lotexiu/typescript';
-	import type { TSlice } from '$atlas/ui/charts/datasets';
-	import { SERIES_COLORS } from '$atlas/ui/charts/palette';
+	import type { TSlice } from '@lotexiu/atlas/ui/charts/datasets';
+	import { SERIES_COLORS } from '@lotexiu/atlas/ui/charts/palette';
 	import ChartLegend from './ChartLegend.svelte';
 	import { createIntro } from './intro.svelte';
 

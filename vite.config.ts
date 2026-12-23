@@ -11,7 +11,6 @@ export default defineConfig({
 			},
 
 			adapter: adapter({ fallback: 'index.html' }),
-			alias: { $atlas: 'src/atlas' },
 			paths: { base: (process.env.VITE_BASE?.replace(/\/$/, '') ?? '') as '' | `/${string}` }
 		})
 	]

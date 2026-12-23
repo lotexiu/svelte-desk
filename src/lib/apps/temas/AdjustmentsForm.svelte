@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Form, writable } from '@lotexiu/typescript';
 	import type { ThemeStyle } from '@lotexiu/typescript';
-	import { deskTheme } from '$atlas/themes/engine';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import FormControl from '$lib/ui/FormControl.svelte';
 
 	let { themeStyle }: { themeStyle: ThemeStyle } = $props();

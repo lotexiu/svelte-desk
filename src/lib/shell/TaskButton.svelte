@@ -1,8 +1,8 @@
 <script lang="ts">
 	import type { TManagedWindow } from '@lotexiu/typescript';
-	import { openContextMenu } from '$atlas/core/context-menu';
-	import { desk, moveToWorkspace, workspaceOf, WORKSPACES } from '$atlas/core/desk';
-	import type { TAppWindowData } from '$atlas/core/types';
+	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
+	import { desk, moveToWorkspace, workspaceOf, WORKSPACES } from '@lotexiu/atlas/core/desk';
+	import type { TAppWindowData } from '@lotexiu/atlas/core/types';
 	import { track } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 

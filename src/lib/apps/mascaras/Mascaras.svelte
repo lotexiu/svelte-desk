@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { MASK_SPECS } from '$atlas/apps/mascaras/specs';
+	import { MASK_SPECS } from '@lotexiu/atlas/apps/mascaras/specs';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
 	import MaskPlayground from './MaskPlayground.svelte';
 

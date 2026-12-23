@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Random, Slider, ticker } from '@lotexiu/typescript';
-	import { PRIORITY_LABELS, Scheduler } from '$atlas/apps/concorrencia/scheduler';
-	import type { TTaskPriority } from '$atlas/apps/concorrencia/scheduler';
+	import { PRIORITY_LABELS, Scheduler } from '@lotexiu/atlas/apps/concorrencia/scheduler';
+	import type { TTaskPriority } from '@lotexiu/atlas/apps/concorrencia/scheduler';
 	import { fromReactive } from '@lotexiu/svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';

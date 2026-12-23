@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { backdropOf, followParallax } from '$atlas/themes/backdrops';
-	import { deskTheme } from '$atlas/themes/engine';
-	import type { TStyleInfo } from '$atlas/themes/types';
+	import { backdropOf, followParallax } from '@lotexiu/atlas/themes/backdrops';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
+	import type { TStyleInfo } from '@lotexiu/atlas/themes/types';
 	import { fromReactive } from '@lotexiu/svelte';
 	import CanvasLayer from './CanvasLayer.svelte';
 

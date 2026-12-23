@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { Select, signal, Switch, TextField } from '@lotexiu/typescript';
-	import { FEEDBACK_KINDS, FEEDBACK_TARGETS, issueAddress } from '$atlas/apps/feedback/issue';
-	import { deskTheme } from '$atlas/themes/engine';
+	import { FEEDBACK_KINDS, issueAddress } from '@lotexiu/atlas/apps/feedback/issue';
+import { FEEDBACK_TARGETS } from '$lib/framework';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';

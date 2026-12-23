@@ -1,15 +1,15 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import type { TManagedWindow, TResizeDirection } from '@lotexiu/typescript';
-	import { openHelpTopic } from '$atlas/apps/help/state';
-	import { currentWorkspace, desk, workspaceOf } from '$atlas/core/desk';
-	import { liveBlurLimit } from '$atlas/core/quality';
-	import { observeWindowUpdates } from '$atlas/core/window-updates';
-	import type { TAppWindowData } from '$atlas/core/types';
-	import { glassRefracts } from '$atlas/themes/glass/support';
-	import { frameMarkup } from '$atlas/themes/backdrops';
-	import { deskTheme } from '$atlas/themes/engine';
-	import type { TStyleInfo } from '$atlas/themes/types';
+	import { openHelpTopic } from '@lotexiu/atlas/apps/help/state';
+	import { currentWorkspace, desk, workspaceOf } from '@lotexiu/atlas/core/desk';
+	import { liveBlurLimit } from '@lotexiu/atlas/core/quality';
+	import { observeWindowUpdates } from '@lotexiu/atlas/core/window-updates';
+	import type { TAppWindowData } from '@lotexiu/atlas/core/types';
+	import { glassRefracts } from '@lotexiu/atlas/themes/glass/support';
+	import { frameMarkup } from '@lotexiu/atlas/themes/backdrops';
+	import { deskTheme } from '@lotexiu/atlas/themes/engine';
+	import type { TStyleInfo } from '@lotexiu/atlas/themes/types';
 	import { APP_COMPONENTS } from '$lib/apps/app-components';
 	import PendingApp from '$lib/apps/PendingApp.svelte';
 	import UserAppWindow from '$lib/apps/criador/UserAppWindow.svelte';

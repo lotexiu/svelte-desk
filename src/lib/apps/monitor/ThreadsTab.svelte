@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fromReactive } from '@lotexiu/svelte';
-	import { frameTime, framesPerSecond, longTaskMilliseconds, longTasks } from '$atlas/core/metrics';
-	import { threads } from '$atlas/core/threads';
+	import { frameTime, framesPerSecond, longTaskMilliseconds, longTasks } from '@lotexiu/atlas/core/metrics';
+	import { threads } from '@lotexiu/atlas/core/threads';
 	import LineChart from '$lib/ui/charts/LineChart.svelte';
 	import ThreadCard from './ThreadCard.svelte';
 

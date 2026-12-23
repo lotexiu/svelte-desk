@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fromReactive } from '@lotexiu/svelte';
-	import { LENS_ID } from '$atlas/effects/info';
-	import { EFFECT_BY_ID, mouseEffect } from '$atlas/effects/registry';
+	import { LENS_ID } from '@lotexiu/atlas/effects/info';
+	import { EFFECT_BY_ID, mouseEffect } from '@lotexiu/atlas/effects/registry';
 	import CanvasLayer from './CanvasLayer.svelte';
 	import LensLayer from './LensLayer.svelte';
 

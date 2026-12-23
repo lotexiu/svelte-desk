@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { desk, openApp } from '$atlas/core/desk';
-	import type { TAppDefinition } from '$atlas/core/types';
+	import { desk, openApp } from '@lotexiu/atlas/core/desk';
+	import type { TAppDefinition } from '@lotexiu/atlas/core/types';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { APP_COMPONENTS } from '../app-components';
 	import SampleWindow from './SampleWindow.svelte';

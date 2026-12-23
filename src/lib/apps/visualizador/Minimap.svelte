@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PanZoom } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { MAP_HEIGHT, MAP_WIDTH } from '$atlas/apps/visualizador/terrain';
+	import { MAP_HEIGHT, MAP_WIDTH } from '@lotexiu/atlas/apps/visualizador/terrain';
 
 	const MINIMAP_WIDTH = 180;
 	const MINIMAP_SCALE = MINIMAP_WIDTH / MAP_WIDTH;

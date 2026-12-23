@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { LinearScale, LogScale } from '@lotexiu/typescript';
-	import type { EqualizerEngine } from '$atlas/apps/equalizador/engine';
-	import { LIMITS } from '$atlas/apps/equalizador/limits';
+	import type { EqualizerEngine } from '@lotexiu/atlas/apps/equalizador/engine';
+	import { LIMITS } from '@lotexiu/atlas/apps/equalizador/limits';
 
 	const LEVELS: readonly [number, number] = [-100, -10];
 

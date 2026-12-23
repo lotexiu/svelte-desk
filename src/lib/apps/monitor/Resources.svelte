@@ -6,11 +6,11 @@
 		effectCost,
 		longTaskMilliseconds,
 		longTasks
-	} from '$atlas/core/metrics';
-	import { liveBlurLimit } from '$atlas/core/quality';
-	import { threads } from '$atlas/core/threads';
-	import { EFFECT_CHOICE_BY_ID, mouseEffect } from '$atlas/effects/registry';
-	import { deskTheme, styleInfos } from '$atlas/themes/engine';
+	} from '@lotexiu/atlas/core/metrics';
+	import { liveBlurLimit } from '@lotexiu/atlas/core/quality';
+	import { threads } from '@lotexiu/atlas/core/threads';
+	import { EFFECT_CHOICE_BY_ID, mouseEffect } from '@lotexiu/atlas/effects/registry';
+	import { deskTheme, styleInfos } from '@lotexiu/atlas/themes/engine';
 	import LineChart from '$lib/ui/charts/LineChart.svelte';
 
 	const BACKGROUND_BUDGET = 4;

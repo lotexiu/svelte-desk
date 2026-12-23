@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { StringUtils } from '@lotexiu/typescript';
-	import { openHelpTopic } from '$atlas/apps/help/state';
-	import { appList } from '$atlas/apps/registry';
-	import { openApp } from '$atlas/core/desk';
-	import { CATEGORY_LABELS } from '$atlas/core/types';
-	import type { TAppCategory, TAppDefinition } from '$atlas/core/types';
-	import { generatedArtMarkup } from '$atlas/ui/generated-art';
+	import { openHelpTopic } from '@lotexiu/atlas/apps/help/state';
+	import { appList } from '@lotexiu/atlas/apps/registry';
+	import { openApp } from '@lotexiu/atlas/core/desk';
+	import { CATEGORY_LABELS } from '@lotexiu/atlas/core/types';
+	import type { TAppCategory, TAppDefinition } from '@lotexiu/atlas/core/types';
+	import { generatedArtMarkup } from '@lotexiu/atlas/ui/generated-art';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 

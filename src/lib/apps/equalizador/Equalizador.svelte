@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { signal, Tabs } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { EqualizerEngine } from '$atlas/apps/equalizador/engine';
-	import { activeBands } from '$atlas/apps/equalizador/filters';
-	import { DEFAULT_VOLUME, SPECTRUM_RATES } from '$atlas/apps/equalizador/limits';
+	import { EqualizerEngine } from '@lotexiu/atlas/apps/equalizador/engine';
+	import { activeBands } from '@lotexiu/atlas/apps/equalizador/filters';
+	import { DEFAULT_VOLUME, SPECTRUM_RATES } from '@lotexiu/atlas/apps/equalizador/limits';
 	import {
 		applyBands,
 		equalizerBands,
@@ -11,7 +11,7 @@
 		equalizerEnabled,
 		equalizerPreamp,
 		hearingComparison
-	} from '$atlas/apps/equalizador/state';
+	} from '@lotexiu/atlas/apps/equalizador/state';
 	import TabsView from '$lib/ui/Tabs.svelte';
 	import BandBar from './BandBar.svelte';
 	import BandPanel from './BandPanel.svelte';

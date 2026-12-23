@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { PlainDate } from '@lotexiu/typescript';
 	import type { TIsoWeekday } from '@lotexiu/typescript';
-	import { WEEKDAY_NAMES } from '$atlas/ui/weekday-names';
+	import { WEEKDAY_NAMES } from '@lotexiu/atlas/ui/weekday-names';
 	import MonthGrid from '$lib/ui/MonthGrid.svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
 

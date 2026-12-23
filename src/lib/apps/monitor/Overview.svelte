@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Select } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { METRICS_REFRESH_CHOICES } from '$atlas/core/declarations';
-	import { desk } from '$atlas/core/desk';
+	import { METRICS_REFRESH_CHOICES } from '@lotexiu/atlas/core/declarations';
+	import { desk } from '@lotexiu/atlas/core/desk';
 	import {
 		frameTime,
 		framesPerSecond,
@@ -11,7 +11,7 @@
 		memorySupported,
 		metricsRefresh,
 		totalFrames
-	} from '$atlas/core/metrics';
+	} from '@lotexiu/atlas/core/metrics';
 	import LineChart from '$lib/ui/charts/LineChart.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 

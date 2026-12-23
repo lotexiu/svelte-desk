@@ -2,12 +2,12 @@
 	import { Select, Switch } from '@lotexiu/typescript';
 	import type { TWritable } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { SPECTRUM_RATES } from '$atlas/apps/equalizador/limits';
+	import { SPECTRUM_RATES } from '@lotexiu/atlas/apps/equalizador/limits';
 	import {
 		equalizerComparison,
 		equalizerEnabled,
 		hearingComparison
-	} from '$atlas/apps/equalizador/state';
+	} from '@lotexiu/atlas/apps/equalizador/state';
 	import Icon from '$lib/ui/Icon.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';

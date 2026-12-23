@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { StringUtils } from '@lotexiu/typescript';
-	import { currentHelpTopic } from '$atlas/apps/help/state';
-	import { HELP_BY_ID, HELP_TOPICS } from '$atlas/apps/help/topics';
-	import { APP_BY_ID } from '$atlas/apps/registry';
-	import { openApp } from '$atlas/core/desk';
+	import { currentHelpTopic } from '@lotexiu/atlas/apps/help/state';
+	import { HELP_BY_ID, HELP_TOPICS } from '$lib/framework';
+	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
+	import { openApp } from '@lotexiu/atlas/core/desk';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { TextField } from '@lotexiu/typescript';
-	import type { TMaskSpec } from '$atlas/apps/mascaras/specs';
+	import type { TMaskSpec } from '@lotexiu/atlas/apps/mascaras/specs';
 	import { fromReactive } from '@lotexiu/svelte';
 	import TextFieldView from '$lib/ui/TextField.svelte';
 

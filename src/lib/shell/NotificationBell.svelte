@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Popover, Switch } from '@lotexiu/typescript';
-	import { clearNotifications, doNotDisturb, markNotificationsRead, notificationHistory, unreadNotifications } from '$atlas/core/notifications';
-	import type { TPanelPosition } from '$atlas/core/panel';
+	import { clearNotifications, doNotDisturb, markNotificationsRead, notificationHistory, unreadNotifications } from '@lotexiu/atlas/core/notifications';
+	import type { TPanelPosition } from '@lotexiu/atlas/core/panel';
 	import { fromReactive, track } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Popup from '$lib/ui/Popover.svelte';

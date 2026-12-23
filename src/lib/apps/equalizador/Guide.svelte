@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { CONTROL_GUIDE, REGIONS, TYPE_GUIDE } from '$atlas/apps/equalizador/guide-texts';
-	import { BAND_KIND_KEYS } from '$atlas/apps/equalizador/kinds';
-	import { RECIPES } from '$atlas/apps/equalizador/presets';
-	import type { TRecipe } from '$atlas/apps/equalizador/presets';
+	import { CONTROL_GUIDE, REGIONS, TYPE_GUIDE } from '@lotexiu/atlas/apps/equalizador/guide-texts';
+	import { BAND_KIND_KEYS } from '@lotexiu/atlas/apps/equalizador/kinds';
+	import { RECIPES } from '@lotexiu/atlas/apps/equalizador/presets';
+	import type { TRecipe } from '@lotexiu/atlas/apps/equalizador/presets';
 	import FilterShape from './FilterShape.svelte';
 
 	let { onApply }: { onApply: (recipe: TRecipe) => void } = $props();

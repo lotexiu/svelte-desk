@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { RadioGroup, Slider, Switch } from '@lotexiu/typescript';
-	import { activityGrid, categoryTotals, monthlySeries, radarSeries, scatterPoints } from '$atlas/ui/charts/datasets';
+	import { activityGrid, categoryTotals, monthlySeries, radarSeries, scatterPoints } from '@lotexiu/atlas/ui/charts/datasets';
 	import { fromReactive } from '@lotexiu/svelte';
 	import BarChart from '$lib/ui/charts/BarChart.svelte';
 	import GaugeChart from '$lib/ui/charts/GaugeChart.svelte';

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { LinearScale, LogScale, NumberFieldUtils, PathBuilder } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { activeBands, frequencyRange, responseOf } from '$atlas/apps/equalizador/filters';
-	import { levelAt } from '$atlas/apps/equalizador/formats';
-	import { bandColor, heatColors } from '$atlas/apps/equalizador/heat';
-	import { hasGain, usesControl } from '$atlas/apps/equalizador/kinds';
-	import { LIMITS } from '$atlas/apps/equalizador/limits';
+	import { activeBands, frequencyRange, responseOf } from '@lotexiu/atlas/apps/equalizador/filters';
+	import { levelAt } from '@lotexiu/atlas/apps/equalizador/formats';
+	import { bandColor, heatColors } from '@lotexiu/atlas/apps/equalizador/heat';
+	import { hasGain, usesControl } from '@lotexiu/atlas/apps/equalizador/kinds';
+	import { LIMITS } from '@lotexiu/atlas/apps/equalizador/limits';
 	import {
 		addBand,
 		equalizerBands,
@@ -22,8 +22,8 @@
 		selectedLineShown,
 		targetCurve,
 		updateBand
-	} from '$atlas/apps/equalizador/state';
-	import type { TBand } from '$atlas/apps/equalizador/types';
+	} from '@lotexiu/atlas/apps/equalizador/state';
+	import type { TBand } from '@lotexiu/atlas/apps/equalizador/types';
 
 	const COMPACT_HEIGHT = 170;
 	const MARGIN = { top: 10, right: 10, bottom: 18, left: 34 };

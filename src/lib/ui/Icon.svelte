@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { iconMarkup } from '$atlas/ui/icons';
+	import { iconMarkup } from '@lotexiu/atlas/ui/icons';
 
 	let { name, size = 16 }: { name: string; size?: number } = $props();
 </script>

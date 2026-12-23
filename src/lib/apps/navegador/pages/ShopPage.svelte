@@ -2,7 +2,7 @@
 	import { cep, detectPersonOrCompany, phone, UF_LIST } from '@lotexiu/br';
 	import { IdUtils, Select, signal, TextField } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { notify } from '$atlas/core/notifications';
+	import { notify } from '@lotexiu/atlas/core/notifications';
 	import Icon from '$lib/ui/Icon.svelte';
 	import SelectView from '$lib/ui/Select.svelte';
 	import TextFieldView from '$lib/ui/TextField.svelte';

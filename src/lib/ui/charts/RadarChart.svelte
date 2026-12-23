@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { PathBuilder } from '@lotexiu/typescript';
 	import type { TPoint } from '@lotexiu/typescript';
-	import { RADAR_AXIS_NAMES } from '$atlas/ui/charts/datasets';
-	import type { TSeriesData } from '$atlas/ui/charts/datasets';
-	import { SERIES_COLORS } from '$atlas/ui/charts/palette';
+	import { RADAR_AXIS_NAMES } from '@lotexiu/atlas/ui/charts/datasets';
+	import type { TSeriesData } from '@lotexiu/atlas/ui/charts/datasets';
+	import { SERIES_COLORS } from '@lotexiu/atlas/ui/charts/palette';
 	import ChartLegend from './ChartLegend.svelte';
 	import { createIntro } from './intro.svelte';
 

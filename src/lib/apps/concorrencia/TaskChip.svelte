@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { PRIORITY_LABELS } from '$atlas/apps/concorrencia/scheduler';
-	import type { TTask, TTaskPriority } from '$atlas/apps/concorrencia/scheduler';
+	import { PRIORITY_LABELS } from '@lotexiu/atlas/apps/concorrencia/scheduler';
+	import type { TTask, TTaskPriority } from '@lotexiu/atlas/apps/concorrencia/scheduler';
 
 	const TONES: Readonly<Record<TTaskPriority, string>> = { high: 'danger', normal: 'warning', low: 'success' };
 

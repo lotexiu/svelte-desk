@@ -2,7 +2,7 @@
 	import { computed, IdUtils, signal, Tabs, TextField, ValueHistory } from '@lotexiu/typescript';
 	import { fromReactive, part, track } from '@lotexiu/svelte';
 	import type { Component } from 'svelte';
-	import { HOME_ADDRESS, normalizeAddress, parseAddress } from '$atlas/apps/navegador/address';
+	import { HOME_ADDRESS, normalizeAddress, parseAddress } from '@lotexiu/atlas/apps/navegador/address';
 	import Icon from '$lib/ui/Icon.svelte';
 	import TextFieldView from '$lib/ui/TextField.svelte';
 	import BrowserTab from './BrowserTab.svelte';

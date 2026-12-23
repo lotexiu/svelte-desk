@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { APP_BY_ID } from '$atlas/apps/registry';
-	import { openContextMenu } from '$atlas/core/context-menu';
-	import { openApp } from '$atlas/core/desk';
-	import { lockScreen } from '$atlas/core/lock';
-	import { shortcutDialog } from '$atlas/core/shortcut-dialog';
-	import { alignShortcuts, arrangeShortcuts, iconCell, placedShortcuts, removeShortcuts, restoreDefaultShortcuts, selectedShortcuts, shortcutInDirection, shortcutSnap } from '$atlas/core/shortcuts';
-	import type { TDirection, TIconCell, TShortcut } from '$atlas/core/shortcuts';
-	import { deskArea } from '$atlas/core/viewport';
+	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
+	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
+	import { openApp } from '@lotexiu/atlas/core/desk';
+	import { lockScreen } from '@lotexiu/atlas/core/lock';
+	import { shortcutDialog } from '@lotexiu/atlas/core/shortcut-dialog';
+	import { alignShortcuts, arrangeShortcuts, iconCell, placedShortcuts, removeShortcuts, restoreDefaultShortcuts, selectedShortcuts, shortcutInDirection, shortcutSnap } from '@lotexiu/atlas/core/shortcuts';
+	import type { TDirection, TIconCell, TShortcut } from '@lotexiu/atlas/core/shortcuts';
+	import { deskArea } from '@lotexiu/atlas/core/viewport';
 	import { fromReactive } from '@lotexiu/svelte';
 	import DesktopIcon from './DesktopIcon.svelte';
 

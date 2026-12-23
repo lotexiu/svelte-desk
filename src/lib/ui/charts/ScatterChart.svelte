@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { LinearScale, ScaleUtils } from '@lotexiu/typescript';
-	import type { TPoint2D } from '$atlas/ui/charts/datasets';
+	import type { TPoint2D } from '@lotexiu/atlas/ui/charts/datasets';
 	import { createIntro } from './intro.svelte';
 	import Tooltip from './Tooltip.svelte';
 

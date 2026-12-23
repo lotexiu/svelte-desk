@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { TextField } from '@lotexiu/typescript';
 	import { fromReactive } from '@lotexiu/svelte';
-	import { isYouTube, youTubePlayer } from '$atlas/apps/navegador/youtube';
-	import type { TPageProps } from '$atlas/apps/navegador/pages/types';
+	import { isYouTube, youTubePlayer } from '@lotexiu/atlas/apps/navegador/youtube';
+	import type { TPageProps } from '@lotexiu/atlas/apps/navegador/pages/types';
 	import Icon from '$lib/ui/Icon.svelte';
 	import TextFieldView from '$lib/ui/TextField.svelte';
 

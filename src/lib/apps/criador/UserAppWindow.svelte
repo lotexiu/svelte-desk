@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fromReactive } from '@lotexiu/svelte';
-	import { userApps } from '$atlas/apps/criador/store';
+	import { userApps } from '@lotexiu/atlas/apps/criador/store';
 	import AppSandbox from './AppSandbox.svelte';
 
 	let { appId }: { appId: string } = $props();

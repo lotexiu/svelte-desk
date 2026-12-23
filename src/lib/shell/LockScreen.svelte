@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { now } from '$atlas/core/clock';
-	import { locked, unlockScreen } from '$atlas/core/lock';
+	import { now } from '@lotexiu/atlas/core/clock';
+	import { locked, unlockScreen } from '@lotexiu/atlas/core/lock';
 	import { focusTrap, fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 

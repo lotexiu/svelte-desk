@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Drag, writable } from '@lotexiu/typescript';
-	import { APP_BY_ID } from '$atlas/apps/registry';
-	import { openContextMenu } from '$atlas/core/context-menu';
-	import { openApp } from '$atlas/core/desk';
-	import { moveShortcuts, placedShortcuts, removeShortcuts, renameShortcut, selectedShortcuts, settleShortcuts } from '$atlas/core/shortcuts';
-	import type { TIconCell, TShortcut } from '$atlas/core/shortcuts';
-	import { deskArea } from '$atlas/core/viewport';
+	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
+	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
+	import { openApp } from '@lotexiu/atlas/core/desk';
+	import { moveShortcuts, placedShortcuts, removeShortcuts, renameShortcut, selectedShortcuts, settleShortcuts } from '@lotexiu/atlas/core/shortcuts';
+	import type { TIconCell, TShortcut } from '@lotexiu/atlas/core/shortcuts';
+	import { deskArea } from '@lotexiu/atlas/core/viewport';
 	import { part, drag as dragAttachment } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 

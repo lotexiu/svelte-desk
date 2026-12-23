@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { LinearScale, LogScale, PathBuilder } from '@lotexiu/typescript';
-	import { frequencyRange, responseOf } from '$atlas/apps/equalizador/filters';
-	import { TYPE_GUIDE } from '$atlas/apps/equalizador/guide-texts';
-	import type { TBandKind } from '$atlas/apps/equalizador/kinds';
-	import { LIMITS } from '$atlas/apps/equalizador/limits';
-	import { FILTER_EXAMPLES } from '$atlas/apps/equalizador/presets';
+	import { frequencyRange, responseOf } from '@lotexiu/atlas/apps/equalizador/filters';
+	import { TYPE_GUIDE } from '@lotexiu/atlas/apps/equalizador/guide-texts';
+	import type { TBandKind } from '@lotexiu/atlas/apps/equalizador/kinds';
+	import { LIMITS } from '@lotexiu/atlas/apps/equalizador/limits';
+	import { FILTER_EXAMPLES } from '@lotexiu/atlas/apps/equalizador/presets';
 
 	const SHAPE = { width: 260, height: 70, samples: 80 };
 	const FREQUENCIES = frequencyRange(SHAPE.samples);

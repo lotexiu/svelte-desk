@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { Popover, StringUtils } from '@lotexiu/typescript';
-	import { APP_BY_ID, appList } from '$atlas/apps/registry';
-	import { openContextMenu } from '$atlas/core/context-menu';
-	import { openApp } from '$atlas/core/desk';
-	import { lockScreen } from '$atlas/core/lock';
-	import type { TPanelPosition } from '$atlas/core/panel';
-	import { addShortcut } from '$atlas/core/shortcuts';
-	import { CATEGORY_LABELS } from '$atlas/core/types';
-	import type { TAppDefinition } from '$atlas/core/types';
-	import { deskArea } from '$atlas/core/viewport';
+	import { APP_BY_ID, appList } from '@lotexiu/atlas/apps/registry';
+	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
+	import { openApp } from '@lotexiu/atlas/core/desk';
+	import { lockScreen } from '@lotexiu/atlas/core/lock';
+	import type { TPanelPosition } from '@lotexiu/atlas/core/panel';
+	import { addShortcut } from '@lotexiu/atlas/core/shortcuts';
+	import { CATEGORY_LABELS } from '@lotexiu/atlas/core/types';
+	import type { TAppDefinition } from '@lotexiu/atlas/core/types';
+	import { deskArea } from '@lotexiu/atlas/core/viewport';
 	import { fromReactive, track } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Popup from '$lib/ui/Popover.svelte';

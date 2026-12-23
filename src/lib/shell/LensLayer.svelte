@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Spring } from '@lotexiu/typescript';
-	import { createLensMap } from '$atlas/effects/lens/map';
+	import { createLensMap } from '@lotexiu/atlas/effects/lens/map';
 
 	const LENS_DIAMETER = 210;
 	const MAGNIFICATION = 2.2;
