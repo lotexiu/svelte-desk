@@ -7,7 +7,6 @@
 	import { liveBlurLimit } from '@lotexiu/atlas/core/quality';
 	import { observeWindowUpdates } from '@lotexiu/atlas/core/window-updates';
 	import type { TAppWindowData } from '@lotexiu/atlas/core/types';
-	import { glassRefracts } from '@lotexiu/atlas/themes/glass/support';
 	import { frameMarkup } from '@lotexiu/atlas/themes/backdrops';
 	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import type { TStyleInfo } from '@lotexiu/atlas/themes/types';
@@ -38,7 +37,6 @@
 	const liveLimit = fromReactive(liveBlurLimit);
 	const info = fromReactive(deskTheme.components);
 	const adjustments = fromReactive(deskTheme.activeAdjustments);
-	const styleName = fromReactive(deskTheme.style);
 
 	const maximized = $derived(windowState.current === 'maximized');
 	const live = $derived(windowsAbove.current < liveLimit.current);
@@ -49,9 +47,7 @@
 			: frameMarkup(frameIdentifier, rectangle.current.width, rectangle.current.height, managed.id)
 	);
 	const refracting = $derived(
-		glassRefracts &&
-			styleName.current.name === 'glass' &&
-			adjustments.current.refraction !== false &&
+		adjustments.current.refraction === true &&
 			windowState.current === 'normal' &&
 			live &&
 			!away.current

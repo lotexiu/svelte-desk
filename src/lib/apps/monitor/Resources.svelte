@@ -7,7 +7,7 @@
 		longTaskMilliseconds,
 		longTasks
 	} from '@lotexiu/atlas/core/metrics';
-	import { liveBlurLimit } from '@lotexiu/atlas/core/quality';
+	import { liveBlurSummary } from '@lotexiu/atlas/core/quality';
 	import { threads } from '@lotexiu/atlas/core/threads';
 	import { EFFECT_CHOICE_BY_ID, mouseEffect } from '@lotexiu/atlas/effects/registry';
 	import { deskTheme, styleInfos } from '@lotexiu/atlas/themes/engine';
@@ -29,7 +29,7 @@
 	const effectValues = fromReactive(effectCost.values);
 	const effectSummary = fromReactive(effectCost.summary);
 	const running = fromReactive(threads);
-	const liveLimit = fromReactive(liveBlurLimit);
+	const blurSummary = fromReactive(liveBlurSummary);
 	const nodes = fromReactive(domNodes.values);
 	const longCount = fromReactive(longTasks);
 	const longSummary = fromReactive(longTaskMilliseconds.summary);
@@ -53,7 +53,7 @@
 			<span class="badge">fundo desenhado em: {threadLabel('background')}</span>
 			<span class="badge">efeito desenhado em: {threadLabel('effect')}</span>
 			<span class="badge"
-				>janelas com desfoque ao vivo: {liveLimit.current} (ajusta sozinho conforme o fps)</span
+				>{blurSummary.current}</span
 			>
 			<span class="badge">animações: {adjustments.current.animated ? 'ligadas' : 'desligadas'}</span
 			>
