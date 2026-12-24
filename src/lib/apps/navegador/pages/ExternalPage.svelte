@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { TextField } from '@lotexiu/typescript';
+	import { opensInside } from '@lotexiu/atlas/apps/navegador/address';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { isYouTube, youTubePlayer } from '@lotexiu/atlas/apps/navegador/youtube';
 	import type { TPageProps } from '@lotexiu/atlas/apps/navegador/pages/types';
@@ -12,7 +14,7 @@
 
 	const link = new TextField<unknown>({});
 	const typedLink = fromReactive(link.value);
-	let opened = $state(false);
+	let opened = $state(untrack(() => opensInside(address)));
 
 	const url = $derived(parseUrl(address));
 	const player = $derived(url === null ? null : youTubePlayer(url));
@@ -36,7 +38,7 @@
 {/snippet}
 
 {#if opened && !needsVideo}
-	<div class="grid">
+	<div class={player === null ? 'browser-site' : 'grid'}>
 		<div class="row">
 			{@render openOutside()}
 			<button type="button" class="btn" onclick={() => (opened = false)}>Descarregar</button>
@@ -47,7 +49,9 @@
 			{sandbox}
 			allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
 			referrerpolicy="strict-origin-when-cross-origin"
-			style="width: 100%; aspect-ratio: 16 / 9; min-height: 320px; border: 0; border-radius: var(--radius); background: #fff"
+			class="browser-frame"
+			style:height={player === null ? undefined : 'auto'}
+			style:aspect-ratio={player === null ? undefined : '16 / 9'}
 		></iframe>
 	</div>
 {:else}

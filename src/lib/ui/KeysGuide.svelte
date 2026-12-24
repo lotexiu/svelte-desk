@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { customBindings, restoreBindings } from '@lotexiu/atlas/core/key-bindings';
-	import { keyProblem, keyQuery, recordingAction, shownKeyGroups, leaveKeysGuide } from '@lotexiu/atlas/shell/key-shortcuts';
+	import { customBindings } from '@lotexiu/atlas/core/key-bindings';
+	import { keyProblem, keyQuery, recordingAction, shownKeyGroups, restoreKeys, leaveKeysGuide } from '@lotexiu/atlas/shell/key-shortcuts';
 	import { fromReactive } from '@lotexiu/svelte';
 	import KeyRow from './KeyRow.svelte';
 
@@ -24,7 +24,7 @@
 <div class="keys">
 	<div class="keys-top">
 		<input bind:this={field} class="field" type="search" aria-label="Procurar atalho" placeholder="Procurar por ação ou tecla" value={query.current} oninput={(event) => keyQuery.set(event.currentTarget.value)} />
-		<button type="button" class="btn" disabled={!changed} onclick={() => restoreBindings()}>Restaurar padrões</button>
+		<button type="button" class="btn" disabled={!changed} onclick={() => restoreKeys()}>Restaurar padrões</button>
 	</div>
 	<p class="small keys-hint" role="status" data-problem={problem.current === undefined ? undefined : ''}>{problem.current ?? (recording.current === undefined ? 'Clique numa combinação com borda para trocar.' : 'Esc desiste, Backspace remove o atalho.')}</p>
 	<div class="keys-scroll"><div class="keys-groups">

@@ -49,7 +49,7 @@
 	}
 </script>
 
-<div class="page" role="presentation" tabindex="-1" style="outline: none" onkeydown={handleKey}>
+<div data-window-keys class="page" role="presentation" tabindex="-1" style="outline: none" onkeydown={handleKey}>
 	<PageHeader title="Histórico" summary="Clique no quadro para desenhar. O ValueHistory guarda cada estado: desfazer e refazer andam pela linha do tempo, e desenhar depois de desfazer descarta o que seria refeito. Com o foco nesta janela, Ctrl+Z desfaz e Ctrl+Y ou Ctrl+Shift+Z refazem." />
 	<div class="row">
 		{#each KINDS as option (option.kind)}

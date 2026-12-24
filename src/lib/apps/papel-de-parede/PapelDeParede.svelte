@@ -8,6 +8,7 @@
 	import RadioGroupView from '$lib/ui/RadioGroup.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
+	import BackdropCard from '../configuracoes/BackdropCard.svelte';
 	import ColorSwatches from './ColorSwatches.svelte';
 
 	const FIT_LABELS: Readonly<Record<string, string>> = { cover: 'Preencher', contain: 'Mostrar inteiro' };
@@ -86,6 +87,7 @@
 		<div class="row"><span class="small" style="width: 160px">Desfoque</span><div class="grow"><SliderView control={blur} label="Desfoque" /></div></div>
 		<div class="row"><span class="small" style="width: 160px">Ajuste</span><RadioGroupView control={fit} label="Ajuste" /></div>
 	</div>
+	<BackdropCard />
 	<div class="card">
 		<h3>Cores do arquivo</h3>
 		{#if analyzing.current}

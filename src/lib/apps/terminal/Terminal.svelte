@@ -30,6 +30,6 @@
 	</div>
 	<div class="terminal-line">
 		<span class="terminal-prompt">{prompt.current}</span>
-		<input bind:this={field} aria-label="Comando" autocomplete="off" autocapitalize="off" spellcheck="false" value={text.current} oninput={(event) => terminalInput.set(event.currentTarget.value)} onkeydown={handleTerminalKey} {@attach focusOnMount} />
+		<input bind:this={field} data-window-keys aria-label="Comando" autocomplete="off" autocapitalize="off" spellcheck="false" value={text.current} oninput={(event) => terminalInput.set(event.currentTarget.value)} onkeydown={handleTerminalKey} {@attach focusOnMount} />
 	</div>
 </div>

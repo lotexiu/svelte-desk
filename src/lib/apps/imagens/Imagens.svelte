@@ -42,7 +42,7 @@
 	}
 
 	function handleKey(event: KeyboardEvent) {
-		handleImageKey(event);
+		handleImageKey(event, view);
 		if (!event.defaultPrevented) view.keydown(event);
 	}
 
@@ -69,7 +69,7 @@
 		<button type="button" class="btn" data-size="small" data-icon aria-label="Mover para a lixeira" title="Mover para a lixeira" disabled={entry.current === undefined} onclick={() => removeImage()}><Icon name="Trash2" /></button>
 	</div>
 	<div style="position: relative; display: grid; min-height: 0">
-		<div bind:this={stage} class="images-stage" role="application" aria-label={entry.current?.name ?? 'Imagem'} ondblclick={fit} onkeydown={handleKey} {@attach panZoom(view)} {@attach part(view, 'root')}>
+		<div bind:this={stage} data-window-keys class="images-stage" role="application" aria-label={entry.current?.name ?? 'Imagem'} ondblclick={fit} onkeydown={handleKey} {@attach panZoom(view)} {@attach part(view, 'root')}>
 			{#if entry.current === undefined}
 				<p class="empty">Nenhuma imagem por aqui. Tire uma foto na Câmera ou traga uma pelo app Arquivos.</p>
 			{/if}

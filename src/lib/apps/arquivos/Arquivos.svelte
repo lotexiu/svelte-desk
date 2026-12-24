@@ -41,7 +41,7 @@
 				</span>
 			{/each}
 		</div>
-		<div class="files-list" role="listbox" aria-label="Arquivos" aria-multiselectable="true" tabindex="0" data-layout={asList.current ? 'list' : 'grid'} onclick={() => selection.set(new Set())} onkeydown={(event) => handleExplorerKey(event, event.currentTarget)} oncontextmenu={(event) => openContextMenu(event, folderActions())} {@attach dropFolder(here.current)}>
+		<div data-window-keys class="files-list" role="listbox" aria-label="Arquivos" aria-multiselectable="true" tabindex="0" data-layout={asList.current ? 'list' : 'grid'} onclick={() => selection.set(new Set())} onkeydown={(event) => handleExplorerKey(event, event.currentTarget)} oncontextmenu={(event) => openContextMenu(event, folderActions())} {@attach dropFolder(here.current)}>
 			{#each shown.current as entry (entry.id)}
 				<Entry {entry} />
 			{:else}

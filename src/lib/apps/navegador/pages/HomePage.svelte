@@ -45,10 +45,10 @@
 </script>
 
 <div class="browser-home">
-	<h2 class="browser-home-title">Internet de mentira</h2>
+	<h2 class="browser-home-title">Para onde vamos?</h2>
 	<form class="browser-home-search" onsubmit={submitSearch}>
 		<Icon name="Search" size={16} />
-		<TextFieldView control={search} label="Buscar na mesa" placeholder="Buscar apps e ajuda…" />
+		<TextFieldView control={search} label="Buscar na web" placeholder="Pesquisar na web, imagens, código e nesta mesa…" />
 	</form>
 	<div class="browser-home-tiles">
 		{#each SITES as site (site.address)}

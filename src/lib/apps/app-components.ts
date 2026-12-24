@@ -25,6 +25,8 @@ import Vida from './vida/Vida.svelte';
 import Visualizador from './visualizador/Visualizador.svelte';
 import Arquivos from './arquivos/Arquivos.svelte';
 import BlocoDeNotas from './bloco-de-notas/BlocoDeNotas.svelte';
+import Biblioteca from './biblioteca/Biblioteca.svelte';
+import Tabela from './tabela/Tabela.svelte';
 import Calculadora from './calculadora/Calculadora.svelte';
 import Camera from './camera/Camera.svelte';
 import Imagens from './imagens/Imagens.svelte';
@@ -57,7 +59,9 @@ export const APP_COMPONENTS = new Map<string, Component<any>>([
 	['visualizador', Visualizador],
 	['arquivos', Arquivos],
 	['bloco-de-notas', BlocoDeNotas],
+	['biblioteca', Biblioteca],
 	['calculadora', Calculadora],
+	['tabela', Tabela],
 	['camera', Camera],
 	['imagens', Imagens],
 	['terminal', Terminal]

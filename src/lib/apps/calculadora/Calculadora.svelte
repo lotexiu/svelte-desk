@@ -21,7 +21,7 @@
 		{/each}
 	</div>
 	<div class="calculator-screen">
-		<input class="field" aria-label="Conta" autocomplete="off" value={text.current} oninput={(event) => typeCalculation(event.currentTarget.value)} onkeydown={handleCalculatorKey} {@attach focusOnMount} />
+		<input data-window-keys class="field" aria-label="Conta" autocomplete="off" value={text.current} oninput={(event) => typeCalculation(event.currentTarget.value)} onkeydown={handleCalculatorKey} {@attach focusOnMount} />
 		<span class="small" role="status" style:color={problem.current === undefined ? undefined : 'var(--danger)'}>{problem.current ?? preview.current}</span>
 	</div>
 	<div class="calculator-keys">

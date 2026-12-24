@@ -76,7 +76,7 @@
 		</div>
 	</div>
 	<div style="position: relative; margin: var(--gap); min-height: 0; border: var(--border-width) solid var(--outline); border-radius: var(--radius); overflow: hidden; background: var(--surface)">
-		<div bind:this={viewportElement} role="application" aria-label="Mapa" style="position: absolute; inset: 0; overflow: hidden; cursor: grab; outline: none" onkeydown={view.keydown} {@attach panZoom(view)} {@attach part(view, 'root')}>
+		<div bind:this={viewportElement} data-window-keys role="application" aria-label="Mapa" style="position: absolute; inset: 0; overflow: hidden; cursor: grab; outline: none" onkeydown={view.keydown} {@attach panZoom(view)} {@attach part(view, 'root')}>
 			<div style="width: {MAP_WIDTH}px; height: {MAP_HEIGHT}px; transform-origin: 0 0; transform: translate({transform.current.x}px, {transform.current.y}px) scale({transform.current.scale}); position: absolute; will-change: transform">
 				<canvas bind:this={canvas} style="display: block; width: {MAP_WIDTH}px; height: {MAP_HEIGHT}px"></canvas>
 				{#each places as place (place.name)}

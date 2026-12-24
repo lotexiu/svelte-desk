@@ -10,6 +10,7 @@
 	import SwitchView from '$lib/ui/Switch.svelte';
 	import AccentPicker from './AccentPicker.svelte';
 	import AdjustmentsForm from './AdjustmentsForm.svelte';
+	import BackdropCard from '../configuracoes/BackdropCard.svelte';
 	import EffectPicker from './EffectPicker.svelte';
 	import StylePreview from './StylePreview.svelte';
 	import { INITIAL_PREVIEW_COUNT, PREVIEW_HEIGHT } from '@lotexiu/atlas/apps/temas/preview';
@@ -62,6 +63,7 @@
 			<button class="btn" data-size="small" onclick={openWallpaper}>Abrir o papel de parede</button>
 		</div>
 	</div>
+	<BackdropCard />
 	<div class="card">
 		<h3>Efeito do mouse (física)</h3>
 		<EffectPicker />

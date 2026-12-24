@@ -5,6 +5,7 @@
 	import { alignShortcuts, ICON_FLOWS, ICON_SIZE_KEYS, restoreDefaultShortcuts, shortcutFlow, shortcutIconSize, shortcutSnap } from '@lotexiu/atlas/core/shortcuts';
 	import type { TIconFlow, TIconSize } from '@lotexiu/atlas/core/shortcuts';
 	import { deskArea } from '@lotexiu/atlas/core/viewport';
+	import { revealSettingsTarget } from '@lotexiu/atlas/shell/actions';
 	import { reopenWindows } from '@lotexiu/atlas/shell/session';
 	import { soundsEnabled } from '@lotexiu/atlas/core/sounds';
 	import Icon from '$lib/ui/Icon.svelte';
@@ -15,6 +16,7 @@
 	import AccountCard from './AccountCard.svelte';
 	import BackdropCard from './BackdropCard.svelte';
 	import EnergyCard from './EnergyCard.svelte';
+	import ResetCard from './ResetCard.svelte';
 	import Setting from './Setting.svelte';
 
 	const LABELS: Readonly<Record<string, string>> = { bottom: 'Embaixo', top: 'Em cima', left: 'Esquerda', right: 'Direita', start: 'Início', center: 'Centro', default: 'Do sistema', neon: 'Neon', pixel: 'Pixel', large: 'Grande', small: 'Pequeno', medium: 'Médio', columns: 'Em colunas', rows: 'Em linhas' };
@@ -38,13 +40,13 @@
 	const snap = new Switch({ value: shortcutSnap });
 </script>
 
-<div class="page">
+<div class="page" {@attach (page: HTMLElement) => revealSettingsTarget(page)}>
 	<PageHeader title="Configurações" summary="Cada opção é um signal guardado no navegador; os controles headless escrevem direto nele e a mesa reage." />
 	<div class="settings-columns">
 	<AccountCard />
 	<EnergyCard />
 		<BackdropCard />
-	<div class="card">
+	<div class="card" data-settings="panel">
 		<h3>Painel</h3>
 		<Setting label="Posição"><RadioGroupView control={position} label="Posição do painel" /></Setting>
 		<Setting label="Alinhamento"><RadioGroupView control={alignment} label="Alinhamento do painel" /></Setting>
@@ -83,5 +85,6 @@
 			<button type="button" class="btn" onclick={restoreDefaultShortcuts}>Restaurar atalhos padrão</button>
 		</div>
 	</div>
+	<ResetCard />
 	</div>
 </div>
