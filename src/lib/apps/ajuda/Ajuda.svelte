@@ -6,6 +6,7 @@
 	import { openApp } from '@lotexiu/atlas/core/desk';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
+	import KeysGuide from '$lib/ui/KeysGuide.svelte';
 
 	const topicIdentifier = fromReactive(currentHelpTopic);
 	let query = $state('');
@@ -61,6 +62,9 @@
 			{/if}
 		</div>
 		<p class="muted">{topic.summary}</p>
+		{#if topic.panel === 'keys'}
+			<KeysGuide />
+		{/if}
 		{#each topic.sections as section, position (position)}
 			<section class="grid" style="gap: 8px">
 				{#if section.heading}

@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { Drag, writable } from '@lotexiu/typescript';
-	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
 	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
-	import { openApp } from '@lotexiu/atlas/core/desk';
-	import { moveShortcuts, placedShortcuts, removeShortcuts, renameShortcut, selectedShortcuts, settleShortcuts } from '@lotexiu/atlas/core/shortcuts';
+	import { folderOfIcon, followIconDrag, mountFolderTarget } from '@lotexiu/atlas/shell/desktop-drop';
+	import { openShortcut, shortcutActions, shortcutEntry, shortcutIcon } from '@lotexiu/atlas/shell/desktop-menus';
+	import { breakableLabel } from '@lotexiu/atlas/core/label-breaks';
+	import { moveShortcuts, placedShortcuts, renameShortcut, selectedShortcuts } from '@lotexiu/atlas/core/shortcuts';
 	import type { TIconCell, TShortcut } from '@lotexiu/atlas/core/shortcuts';
 	import { deskArea } from '@lotexiu/atlas/core/viewport';
-	import { part, drag as dragAttachment } from '@lotexiu/svelte';
+	import { part, drag as dragAttachment, track } from '@lotexiu/svelte';
+	import FileThumb from '$lib/ui/FileThumb.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 
 	const ICON_GAP = 6;
@@ -18,7 +20,8 @@
 	let renameFinished = false;
 
 	const selected = $derived(selection.has(shortcut.id));
-	const iconName = $derived((shortcut.appId === undefined ? undefined : APP_BY_ID.get(shortcut.appId)?.icon) ?? 'ExternalLink');
+	const entry = $derived(track(() => shortcutEntry(shortcut)));
+	const folder = $derived(track(() => folderOfIcon(shortcut)));
 	const shortcutIdentifier = $derived(shortcut.id);
 	const drag = $derived.by(() => {
 		const identifier = shortcutIdentifier;
@@ -44,15 +47,6 @@
 		field.select();
 	});
 
-	function open() {
-		if (shortcut.url !== undefined) {
-			window.open(shortcut.url, '_blank', 'noopener,noreferrer');
-			return;
-		}
-		const app = shortcut.appId === undefined ? undefined : APP_BY_ID.get(shortcut.appId);
-		if (app !== undefined) openApp(app);
-	}
-
 	function takeFocus(event: FocusEvent) {
 		if ((event.currentTarget as HTMLElement).matches(':focus-visible') && !selectedShortcuts().has(shortcut.id)) selectedShortcuts.set(new Set([shortcut.id]));
 	}
@@ -60,10 +54,6 @@
 	function select(event: PointerEvent) {
 		if (event.ctrlKey || event.metaKey || event.shiftKey) selectedShortcuts.set(new Set(selected ? [...selection].filter((candidate) => candidate !== shortcut.id) : [...selection, shortcut.id]));
 		else if (!selected) selectedShortcuts.set(new Set([shortcut.id]));
-	}
-
-	function settle() {
-		settleShortcuts(selectedShortcuts().has(shortcut.id) ? selectedShortcuts() : new Set([shortcut.id]), deskArea());
 	}
 
 	function finishRename(keep: boolean, refocus = false) {
@@ -83,12 +73,7 @@
 	}
 
 	function openMenu(event: MouseEvent) {
-		const targets = selected ? selection : new Set([shortcut.id]);
-		openContextMenu(event, [
-			{ label: 'Abrir', run: open },
-			{ label: 'Renomear', run: () => onrename(shortcut.id), disabled: targets.size > 1 },
-			{ label: targets.size > 1 ? `Remover ${targets.size} atalhos` : 'Remover atalho', run: () => removeShortcuts(targets) }
-		]);
+		openContextMenu(event, shortcutActions(shortcut, onrename));
 	}
 </script>
 
@@ -100,19 +85,25 @@
 	data-shortcut-id={shortcut.id}
 	aria-pressed={selected}
 	style:translate="{shortcut.x}px {shortcut.y}px"
-	style:width="{cell.width}px"
+	style:width="{cell.width - ICON_GAP}px"
 	style:height="{cell.height - ICON_GAP}px"
+	style:--icon-glyph="{cell.glyph}px"
 	title="{shortcut.label} — duplo clique ou Enter para abrir, F2 renomeia"
 	onfocus={takeFocus}
 	onpointerdown={select}
-	onpointerup={settle}
-	ondblclick={open}
-	onclick={(event) => event.detail === 0 && !renaming && open()}
+	ondblclick={() => openShortcut(shortcut)}
+	onclick={(event) => event.detail === 0 && !renaming && openShortcut(shortcut)}
 	oncontextmenu={openMenu}
 	{@attach dragAttachment(drag)}
 	{@attach part(drag, 'root')}
+	{@attach (element) => followIconDrag(element, () => shortcutIdentifier)}
+	{@attach (element) => mountFolderTarget(element, folder.current)}
 >
-	<Icon name={iconName} size={cell.glyph} />
+	{#if entry.current === undefined}
+		<Icon name={shortcutIcon(shortcut)} size={cell.glyph} />
+	{:else}
+		<FileThumb entry={entry.current} iconSize={cell.glyph} />
+	{/if}
 	{#if renaming}
 		<input
 			bind:this={field}
@@ -125,6 +116,6 @@
 			onblur={() => finishRename(true)}
 		/>
 	{:else}
-		<span>{shortcut.label}</span>
+		<span>{breakableLabel(shortcut.label)}</span>
 	{/if}
 </button>

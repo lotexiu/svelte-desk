@@ -13,6 +13,7 @@
 	import SliderView from '$lib/ui/Slider.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
 	import AccountCard from './AccountCard.svelte';
+	import BackdropCard from './BackdropCard.svelte';
 	import EnergyCard from './EnergyCard.svelte';
 	import Setting from './Setting.svelte';
 
@@ -42,6 +43,7 @@
 	<div class="settings-columns">
 	<AccountCard />
 	<EnergyCard />
+		<BackdropCard />
 	<div class="card">
 		<h3>Painel</h3>
 		<Setting label="Posição"><RadioGroupView control={position} label="Posição do painel" /></Setting>

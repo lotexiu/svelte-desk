@@ -6,6 +6,7 @@
 	import { deskTheme } from '@lotexiu/atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
 	import { untrack } from 'svelte';
+	import { backdropPace } from '@lotexiu/atlas/render/backdrop-pace';
 	import { createRenderWorker } from '@lotexiu/atlas/render/create-worker';
 
 	let {
@@ -20,6 +21,7 @@
 	let renderer: TCanvasMount | undefined;
 	const adjustments = fromReactive(deskTheme.activeAdjustments);
 	const mode = fromReactive(deskTheme.mode);
+	const pace = fromReactive(backdropPace);
 
 	$effect(() => {
 		const element = container;
@@ -35,6 +37,7 @@
 			interactive: isInteractive,
 			animated: adjustments.current.animated !== false,
 			settings: { mode: untrack(() => mode.current) },
+			pace: currentLayer === 'background' ? untrack(() => pace.current) : undefined,
 			onReport: (report) => reportRender.cost(currentLayer, report),
 			onThread: (mode) => {
 				element.dataset['render'] = mode;
@@ -51,6 +54,11 @@
 
 	$effect(() => {
 		renderer?.setAnimated(adjustments.current.animated !== false);
+	});
+
+	$effect(() => {
+		const current = pace.current;
+		if (layer === 'background') untrack(() => renderer?.setPace(current));
 	});
 
 	$effect(() => {

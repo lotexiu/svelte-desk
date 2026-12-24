@@ -10,6 +10,7 @@
 	import Backdrop from './Backdrop.svelte';
 	import ContextMenuHost from './ContextMenuHost.svelte';
 	import DesktopIcons from './DesktopIcons.svelte';
+	import KeysDialog from './KeysDialog.svelte';
 	import Launcher from './Launcher.svelte';
 	import NotificationToasts from './NotificationToasts.svelte';
 	import PhysicsLayer from './PhysicsLayer.svelte';
@@ -93,5 +94,6 @@
 	<ContextMenuHost />
 	<NotificationToasts />
 	<Launcher />
+	<KeysDialog />
 	<SystemScreen />
 </div>

@@ -1,11 +1,8 @@
 <script lang="ts">
-	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
 	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
-	import { openApp } from '@lotexiu/atlas/core/desk';
-	import { openAppById } from '@lotexiu/atlas/shell/actions';
-	import { lockScreen } from '@lotexiu/atlas/system/phase';
-	import { shortcutDialog } from '@lotexiu/atlas/core/shortcut-dialog';
-	import { alignShortcuts, arrangeShortcuts, iconCell, placedShortcuts, removeShortcuts, restoreDefaultShortcuts, selectedShortcuts, shortcutInDirection, shortcutSnap } from '@lotexiu/atlas/core/shortcuts';
+	import { mountDesktopTarget } from '@lotexiu/atlas/shell/desktop-drop';
+	import { openShortcut, surfaceActions } from '@lotexiu/atlas/shell/desktop-menus';
+	import { iconCell, placedShortcuts, removeShortcuts, selectedShortcuts, shortcutInDirection } from '@lotexiu/atlas/core/shortcuts';
 	import type { TDirection, TIconCell, TShortcut } from '@lotexiu/atlas/core/shortcuts';
 	import { deskArea } from '@lotexiu/atlas/core/viewport';
 	import { fromReactive } from '@lotexiu/svelte';
@@ -27,7 +24,6 @@
 	const area = fromReactive(deskArea);
 	const selection = fromReactive(selectedShortcuts);
 	const cell = fromReactive(iconCell);
-	const snap = fromReactive(shortcutSnap);
 	let surface: HTMLDivElement | undefined = $state();
 	let renamingId: string | undefined = $state();
 	let box: TSelectionBox | undefined = $state();
@@ -61,15 +57,6 @@
 
 	function openSelected() {
 		list.current.filter((shortcut) => selectedShortcuts().has(shortcut.id)).forEach((shortcut) => openShortcut(shortcut));
-	}
-
-	function openShortcut(shortcut: TShortcut) {
-		if (shortcut.url !== undefined) {
-			window.open(shortcut.url, '_blank', 'noopener,noreferrer');
-			return;
-		}
-		const app = shortcut.appId === undefined ? undefined : APP_BY_ID.get(shortcut.appId);
-		if (app !== undefined) openApp(app);
 	}
 
 	function removeSelected() {
@@ -116,18 +103,7 @@
 	}
 
 	function openMenu(event: MouseEvent) {
-		if (event.target !== event.currentTarget) return;
-		openContextMenu(event, [
-			{ label: 'Novo atalho…', run: () => shortcutDialog.show() },
-			{ label: 'Organizar atalhos', run: () => arrangeShortcuts(deskArea()) },
-			{ label: snap.current ? 'Desligar alinhar à grade' : 'Alinhar à grade', run: () => shortcutSnap.set(!snap.current) },
-			{ label: 'Alinhar agora', run: () => alignShortcuts(deskArea()), disabled: snap.current },
-			{ label: 'Restaurar atalhos padrão', run: restoreDefaultShortcuts },
-			{ label: 'Papel de parede', run: () => openAppById('papel-de-parede') },
-			{ label: 'Temas', run: () => openAppById('temas') },
-			{ label: 'Configurar painel', run: () => openAppById('configuracoes') },
-			{ label: 'Bloquear tela', run: lockScreen }
-		]);
+		if (event.target === event.currentTarget) openContextMenu(event, surfaceActions((identifier) => (renamingId = identifier)));
 	}
 </script>
 
@@ -147,6 +123,7 @@
 	onpointercancel={() => (box = undefined)}
 	onkeydown={pressKey}
 	oncontextmenu={openMenu}
+	{@attach mountDesktopTarget}
 >
 	{#each list.current as shortcut (shortcut.id)}
 		<DesktopIcon {shortcut} selection={selection.current} cell={cell.current} renaming={renamingId === shortcut.id} onrename={(identifier) => (renamingId = identifier)} />

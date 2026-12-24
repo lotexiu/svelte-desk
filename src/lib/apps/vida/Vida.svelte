@@ -131,8 +131,10 @@
 		<button class="btn" data-size="small" onclick={fillRandom}><Icon name="Shuffle" size={14} /> Aleatório</button>
 		<button class="btn" data-size="small" onclick={placeGlider}>Planador</button>
 		<button class="btn" data-size="small" onclick={clear}><Icon name="Eraser" size={14} /> Limpar</button>
-		<span class="small muted">intervalo</span>
-		<div style="width: 160px"><SliderView control={speed} label="Intervalo entre gerações" /></div>
+		<div class="row" style="flex-wrap: nowrap">
+			<span class="small muted">intervalo</span>
+			<div style="width: 160px"><SliderView control={speed} label="Intervalo entre gerações" /></div>
+		</div>
 		<span class="badge">geração {generationValue.current}</span>
 		<span class="badge" data-tone="success">{latestPopulation.current ?? 0} vivas</span>
 	</div>

@@ -56,7 +56,7 @@
 			{#if entry.id === 'tempo-real'}
 				<button class="btn" data-size="small" onclick={() => (running = !running)}>{running ? 'pausar' : 'continuar'}</button>
 			{:else}
-				<div class="row" style="width: 240px"><span class="small muted">dados</span><SliderView control={seed} label="Semente dos dados" /></div>
+				<div class="row" style="width: 240px; flex-wrap: nowrap"><span class="small muted">dados</span><SliderView control={seed} label="Semente dos dados" /></div>
 			{/if}
 		</div>
 		<div class="card">
