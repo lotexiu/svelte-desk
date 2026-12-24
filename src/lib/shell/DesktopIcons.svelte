@@ -3,7 +3,7 @@
 	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
 	import { openApp } from '@lotexiu/atlas/core/desk';
 	import { openAppById } from '@lotexiu/atlas/shell/actions';
-	import { lockScreen } from '@lotexiu/atlas/core/lock';
+	import { lockScreen } from '@lotexiu/atlas/system/phase';
 	import { shortcutDialog } from '@lotexiu/atlas/core/shortcut-dialog';
 	import { alignShortcuts, arrangeShortcuts, iconCell, placedShortcuts, removeShortcuts, restoreDefaultShortcuts, selectedShortcuts, shortcutInDirection, shortcutSnap } from '@lotexiu/atlas/core/shortcuts';
 	import type { TDirection, TIconCell, TShortcut } from '@lotexiu/atlas/core/shortcuts';

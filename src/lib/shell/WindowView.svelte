@@ -2,7 +2,7 @@
 	import type { Component } from 'svelte';
 	import type { TManagedWindow, TResizeDirection } from '@lotexiu/typescript';
 	import { openHelpTopic } from '@lotexiu/atlas/apps/help/state';
-	import { desk, windowDesk } from '@lotexiu/atlas/core/desk';
+	import { desk, stackingOf, windowDesk } from '@lotexiu/atlas/core/desk';
 	import { connectWindowElement } from '@lotexiu/atlas/shell/window-element';
 	import { liveBlurLimit } from '@lotexiu/atlas/core/quality';
 	import { observeWindowUpdates } from '@lotexiu/atlas/core/window-updates';
@@ -31,7 +31,7 @@
 	const rectangle = $derived(track(() => managed.frame.frame()));
 	const windowState = $derived(track(() => managed.frame.state()));
 	const active = $derived(track(() => windowDesk.active()?.id === managed.id));
-	const layer = $derived(track(() => desk.layerOf(managed.id)));
+	const layer = $derived(track(() => stackingOf(managed.id)));
 	const windowsAbove = $derived(track(() => windowDesk.visibleHere().filter((other) => desk.layerOf(other.id) > desk.layerOf(managed.id)).length));
 	const away = $derived(track(() => windowDesk.workspaceOf(managed.id) !== windowDesk.workspace()));
 	const liveLimit = fromReactive(liveBlurLimit);

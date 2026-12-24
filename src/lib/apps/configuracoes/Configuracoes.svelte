@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { RadioGroup, Slider, Switch, writable } from '@lotexiu/typescript';
-	import { lockScreen } from '@lotexiu/atlas/core/lock';
 	import { doNotDisturb, notify } from '@lotexiu/atlas/core/notifications';
 	import { CURSOR_CHOICES, cursorChoice, PANEL_ALIGNMENTS, PANEL_POSITIONS, PANEL_SIZE, panelAlignment, panelAutoHide, panelFitContent, panelFloating, panelFrameRate, panelLabels, panelPosition, panelSize } from '@lotexiu/atlas/core/panel';
 	import { alignShortcuts, ICON_FLOWS, ICON_SIZE_KEYS, restoreDefaultShortcuts, shortcutFlow, shortcutIconSize, shortcutSnap } from '@lotexiu/atlas/core/shortcuts';
@@ -13,6 +12,8 @@
 	import RadioGroupView from '$lib/ui/RadioGroup.svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
 	import SwitchView from '$lib/ui/Switch.svelte';
+	import AccountCard from './AccountCard.svelte';
+	import EnergyCard from './EnergyCard.svelte';
 	import Setting from './Setting.svelte';
 
 	const LABELS: Readonly<Record<string, string>> = { bottom: 'Embaixo', top: 'Em cima', left: 'Esquerda', right: 'Direita', start: 'Início', center: 'Centro', default: 'Do sistema', neon: 'Neon', pixel: 'Pixel', large: 'Grande', small: 'Pequeno', medium: 'Médio', columns: 'Em colunas', rows: 'Em linhas' };
@@ -39,6 +40,8 @@
 <div class="page">
 	<PageHeader title="Configurações" summary="Cada opção é um signal guardado no navegador; os controles headless escrevem direto nele e a mesa reage." />
 	<div class="settings-columns">
+	<AccountCard />
+	<EnergyCard />
 	<div class="card">
 		<h3>Painel</h3>
 		<Setting label="Posição"><RadioGroupView control={position} label="Posição do painel" /></Setting>
@@ -75,7 +78,6 @@
 		<Setting label="Reabrir janelas"><SwitchView control={reopen} label="Reabrir as janelas ao voltar" /></Setting>
 		<p class="muted small">Guarda posição, tamanho e área das janelas; o conteúdo delas não.</p>
 		<div class="row">
-			<button type="button" class="btn" onclick={lockScreen}><Icon name="Lock" /> Bloquear tela</button>
 			<button type="button" class="btn" onclick={restoreDefaultShortcuts}>Restaurar atalhos padrão</button>
 		</div>
 	</div>

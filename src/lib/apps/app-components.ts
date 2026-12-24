@@ -23,6 +23,12 @@ import PapelDeParede from './papel-de-parede/PapelDeParede.svelte';
 import Graficos from './graficos/Graficos.svelte';
 import Vida from './vida/Vida.svelte';
 import Visualizador from './visualizador/Visualizador.svelte';
+import Arquivos from './arquivos/Arquivos.svelte';
+import BlocoDeNotas from './bloco-de-notas/BlocoDeNotas.svelte';
+import Calculadora from './calculadora/Calculadora.svelte';
+import Camera from './camera/Camera.svelte';
+import Imagens from './imagens/Imagens.svelte';
+import Terminal from './terminal/Terminal.svelte';
 
 export const APP_COMPONENTS = new Map<string, Component<any>>([
 	['vitrine', Vitrine],
@@ -48,5 +54,11 @@ export const APP_COMPONENTS = new Map<string, Component<any>>([
 	['papel-de-parede', PapelDeParede],
 	['graficos', Graficos],
 	['vida', Vida],
-	['visualizador', Visualizador]
+	['visualizador', Visualizador],
+	['arquivos', Arquivos],
+	['bloco-de-notas', BlocoDeNotas],
+	['calculadora', Calculadora],
+	['camera', Camera],
+	['imagens', Imagens],
+	['terminal', Terminal]
 ]);

@@ -10,11 +10,12 @@
 	import Backdrop from './Backdrop.svelte';
 	import ContextMenuHost from './ContextMenuHost.svelte';
 	import DesktopIcons from './DesktopIcons.svelte';
-	import LockScreen from './LockScreen.svelte';
+	import Launcher from './Launcher.svelte';
 	import NotificationToasts from './NotificationToasts.svelte';
 	import PhysicsLayer from './PhysicsLayer.svelte';
 	import ShortcutDialog from './ShortcutDialog.svelte';
 	import SnapPreview from './SnapPreview.svelte';
+	import SystemScreen from './SystemScreen.svelte';
 	import Taskbar from './Taskbar.svelte';
 	import WallpaperLayer from './WallpaperLayer.svelte';
 	import WindowOverview from './WindowOverview.svelte';
@@ -91,5 +92,6 @@
 	<WindowSwitcher />
 	<ContextMenuHost />
 	<NotificationToasts />
-	<LockScreen />
+	<Launcher />
+	<SystemScreen />
 </div>

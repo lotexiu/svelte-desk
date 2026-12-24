@@ -4,13 +4,15 @@
 	import { openContextMenu } from '@lotexiu/atlas/core/context-menu';
 	import { openAnotherWindow, openApp } from '@lotexiu/atlas/core/desk';
 	import { anotherWindowActions } from '@lotexiu/atlas/shell/actions';
-	import { lockScreen } from '@lotexiu/atlas/core/lock';
+	import { openPowerMenu } from '@lotexiu/atlas/shell/power-menu';
+	import { account } from '@lotexiu/atlas/system/account';
 	import type { TPanelPosition } from '@lotexiu/atlas/core/panel';
 	import { addShortcut } from '@lotexiu/atlas/core/shortcuts';
 	import { CATEGORY_LABELS } from '@lotexiu/atlas/core/types';
 	import type { TAppDefinition } from '@lotexiu/atlas/core/types';
 	import { deskArea } from '@lotexiu/atlas/core/viewport';
 	import { fromReactive, track } from '@lotexiu/svelte';
+	import Avatar from '$lib/ui/Avatar.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import Popup from '$lib/ui/Popover.svelte';
 
@@ -21,6 +23,7 @@
 	let { position }: { position: TPanelPosition } = $props();
 
 	let query = $state('');
+	const current = fromReactive(account);
 	const apps = fromReactive(appList);
 	const control = $derived(new Popover({ placement: PLACEMENTS[position], offset: 10 }));
 	const opened = $derived(track(() => control.value()));
@@ -89,20 +92,11 @@
 				<p class="muted small">Nada encontrado.</p>
 			{/if}
 		</div>
-		<div class="row">
-			<button type="button" class="btn" data-size="small" onclick={() => launchById('configuracoes')}><Icon name="Settings" size={14} /> Configurações</button>
-			<button type="button" class="btn" data-size="small" onclick={() => launchById('feedback')}><Icon name="MessageSquarePlus" size={14} /> Feedback</button>
-			<button
-				type="button"
-				class="btn"
-				data-size="small"
-				onclick={() => {
-					control.hide();
-					lockScreen();
-				}}
-			>
-				<Icon name="Lock" size={14} /> Bloquear
-			</button>
+		<div class="start-menu-foot">
+			<button type="button" class="start-menu-person" title="Sua conta" onclick={() => launchById('configuracoes')}><Avatar /><span>{current.current.name}</span></button>
+			<button type="button" class="btn" data-size="small" data-icon aria-label="Enviar feedback" title="Enviar feedback" onclick={() => launchById('feedback')}><Icon name="MessageSquarePlus" /></button>
+			<button type="button" class="btn" data-size="small" data-icon aria-label="Configurações" title="Configurações" onclick={() => launchById('configuracoes')}><Icon name="Settings" /></button>
+			<button type="button" class="btn power-menu-button" data-size="small" data-icon aria-label="Energia" title="Bloquear, sair, suspender, reiniciar ou desligar" aria-haspopup="menu" onclick={(event) => openPowerMenu(event, () => control.hide())}><Icon name="Power" /></button>
 		</div>
 	</div>
 </Popup>

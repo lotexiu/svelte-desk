@@ -15,6 +15,7 @@
 	import ClockPopup from './ClockPopup.svelte';
 	import FrameRate from './FrameRate.svelte';
 	import NotificationBell from './NotificationBell.svelte';
+	import QuickSettings from './QuickSettings.svelte';
 	import StartMenu from './StartMenu.svelte';
 	import TaskButton from './TaskButton.svelte';
 
@@ -80,6 +81,7 @@
 				<Icon name={mode.current === 'dark' ? 'Sun' : 'Moon'} />
 			</button>
 			<NotificationBell {position} />
+			<QuickSettings {position} />
 			<ClockPopup {position} />
 			<button type="button" class="btn" data-icon aria-label="Mostrar a área de trabalho" title="Mostrar a área de trabalho" onclick={() => windowDesk.toggleDesktop()}><Icon name="Monitor" /></button>
 		</div>
