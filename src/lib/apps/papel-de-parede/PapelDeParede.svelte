@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { RadioGroup, Slider, Switch } from '@lotexiu/typescript';
 	import { applySuggestedAccent, chooseWallpaperFile, clearWallpaper, suggestedAccent, suggestedMode, wallpaper, wallpaperAnalyzing, wallpaperBlur, wallpaperColors, wallpaperDim, wallpaperEnabled, wallpaperFit, wallpaperFollowing, wallpaperProblem } from '@lotexiu/atlas/core/wallpaper';
-	import { chooseAccent, deskTheme } from '@lotexiu/atlas/themes/engine';
+	import { chooseAccent, deskTheme, setMode } from '@lotexiu/atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import PageHeader from '$lib/ui/PageHeader.svelte';
@@ -97,7 +97,7 @@
 		<div class="row">
 			<button class="btn" disabled={accent === undefined} onclick={applySuggestedAccent}><Icon name="Wand2" size={16} /> Usar a cor sugerida {#if accent !== undefined}<span class="badge mono">{accent.hex}</span>{/if}</button>
 			{#if recommendedMode !== undefined}
-				<button class="btn" disabled={recommendedMode === mode.current} onclick={() => deskTheme.mode.set(recommendedMode)}>Modo {MODE_LABELS[recommendedMode]} combina mais{recommendedMode === mode.current ? ' (já em uso)' : ''}</button>
+				<button class="btn" disabled={recommendedMode === mode.current} onclick={() => setMode(recommendedMode)}>Modo {MODE_LABELS[recommendedMode]} combina mais{recommendedMode === mode.current ? ' (já em uso)' : ''}</button>
 			{/if}
 		</div>
 	</div>

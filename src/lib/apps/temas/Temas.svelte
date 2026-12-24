@@ -3,7 +3,7 @@
 	import type { ThemeStyle } from '@lotexiu/typescript';
 	import { APP_BY_ID } from '@lotexiu/atlas/apps/registry';
 	import { openApp } from '@lotexiu/atlas/core/desk';
-	import { deskTheme, selectStyle, styleInfos } from '@lotexiu/atlas/themes/engine';
+	import { deskTheme, selectStyle, setMode, styleInfos } from '@lotexiu/atlas/themes/engine';
 	import { DESK_STYLES } from '@lotexiu/atlas/themes/styles/definitions';
 	import { fromReactive } from '@lotexiu/svelte';
 	import SliderView from '$lib/ui/Slider.svelte';
@@ -23,7 +23,7 @@
 
 	const style = fromReactive(deskTheme.style);
 	const checks = fromReactive(deskTheme.checks);
-	const darkMode = new Switch({ value: writable(() => deskTheme.mode() === 'dark', (dark) => deskTheme.mode.set(dark ? 'dark' : 'light')) });
+	const darkMode = new Switch({ value: writable(() => deskTheme.mode() === 'dark', (dark) => setMode(dark ? 'dark' : 'light')) });
 	const contrast = new Slider({ min: -1, max: 1, step: 0.25, value: deskTheme.contrast, format: (value) => value.toFixed(2) });
 	const summary = $derived.by(() => {
 		const failing = checks.current.filter((check) => !check.passed);
@@ -38,7 +38,7 @@
 
 <div class="page">
 	<div><h1>Temas</h1><p class="muted">Cada estilo é um <span class="mono">ThemeStyle</span>: paletas, papéis de cor com contraste exigido, ajustes e tokens. A lib gera as variáveis CSS; o resto é CSS comum.</p></div>
-	<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(200px, 1fr))">
+	<div class="grid" style="grid-template-columns: repeat(auto-fill, minmax(230px, 1fr))">
 		{#each styleInfos as info, position (info.id)}
 			<article class="card" style:border-color={info.id === style.current.name ? 'var(--accent)' : undefined}>
 				{#if position < mountedPreviews.current}<StylePreview themeStyle={styleFor(info.id)} />{:else}<div style:height="{PREVIEW_HEIGHT}px" aria-hidden="true"></div>{/if}

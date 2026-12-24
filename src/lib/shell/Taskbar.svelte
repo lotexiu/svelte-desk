@@ -8,7 +8,7 @@
 	import { cycleEffect, EFFECT_CHOICE_BY_ID, mouseEffect } from '@lotexiu/atlas/effects/registry';
 	import { openAppById, panelActions } from '@lotexiu/atlas/shell/actions';
 	import { overviewDialog } from '@lotexiu/atlas/shell/overview';
-	import { deskTheme } from '@lotexiu/atlas/themes/engine';
+	import { deskTheme, toggleMode } from '@lotexiu/atlas/themes/engine';
 	import { fromReactive } from '@lotexiu/svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import RadioGroupView from '$lib/ui/RadioGroup.svelte';
@@ -76,7 +76,7 @@
 			<button type="button" class="btn" data-icon aria-label="Visão geral das janelas" title="Visão geral das janelas (Alt + W)" onclick={() => overviewDialog.show()}><Icon name="GalleryVerticalEnd" /></button>
 			<button type="button" class="btn" data-icon aria-label="Trocar efeito do mouse" title={effectTitle} data-kind={effect.current === 'none' ? undefined : 'primary'} onclick={cycleEffect}><Icon name="Sparkles" /></button>
 			<button type="button" class="btn" data-icon aria-label="Abrir temas" title="Temas" onclick={() => openAppById('temas')}><Icon name="Palette" /></button>
-			<button type="button" class="btn" data-icon aria-label={mode.current === 'dark' ? 'Usar modo claro' : 'Usar modo escuro'} title="Claro / escuro" onclick={() => deskTheme.mode.set(mode.current === 'dark' ? 'light' : 'dark')}>
+			<button type="button" class="btn" data-icon aria-label={mode.current === 'dark' ? 'Usar modo claro' : 'Usar modo escuro'} title="Claro / escuro" onclick={() => toggleMode()}>
 				<Icon name={mode.current === 'dark' ? 'Sun' : 'Moon'} />
 			</button>
 			<NotificationBell {position} />
